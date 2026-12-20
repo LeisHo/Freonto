@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-20T12:26:52.575Z",
+ "savedAt": "2026-12-20T12:27:00.256Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -383,10 +383,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "IBM Plex Sans Arabic",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797769611375
+   "updated": 1797769619054
   },
   {
    "id": "mxvmsoom34h62",
