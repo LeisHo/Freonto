@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-20T12:23:28.485Z",
+ "savedAt": "2026-12-20T12:23:36.181Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -122,10 +122,28 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Josefin Sans",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
+    },
+    {
+     "family": "Jost",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797769406360
+   "updated": 1797769414963
   },
   {
    "id": "mxvmsoom34h62",
