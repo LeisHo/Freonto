@@ -1,0 +1,847 @@
+[
+{
+"f": "ET Book",
+"c": "serif",
+"l": "MIT",
+"repo": "edwardtufte/et-book",
+"sha": "24d3a3bbfc880095d3df2b9e9d60d05819138e89",
+"gf": {
+"400": "et-book-ligatures-enabled/et-book-roman-old-style-figures/etbookot-roman-webfont.woff2",
+"700": "et-book-ligatures-enabled/et-book-bold-line-figures/etbookot-bold-webfont.woff2",
+"i400": "et-book-ligatures-enabled/et-book-display-italic-old-style-figures/etbookot-italic-webfont.woff2"
+},
+"var": false,
+"hints": [
+"Serif/Old Style Garalde"
+]
+},
+{
+"f": "Common Serif",
+"c": "serif",
+"l": "OFL",
+"repo": "StefanPeev/Common-Serif",
+"sha": "069cc6424234f9e468f9ca2b6af6230b16ea4a95",
+"gf": {
+"400": "fonts/instance_otf/CommonSerif-Regular.otf",
+"500": "fonts/instance_otf/CommonSerif-Medium.otf",
+"600": "fonts/instance_otf/CommonSerif-SemiBold.otf",
+"700": "fonts/instance_otf/CommonSerif-Bold.otf",
+"i400": "fonts/instance_otf/CommonSerif-Italic.otf",
+"i500": "fonts/instance_otf/CommonSerif-MediumItalic.otf",
+"i600": "fonts/instance_otf/CommonSerif-SemiBoldItalic.otf",
+"i700": "fonts/instance_otf/CommonSerif-BoldItalic.otf"
+},
+"var": false,
+"hints": [
+"Serif/Transitional"
+]
+},
+{
+"f": "Daubenton",
+"c": "serif",
+"l": "OFL",
+"repo": "velvetyne/Daubenton",
+"sha": "71206c4d747b9d37db7b942deff8ed5e54b2f617",
+"gf": {
+"400": "fonts/webfonts/daubentonwebfont.woff"
+},
+"var": false,
+"hints": [
+"Theme/Inline",
+"Deco"
+]
+},
+{
+"f": "Victorianna",
+"c": "display",
+"l": "OFL",
+"repo": "velvetyne/Victorianna",
+"sha": "4f23f75a6de0e8a6389e6d48fd642eed24c871ed",
+"gf": {
+"100": "fonts/VictoriannaThint_Web/vtf_victorianna_thin-webfont.woff",
+"i100": "fonts/VictoriannaThint_Web/vtf_victorianna_thin_talic-webfont.woff"
+},
+"var": false,
+"hints": [
+"Theme/Art Nouveau",
+"Deco"
+]
+},
+{
+"f": "Didactic",
+"c": "serif",
+"l": "OFL",
+"repo": "sursly/didactic",
+"sha": "28287375b91f978b47c234831955bb498bd5bfc8",
+"gf": {
+"300": "fonts/web/woff2/Didactic-Light.woff2",
+"400": "fonts/web/woff2/Didactic-Regular.woff2",
+"500": "fonts/web/woff2/Didactic-Medium.woff2",
+"600": "fonts/web/woff2/Didactic-SemiBold.woff2",
+"700": "fonts/web/woff2/Didactic-Bold.woff2"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "Klei",
+"c": "serif",
+"l": "OFL",
+"repo": "calligraffiti/klei",
+"sha": "7b03953b115ca662468af414d3731516d92bcc0e",
+"gf": {
+"400": "fonts/otf/Klei.otf",
+"500": "fonts/otf/KleiMed.otf",
+"700": "fonts/otf/KleiBld.otf",
+"i400": "fonts/otf/KleiBookIta.otf",
+"i500": "fonts/otf/KleiMedIta.otf",
+"i700": "fonts/otf/KleiBldIta.otf"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "Bentinck",
+"c": "serif",
+"l": "OFL",
+"repo": "jrgdrs/Bentinck",
+"sha": "74b9ca58ad7a9896d457269b2fbbb689aab9a6a7",
+"gf": {
+"400": "fonts/webfonts/Bentinck-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Serif/Didone"
+]
+},
+{
+"f": "Jacobins",
+"c": "serif",
+"l": "OFL",
+"repo": "jrgdrs/Jacobins",
+"sha": "c32965e8ce97735474308b5cdae091607bb6edf8",
+"gf": {
+"400": "pages/ttf/Jacobins-Regular.ttf",
+"500": "pages/ttf/Jacobins-Medium.ttf",
+"700": "pages/ttf/Jacobins-Bold.ttf"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "Groote",
+"c": "serif",
+"l": "OFL",
+"repo": "jrgdrs/Groote",
+"sha": "dae2173bc7cb7805963105a4c7bb8ab21a70d9e1",
+"gf": {
+"400": "fonts/otf/Groote-Paragon.otf",
+"i400": "fonts/otf/Groote-Italic-Paragon.otf"
+},
+"var": false,
+"hints": [
+"Serif/Old Style Garalde"
+]
+},
+{
+"f": "Promptus",
+"c": "serif",
+"l": "OFL",
+"repo": "jrgdrs/Promptus",
+"sha": "738b3d139d9b94db39540b746a12d904fcf6393d",
+"gf": {
+"200": "fonts/webfonts/Promptus-ExtraLight.woff2",
+"300": "fonts/webfonts/Promptus-Light.woff2",
+"400": "fonts/webfonts/Promptus-Regular.woff2",
+"600": "fonts/webfonts/Promptus-SemiBold.woff2",
+"700": "fonts/webfonts/Promptus-Bold.woff2",
+"900": "fonts/webfonts/Promptus-Black.woff2"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "Anvers",
+"c": "serif",
+"l": "OFL",
+"repo": "ijvanl/Anvers",
+"sha": "41c6afdffcf4d370b9ae332232f7633323b3be1f",
+"gf": {
+"400": "fonts/webfonts/Anvers-Regular.woff2",
+"600": "fonts/webfonts/Anvers-Semibold.woff2",
+"700": "fonts/webfonts/Anvers-Bold.woff2",
+"i400": "fonts/webfonts/Anvers-Italic.woff2"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "Shakespeare Serif",
+"c": "serif",
+"l": "OFL",
+"repo": "edent/Shakespeare-Serif-Font",
+"sha": "ba162acb29a605f574ae2808697fec8c93c66d1c",
+"gf": {
+"400": "fonts/Shakespeare Serif.woff2"
+},
+"var": false,
+"hints": [
+"Serif/Old Style Garalde"
+]
+},
+{
+"f": "Walleye",
+"c": "serif",
+"l": "OFL",
+"repo": "chuckmasterson/walleye",
+"sha": "423d7349af15bc7ea13277555d12a87dc328a1cd",
+"gf": {
+"400": "usable-otf-files/Walleye.otf",
+"700": "usable-otf-files/Walleye-Bold.otf",
+"i400": "usable-otf-files/Walleye-Italic.otf",
+"i700": "usable-otf-files/Walleye-BoldItalic.otf"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "Hausschrift",
+"c": "serif",
+"l": "OFL",
+"repo": "PLAINSOUND/Hausschrift",
+"sha": "1c006ce889f4e70529aa992a0996e809e1b864cf",
+"gf": {
+"400": "FontFiles/Hausschrift-Regular.otf",
+"i400": "FontFiles/Hausschrift-Italic.otf"
+},
+"var": false,
+"hints": [
+"Serif/Scotch"
+]
+},
+{
+"f": "Fulgent",
+"c": "display",
+"l": "OFL",
+"repo": "sth-of-yidatsai/Fulgent-typeface",
+"sha": "92c748f3a613298ec50e32717c70be02ec05d9cb",
+"gf": {
+"400": "Font/Web-TT/fulgent.woff2"
+},
+"var": false,
+"hints": [
+"Serif/Didone",
+"Deco"
+]
+},
+{
+"f": "Pitagon Serif",
+"c": "serif",
+"l": "OFL",
+"repo": "ThePitagon/pitagon-serif",
+"sha": "8481adb249d15d647ffdda3009d0abdac2aa2bb5",
+"gf": {
+"400": "fontsource/files/pitagon-serif-latin-400-normal.woff2",
+"700": "fontsource/files/pitagon-serif-latin-700-normal.woff2",
+"i400": "fontsource/files/pitagon-serif-latin-400-italic.woff2",
+"i700": "fontsource/files/pitagon-serif-latin-700-italic.woff2"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "Mattern",
+"c": "serif",
+"l": "OFL",
+"repo": "ahmadfawaid/Mattern",
+"sha": "e69b77ea3d47b6007750d81e0b7fc6fe8caad861",
+"gf": {
+"400": "fonts/web/Mattern-Regular.woff2"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "Anticva",
+"c": "serif",
+"l": "OFL",
+"repo": "KonstatinKrastev/Anticva-Font",
+"sha": "89b9ef92d94329a7c3de74c5652379e7aff50eef",
+"gf": {
+"400": "font/Anticva-Regular.otf"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "Shelf Serif",
+"c": "serif",
+"l": "OFL",
+"repo": "itsthecsguy/shelf-serif",
+"sha": "cd6ff0f6fdd1c7ab33330df99d19fe9037fb32dc",
+"gf": {
+"300": "fonts/woff2/ShelfSerif-Light.woff2",
+"400": "fonts/woff2/ShelfSerif-Regular.woff2",
+"500": "fonts/woff2/ShelfSerif-Medium.woff2",
+"600": "fonts/woff2/ShelfSerif-SemiBold.woff2",
+"700": "fonts/woff2/ShelfSerif-Bold.woff2"
+},
+"var": false,
+"hints": [
+"Slab/Geometric"
+]
+},
+{
+"f": "Godia",
+"c": "serif",
+"l": "OFL",
+"repo": "danielgamage/Godia",
+"sha": "2845b34fdaa69c0319c0ea51804322956eb9e7d2",
+"gf": {
+"400": "dist/webfonts/Godia-SemiCondensed.woff2"
+},
+"var": false,
+"hints": [
+"Serif/Didone",
+"Deco"
+]
+},
+{
+"f": "DN Extended Serif",
+"c": "serif",
+"l": "OFL",
+"repo": "danielnisbet/DN-Extended-Serif",
+"sha": "18794a9b36aaf728238ef3e541ad7c0ec3da09e5",
+"gf": {
+"400": "fonts/Web/ExtendedSerif-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Deco"
+]
+},
+{
+"f": "DN Condensed Capital Serif",
+"c": "display",
+"l": "OFL",
+"repo": "danielnisbet/DN-Condensed-Capital-Serif",
+"sha": "9ff23da9412e2e6f5bf7b7a32b44aba5c883cd38",
+"gf": {
+"400": "fonts/Web/DNCondensedCapitalSerif.woff2"
+},
+"var": false,
+"hints": [
+"Deco"
+]
+},
+{
+"f": "Bailleul",
+"c": "serif",
+"l": "OFL",
+"repo": "yomli/bailleul-roman",
+"sha": "da577045bb5e864d6b0dfec970b1d287faf85a2a",
+"gf": {
+"400": "dist/webfonts/bailleul-roman-webfont.woff2",
+"700": "dist/webfonts/bailleul-bold-webfont.woff2",
+"i400": "dist/webfonts/bailleul-italic-webfont.woff2",
+"i700": "dist/webfonts/bailleul-bolditalic-webfont.woff2"
+},
+"var": false,
+"hints": [
+"Serif/Didone"
+]
+},
+{
+"f": "Condescend",
+"c": "serif",
+"l": "OFL",
+"repo": "fontfish/Condescend",
+"sha": "d59a5986375db5d7fdc7fc64af4ad001b1ef15ec",
+"gf": {
+"400": "fonts/FishCondescendRegular.otf",
+"i400": "fonts/FishCondescendItalic.otf"
+},
+"var": false,
+"hints": [
+"Serif/Old Style Garalde"
+]
+},
+{
+"f": "Stelzer",
+"c": "serif",
+"l": "OFL",
+"repo": "dmatthan/stelzer",
+"sha": "2fd10b11775a2a27ad4c68cb7532600dd918957e",
+"gf": {
+"400": "woff2/Stelzer-Regular.woff2",
+"700": "woff2/Stelzer-Bold.woff2",
+"i400": "woff2/Stelzer-Italic.woff2",
+"i700": "woff2/Stelzer-BoldItalic.woff2"
+},
+"var": false,
+"hints": [
+"Serif/Old Style Garalde"
+]
+},
+{
+"f": "Gatura",
+"c": "display",
+"l": "CC0",
+"repo": "GuillaumeTech/gatura",
+"sha": "5ffa35b1d8e18655f5d729085e9ad3a6ad235baa",
+"gf": {
+"400": "Gatura-Regular.ttf"
+},
+"var": false,
+"hints": [
+"Deco"
+]
+},
+{
+"f": "Carbon Serif",
+"c": "serif",
+"l": "OFL",
+"repo": "ShahabasMM/Carbon-Font",
+"sha": "f5bc438c9dcb0fd5ca12c7a2856023fb4b28f509",
+"gf": {
+"400": "Fonts/CARBON-Regular.ttf",
+"700": "Fonts/CARBON-Bold.ttf",
+"i400": "Fonts/CARBON-Italic.ttf"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "Savate Serif",
+"c": "serif",
+"l": "MIT",
+"repo": "GD399-OSD/Savate-Serif",
+"sha": "e12c218579335137a0ddaea7ce4cfec07e4005a3",
+"gf": {
+"400": "otf/SavateSerif.otf"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "Gatilab Serif",
+"c": "serif",
+"l": "OFL",
+"repo": "gatilab/gatilab-serif",
+"sha": "632ef66a3e1eb4ea8548b3f38bfd30fb3ae5f570",
+"gf": {
+"400": "dist/web/GatilabSerif-Variable.woff2",
+"i400": "dist/web/GatilabSerif-Italic-Variable.woff2"
+},
+"var": true,
+"hints": []
+},
+{
+"f": "Lapidar Ewallee",
+"c": "display",
+"l": "OFL",
+"repo": "Ewallee/lapidar-ewallee-font",
+"sha": "0e3b2824036cb0361ca46d9db42a3c04fda1835b",
+"gf": {
+"400": "otf/LapidarEwallee-Regular.otf",
+"700": "otf/LapidarEwallee-Bold.otf",
+"900": "otf/LapidarEwallee-Black.otf"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "Times Nu Roman",
+"c": "serif",
+"l": "Vera",
+"repo": "StephenODea54/times-nu-roman",
+"sha": "7c7919cc787f1944c902b61b0b8112da75da7494",
+"gf": {
+"400": "dist/TimesNuRoman-Regular.ttf"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "St. Martin",
+"c": "display",
+"l": "OFL",
+"repo": "CarlJKurtz/st.martin",
+"sha": "a950f1079e181b9ab09140c9ff4f5600a2e01f50",
+"gf": {
+"100": "dist/StMartin_2025-07-01/webfonts/StMartin-Thin.woff2",
+"300": "dist/StMartin_2025-07-01/webfonts/StMartin-Light.woff2",
+"400": "dist/StMartin_2025-07-01/webfonts/StMartin-Regular.woff2",
+"500": "dist/StMartin_2025-07-01/webfonts/StMartin-Medium.woff2",
+"700": "dist/StMartin_2025-07-01/webfonts/StMartin-Bold.woff2"
+},
+"var": false,
+"hints": [
+"Deco"
+]
+},
+{
+"f": "Obliquay",
+"c": "serif",
+"l": "OFL",
+"repo": "frsky/obliquay_font",
+"sha": "8158c0f6bf88d929da6a6542e0b59e37b32e4643",
+"gf": {
+"400": "ObliquayRegular.otf",
+"700": "ObliquayBold.otf"
+},
+"var": false,
+"hints": [
+"Slab/Geometric"
+]
+},
+{
+"f": "Chunk Five",
+"c": "serif",
+"l": "OFL",
+"repo": "theleagueof/chunk",
+"sha": "12a243f3fb7c7a68844901023f7d95d6eaf14104",
+"gf": {
+"400": "webfonts/ChunkFive-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Slab/Clarendon"
+]
+},
+{
+"f": "Ortica Linear",
+"c": "serif",
+"l": "OFL",
+"repo": "collletttivo/ortica",
+"sha": "27bf44d3ea5057b7abcd09a8922d43d0b37a4f06",
+"gf": {
+"300": "fonts/OrticaLinear-Light.woff2",
+"400": "fonts/OrticaLinear-Regular.woff2",
+"700": "fonts/OrticaLinear-Bold.woff2"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "Coconat",
+"c": "serif",
+"l": "OFL",
+"repo": "collletttivo/coconat",
+"sha": "75f0bf21470de362ebee2f173e99505b7a7e977b",
+"gf": {
+"400": "fonts/Coconat-Regular.woff2",
+"600": "fonts/Coconat-Demi.woff2",
+"700": "fonts/Coconat-Bold.woff2"
+},
+"var": false,
+"hints": [
+"Deco"
+]
+},
+{
+"f": "Sneaky Times",
+"c": "serif",
+"l": "OFL",
+"repo": "collletttivo/sneaky-times",
+"sha": "7094a621508090d479ccb95ce6a6b8827b3f9d4e",
+"gf": {
+"400": "fonts/Sneaky-Times.woff2"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "Mazius Display",
+"c": "display",
+"l": "OFL",
+"repo": "collletttivo/mazius-display",
+"sha": "5798d69b14f0b7c1691f031f2ecb98ebdb709b54",
+"gf": {
+"400": "fonts/MaziusDisplay-Regular.woff2",
+"700": "fonts/MaziusDisplay-Bold.woff2"
+},
+"var": false,
+"hints": [
+"Deco"
+]
+},
+{
+"f": "Sinistre",
+"c": "display",
+"l": "OFL",
+"repo": "collletttivo/sinistre",
+"sha": "fbf85f1130670ff2e1b944a17ec13872996b4305",
+"gf": {
+"400": "fonts/Sinistre-Regular.woff2",
+"700": "fonts/Sinistre-Bold.woff2"
+},
+"var": false,
+"hints": [
+"Deco"
+]
+},
+{
+"f": "Ribes",
+"c": "display",
+"l": "OFL",
+"repo": "collletttivo/ribes",
+"sha": "e5f58f6ef719ff69b599a3155c66f4cecaed0a0f",
+"gf": {
+"300": "fonts/Ribes-Light.woff2",
+"400": "fonts/Ribes-Regular.woff2",
+"900": "fonts/Ribes-Black.woff2"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "Messapia",
+"c": "display",
+"l": "OFL",
+"repo": "collletttivo/messapia",
+"sha": "c7fbc664055d3f16f5d7431271f738ab5cdc6373",
+"gf": {
+"400": "fonts/Messapia-Regular.woff2",
+"700": "fonts/Messapia-Bold.woff2"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "Cooper",
+"c": "serif",
+"l": "OFL",
+"repo": "indestructible-type/Cooper",
+"sha": "062a60572254535634569ab23b993a5745bab4ac",
+"gf": {
+"400": "fonts/otf/Cooper-Regular.otf",
+"500": "fonts/otf/Cooper-Medium.otf",
+"600": "fonts/otf/Cooper-SemiBold.otf",
+"700": "fonts/otf/Cooper-Bold.otf",
+"800": "fonts/otf/Cooper-ExtraBold.otf",
+"900": "fonts/otf/Cooper-Black.otf",
+"i400": "fonts/otf/Cooper-Italic.otf",
+"i500": "fonts/otf/Cooper-MediumItalic.otf",
+"i600": "fonts/otf/Cooper-SemiBoldItalic.otf",
+"i700": "fonts/otf/Cooper-BoldItalic.otf",
+"i800": "fonts/otf/Cooper-ExtraBoldItalic.otf",
+"i900": "fonts/otf/Cooper-BlackItalic.otf"
+},
+"var": false,
+"hints": [
+"Expressive/Vintage"
+]
+},
+{
+"f": "Torrens Serif",
+"c": "serif",
+"l": "OFL",
+"repo": "bybrooklyn/torrens-serif",
+"sha": "b63f9dfc2a6e49f3ed8e24b829094c3c0efc4780",
+"gf": {
+"400": "static/TorrensSerif-Regular.woff2",
+"700": "static/TorrensSerif-Bold.woff2",
+"i400": "static/TorrensSerif-Italic.woff2",
+"i700": "static/TorrensSerif-BoldItalic.woff2"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "Zelles Serif",
+"c": "serif",
+"l": "OFL",
+"repo": "pzelle/zelles-serif",
+"sha": "0b0231ade2cbdc0ecfc103b102f3c714a44cdd9d",
+"gf": {
+"400": "zelles-serif-regular.woff2",
+"700": "zelles-serif-bold.woff2",
+"i400": "zelles-serif-italic.woff2",
+"i700": "zelles-serif-bolditalic.woff2"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "Sun Serif",
+"c": "serif",
+"l": "OFL",
+"repo": "sypsyp97/sun-serif",
+"sha": "fd9ea2e189e191176421ebf89868fc2d4026157d",
+"gf": {
+"400": "fonts/webfonts/SunSerif[opsz,wght].woff2",
+"i400": "fonts/webfonts/SunSerif-Italic[opsz,wght].woff2"
+},
+"var": true,
+"hints": []
+},
+{
+"f": "AhmiPrint",
+"c": "serif",
+"l": "OFL",
+"repo": "AhmiDarrow/AhmiPrint",
+"sha": "8c97996c6393a9d0f5a4e0e6b099f7e4ad847cb8",
+"gf": {
+"300": "fonts/AhmiPrint-Light.woff2",
+"400": "fonts/AhmiPrint-Regular.woff2",
+"700": "fonts/AhmiPrint-Bold.woff2"
+},
+"var": false,
+"hints": [
+"Slab/Clarendon"
+]
+},
+{
+"f": "Trickster",
+"c": "display",
+"l": "OFL",
+"repo": "velvetyne/Trickster",
+"sha": "751b1fa5fd5293614d0eb4df4962ec195fa243ab",
+"gf": {
+"400": "webfonts/Trickster-Regular.woff2"
+},
+"var": false,
+"hints": []
+},
+{
+"f": "Rot 102R",
+"c": "serif",
+"l": "OFL",
+"repo": "anrt-type/GoticoAntiqua",
+"sha": "e13b3f5a59f8bcccd743190da50838b55352f479",
+"gf": {
+"400": "fonts/Rot-ProtoRoman102R.otf"
+},
+"var": false,
+"hints": [
+"Serif/Humanist Venetian"
+]
+},
+{
+"f": "Spira 110R",
+"c": "serif",
+"l": "OFL",
+"repo": "anrt-type/GoticoAntiqua",
+"sha": "e13b3f5a59f8bcccd743190da50838b55352f479",
+"gf": {
+"400": "fonts/Spira-ProtoRoman110R.otf"
+},
+"var": false,
+"hints": [
+"Serif/Humanist Venetian"
+]
+},
+{
+"f": "Sweynheim Pannartz 115R",
+"c": "serif",
+"l": "OFL",
+"repo": "anrt-type/GoticoAntiqua",
+"sha": "e13b3f5a59f8bcccd743190da50838b55352f479",
+"gf": {
+"400": "fonts/Sweynheim&Pannartz-ProtoRoman115R.otf"
+},
+"var": false,
+"hints": [
+"Serif/Humanist Venetian"
+]
+},
+{
+"f": "Subiaco 120R",
+"c": "serif",
+"l": "OFL",
+"repo": "anrt-type/GoticoAntiqua",
+"sha": "e13b3f5a59f8bcccd743190da50838b55352f479",
+"gf": {
+"400": "fonts/Sweynheim&Pannartz-Subiaco-ProtoRoman120R.otf"
+},
+"var": false,
+"hints": [
+"Serif/Humanist Venetian"
+]
+},
+{
+"f": "Rusch R-Bizarre 103R",
+"c": "serif",
+"l": "OFL",
+"repo": "anrt-type/GoticoAntiqua",
+"sha": "e13b3f5a59f8bcccd743190da50838b55352f479",
+"gf": {
+"400": "fonts/Rusch-R-Bizarre-ProtoRoman103R.otf"
+},
+"var": false,
+"hints": [
+"Serif/Humanist Venetian"
+]
+},
+{
+"f": "Soufflet Vert 106R",
+"c": "serif",
+"l": "OFL",
+"repo": "anrt-type/GoticoAntiqua",
+"sha": "e13b3f5a59f8bcccd743190da50838b55352f479",
+"gf": {
+"400": "fonts/SouffletVert-Hybrid106R.otf"
+},
+"var": false,
+"hints": [
+"Serif/Humanist Venetian"
+]
+},
+{
+"f": "Parix 111R",
+"c": "serif",
+"l": "OFL",
+"repo": "anrt-type/GoticoAntiqua",
+"sha": "e13b3f5a59f8bcccd743190da50838b55352f479",
+"gf": {
+"400": "fonts/Parix-Hybrid111R.otf"
+},
+"var": false,
+"hints": [
+"Serif/Humanist Venetian"
+]
+},
+{
+"f": "Ptolemy Great Primer",
+"c": "serif",
+"l": "OFL",
+"repo": "anrt-type/GoticoAntiqua",
+"sha": "e13b3f5a59f8bcccd743190da50838b55352f479",
+"gf": {
+"400": "fonts/Ptolemy-GreatPrimer18.otf"
+},
+"var": false,
+"hints": [
+"Serif/Humanist Venetian"
+]
+},
+{
+"f": "Jessen Cicero",
+"c": "serif",
+"l": "OFL",
+"repo": "anrt-type/GoticoAntiqua",
+"sha": "e13b3f5a59f8bcccd743190da50838b55352f479",
+"gf": {
+"400": "fonts/Jessen-Cicero12.otf"
+},
+"var": false,
+"hints": [
+"Serif/Humanist Venetian"
+]
+},
+{
+"f": "Hamlet Cicero",
+"c": "serif",
+"l": "OFL",
+"repo": "anrt-type/GoticoAntiqua",
+"sha": "e13b3f5a59f8bcccd743190da50838b55352f479",
+"gf": {
+"400": "fonts/Hamlet-Cicero12.otf"
+},
+"var": false,
+"hints": [
+"Serif/Humanist Venetian"
+]
+}
+]

@@ -115,6 +115,18 @@ for line in FL_LINES:
     if name in FL_DUPES: continue
     if add(rec): added['fontlibrary'] += 1
 
+# ---------- GitHub (foundries' own repos, files served from raw.githubusercontent.com) ----------
+# tools/sources/github.json: one entry per family, files picked per weight key, pinned to a commit.
+# Each repo's license was checked by hand (OFL/MIT/CC0/Bitstream Vera) when it was added.
+if os.path.exists(S('github.json')):
+    for g in json.load(open(S('github.json'), encoding='utf-8')):
+        n, i = split_keys(g['gf'].keys())
+        rec = {'f':g['f'],'c':g['c'],'n':n,'i':i,'t':name_tags(g['f'], g['c']) + [h for h in g['hints'] if '/' in h],'l':g['l'],'s':['latin','latin-ext'],
+               'u':'2026-12-20','h':['gh', g['repo'] + '@' + g['sha']],'gf':g['gf'],'sp':'https://github.com/' + g['repo']}
+        if g.get('var'): rec['gv'] = 1; rec['n'] = [300,400,500,600,700] if n else []; rec['i'] = [300,400,500,600,700] if i else []
+        if 'Deco' in g['hints']: rec['dh'] = 1
+        if add(rec): added['github'] += 1
+
 # ---------- derived Style tags ----------
 def sc(f, tag):
     return score.get(f['f'], {}).get(tag, 50 if tag in f['t'] else 0)
@@ -124,6 +136,13 @@ MODERN_SERIF = (r'fraunces|newsreader|young ?serif|instrument serif|dm serif|lit
                 r'\byrsa|\brasa\b|spectral|\blora\b|crimson pro|\beczar|faustina|domine|noticia|ibm plex serif|noto serif display|kingsbridge|goodfish|gupter|hedvig letters serif|ysabeau|'
                 r'wittgenstein|gelasio|merriweather|amstelvar|stix two text|libertinus serif|comprehension|tenderness|\bmedio\b|minipax|erode|gambetta|zodiak|sentient|rowan|boska|bespoke serif|'
                 r'gambarino|melodrama|lustria|playfair\b|vollkorn|alegreya\b|\bunna\b|rosario|caladea|kaisei|\bsono\b|tinos|linden hill|halant|cormorant\b|\bprata|ovo\b|cardo|labrada|radley|marcellus')
+# Art Deco and its neighbours (Moderne, Nouveau/Secession, inline and engraved caps, Didone display,
+# tall geometric caps), picked by name; Google's Art Deco / Art Nouveau / Didone tags count too.
+DECO = (r'\bdeco\b|moderne|nouveau|gatsby|poiret|limelight|monoton|federo|gruppo|megrim|josefin|tenor sans|marcellus|italiana|\bforum\b|cinzel decorative|'
+        r'abril fatface|bodoni moda|playfair display|yeseva|rozha|vidaloka|\bprata\b|\belsie\b|diplomata|fascinate|\bdorsa\b|smythe|pompiere|big shoulders inline|'
+        r'bungee (hairline|inline|shade)|syncopate|julius sans|\bsail\b|emblema|plaster|bellefair|aboreto|gilda display|fredericka|kalnia|nixie one|wire one|poller one|'
+        r'righteous|geostar|miltonian|bigelow|flamenco|aladin|amarante|aubrey|faculty glyphic|metamorphous|lancelot|almendra display|della respira|gravitas one|^ultra$|'
+        r'unica one|six caps|gloock|dm serif display|imbue|antic didone|belleza|brassia|ouroboros|stint ultra|antonio|corben|playfair\b|cormorant unicase|vast shadow')
 def style_tags(f):
     n = f['f'].lower(); t = set(f['t']); c = f['c']; ws = set(f['n'] + f['i']); out = []
     vintage = sc(f, 'Expressive/Vintage') >= (40 if c == 'display' else 55) or t & {'Theme/Art Deco','Theme/Woodtype','Theme/Tuscan','Theme/Art Nouveau','Theme/Inline','Theme/Shaded','Slab/Clarendon','Serif/Fat Face','Serif/Scotch'} \
@@ -146,6 +165,8 @@ def style_tags(f):
     clean = c == 'sans-serif' and not vintage and not rough and len(ws) >= 3 and (calm >= 120 or swiss or bauhaus or (not f['t'] or set(f['t']) <= {'Sans/Grotesque','Sans/Rounded','Monospace/Monospace','Purpose/Branding','Purpose/Web and UI','Purpose/Editorial','Purpose/Posters','Purpose/Easy Reading'}) and len(ws) >= 5)
     if modern: out.append('Style/Modern')
     if modern_serif: out.append('Style/Modern serif')
+    if f.get('dh') or t & {'Theme/Art Deco','Theme/Art Nouveau'} or ('Serif/Didone' in t and c in ('display','serif') and sc(f, 'Serif/Didone') >= 60) or (c != 'handwriting' and re.search(DECO, n)):
+        out.append('Style/Deco and Moderne')
     if vintage: out.append('Style/Retro')
     if swiss: out.append('Style/Swiss')
     if bauhaus: out.append('Style/Bauhaus')
@@ -187,8 +208,12 @@ for f in F:
     if f.get('x') and 'Style/Retro' in f['t'] and 'latin' in f['s'] and f['c'] in ('display','serif','sans-serif') \
             and not {'Style/Grunge','Theme/Pixel','Theme/Blackletter','Theme/Distressed','Expressive/Awkward','Theme/Wacky'} & set(f['t']) and not NOV.search(f['f']):
         del f['x']; promoted += 1
-print('retro promoted to core', promoted, file=sys.stderr)
-for f in F: f.pop('dl', None)
+# Same for the Deco and Moderne look Leis asked for.
+for f in F:
+    if f.get('x') and 'Style/Deco and Moderne' in f['t'] and 'latin' in f['s'] and not {'Style/Grunge','Theme/Pixel','Theme/Distressed'} & set(f['t']) and not NOV.search(f['f']):
+        del f['x']; promoted += 1
+print('retro/deco promoted to core', promoted, file=sys.stderr)
+for f in F: f.pop('dl', None); f.pop('dh', None)
 
 F.sort(key=lambda x: x['f'].lower())
 with open(out_path, 'w') as fp:

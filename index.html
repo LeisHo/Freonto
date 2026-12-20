@@ -516,7 +516,7 @@ const CAT={'sans-serif':'Sans serif','serif':'Serif','display':'Display','handwr
 const LIC={OFL:['SIL Open Font License 1.1','https://openfontlicense.org'],Apache:['Apache License 2.0','https://www.apache.org/licenses/LICENSE-2.0'],UFL:['Ubuntu Font Licence 1.0','https://ubuntu.com/legal/font-licence'],MIT:['MIT License','https://opensource.org/license/mit'],ITF:['ITF Free Font License (Fontshare)','https://www.fontshare.com/licenses/itf-ffl'],CC0:['CC0 public domain dedication','https://creativecommons.org/publicdomain/zero/1.0/'],PD:['Public domain','https://fontlibrary.org/en/guidebook/public_domain'],Vera:['Bitstream Vera License','https://www.gnome.org/fonts/'],Unlicense:['The Unlicense','https://unlicense.org']};
 const LICNOTE={ITF:'Free to use in commercial work. Load it from Fontshare or download it there; you may not resell or redistribute the font files themselves.'};
 const specUrl=f=>f.sp||'https://fonts.google.com/specimen/'+encodeURIComponent(f.f).replace(/%20/g,'+');
-const SRCNAME={g:'Google Fonts',fs:'Fontsource',sh:'Fontshare',fl:'Font Library'};
+const SRCNAME={g:'Google Fonts',fs:'Fontsource',sh:'Fontshare',fl:'Font Library',gh:'GitHub'};
 const WN={100:'Thin',200:'Extra light',300:'Light',400:'Regular',500:'Medium',600:'Semibold',700:'Bold',800:'Extra bold',900:'Black'};
 const ROLES=['','Heading','Body','UI','Display','Accent','Mono / code','Logo'];
 const GROUPS=[['Style','Style and era'],['Sans','Sans serif style'],['Serif','Serif style'],['Slab','Slab serif'],['Monospace','Monospace'],['Expressive','Mood'],['Theme','Theme'],['Script','Script and cursive'],['Purpose','Purpose'],['Special use','Special use'],['Seasonal','Seasonal']];
@@ -653,7 +653,13 @@ function fontCss(f,pairs){const s=srcOf(f),id=f.h&&f.h[1];
   if(s==='fs')return pairs.map(([w,it])=>FSCDN+id+'/'+w+(it?'-italic':'')+'.css');
   if(s==='sh')return['https://api.fontshare.com/v2/css?f[]='+id+'@'+[...new Set(pairs.map(([w,it])=>w+(it?1:0)))].join(',')+'&display=swap'];
   if(s==='fl')return['https://fontlibrary.org/face/'+id];
+  if(s==='gh')return['data:text/css;charset=utf-8,'+encodeURIComponent(ghFaces(f))];
   return[]}
+/* Fonts published in a foundry's own GitHub repo: @font-face rules pointing at the files on
+   raw.githubusercontent.com, pinned to a commit (h[1] = 'owner/repo@sha', gf = weight key -> path) */
+function ghFaces(f,pairs){const[repo,sha]=f.h[1].split('@');const base='https://raw.githubusercontent.com/'+repo+'/'+sha+'/';
+  const want=pairs&&pairs.length?new Set(pairs.map(([w,it])=>(it?'i':'')+w)):null;
+  return Object.entries(f.gf).filter(([k])=>!want||want.has(k)||f.gv).map(([k,p])=>`@font-face{font-family:'${f.f.replace(/'/g,'')}';font-style:${k[0]==='i'?'italic':'normal'};font-weight:${f.gv?'100 900':k.replace('i','')};font-display:swap;src:url('${base+p.split('/').map(encodeURIComponent).join('/')}')}`).join('\n')}
 function gspec(pairs){const u=[...new Set(pairs.map(([w,i])=>(i?1:0)+','+w))].sort((a,b)=>{const x=a.split(',').map(Number),y=b.split(',').map(Number);return x[0]-y[0]||x[1]-y[1]});return pairs.some(p=>p[1])?'ital,wght@'+u.join(';'):'wght@'+u.map(x=>x.split(',')[1]).join(';')}
 const allPairs=f=>[...f.n.map(w=>[w,false]),...f.i.map(w=>[w,true])];
 function loadStyles(f,pairs,cb){if(!pairs||!pairs.length)pairs=allPairs(f);if(srcOf(f)==='g'){want(f.f,gspec(pairs),cb);return}Promise.all(fontCss(f,pairs).map(addCss)).then(()=>cb&&cb())}
@@ -927,7 +933,7 @@ function exportData(l){
   const g=l.items.filter(it=>srcOf(byName.get(it.family))==='g');
   const pairsOf=(f,it)=>{const w=[...it.weights].sort((a,b)=>a-b);const n=w.filter(x=>f.n.includes(x)),i=it.italic?w.filter(x=>f.i.includes(x)):[];return[...(n.length?n:w).map(x=>[x,false]),...i.map(x=>[x,true])]};
   const fonts=l.items.map(it=>{const f=byName.get(it.family)||{f:it.family,n:[],i:[]};const src=srcOf(f);return{family:it.family,role:it.role||null,category:CAT[f.c]||null,weights:[...it.weights].sort((a,b)=>a-b),italic:!!it.italic,
-      cssFontFamily:`${cssFam(f)}, ${fb(f.c)}`,faceFamilies:f.fm||null,source:SRCNAME[src],cssUrls:src==='g'?null:[...new Set(fontCss(f,pairsOf(f,it)))],variableAxes:f.a||null,license:LIC[f.l]?.[0]||null,licenseUrl:f.lu||LIC[f.l]?.[1]||null,licenseNote:LICNOTE[f.l]||null,specimen:specUrl(f),tags:f.t||[],myTags:myTags(it.family)}});
+      cssFontFamily:`${cssFam(f)}, ${fb(f.c)}`,faceFamilies:f.fm||null,source:SRCNAME[src],cssUrls:src==='g'||src==='gh'?null:[...new Set(fontCss(f,pairsOf(f,it)))],fontFaceCss:src==='gh'?ghFaces(f,pairsOf(f,it)):null,variableAxes:f.a||null,license:LIC[f.l]?.[0]||null,licenseUrl:f.lu||LIC[f.l]?.[1]||null,licenseNote:LICNOTE[f.l]||null,specimen:specUrl(f),tags:f.t||[],myTags:myTags(it.family)}});
   return{name:l.name,exportedAt:new Date().toISOString(),source:'Free font library (every font is free for commercial use; see each license)',googleFontsCss:g.length?gcss(g):null,otherCss:[...new Set(fonts.flatMap(f=>f.cssUrls||[]))],fonts};
 }
 function exportText(l,fmt){
@@ -936,7 +942,8 @@ function exportText(l,fmt){
   const key=f=>f.role?slug(f.role):slug(f.family);
   const v=(f,ix)=>'--font-'+key(f)+(d.fonts.filter(x=>key(x)===key(f)).length>1?'-'+(ix+1):'');
   const imports=[d.googleFontsCss,...d.otherCss].filter(Boolean).map(u=>`@import url('${u}');`).join('\n');
-  if(fmt==='css')return `/* ${l.name}: fonts exported from Free font library */\n${imports}\n\n:root {\n${d.fonts.map((f,ix)=>`  ${v(f,ix)}: ${f.cssFontFamily}; /* ${f.weights.join(', ')}${f.italic?' + italic':''} · ${f.license}${f.faceFamilies?' · one family per weight: '+f.weights.map(w=>w+" '"+(f.faceFamilies[w]||'')+"'").join(', '):''} */`).join('\n')}\n}\n`;
+  const faces=d.fonts.map(f=>f.fontFaceCss).filter(Boolean).join('\n');
+  if(fmt==='css')return `/* ${l.name}: fonts exported from Free font library */\n${imports}\n${faces?faces+'\n':''}\n:root {\n${d.fonts.map((f,ix)=>`  ${v(f,ix)}: ${f.cssFontFamily}; /* ${f.weights.join(', ')}${f.italic?' + italic':''} · ${f.license}${f.faceFamilies?' · one family per weight: '+f.weights.map(w=>w+" '"+(f.faceFamilies[w]||'')+"'").join(', '):''} */`).join('\n')}\n}\n`;
   return `# Fonts for ${l.name}\n\nAll fonts below are free to use in commercial and public apps. The source and license are listed for each one.\n\n| Font | Role | Weights | Italic | Category | License | My tags |\n|---|---|---|---|---|---|---|\n${d.fonts.map(f=>`| [${f.family}](${f.specimen}) (${f.source}) | ${f.role||'—'} | ${f.weights.join(', ')} | ${f.italic?'Yes':'No'} | ${f.category||''} | [${f.license}](${f.licenseUrl}) | ${f.myTags.join(', ')||'—'} |`).join('\n')}\n\n## Load them on the web\n\n\`\`\`html\n${[d.googleFontsCss,...d.otherCss].filter(Boolean).map(u=>`<link rel="stylesheet" href="${u}">`).join('\n')}\n\`\`\`\n\n## CSS font stacks\n\n\`\`\`css\n${d.fonts.map(f=>`/* ${f.role||f.family} */ font-family: ${f.cssFontFamily};`).join('\n')}\n\`\`\`\n\n## For native or offline apps\n\nDownload each family from its link above and bundle only the weights listed. Keep the license file next to the font files. Fontshare fonts (ITF Free Font License) are free for commercial use but must be downloaded from Fontshare, not redistributed.\n`;
 }
 let expList=null,expFmt='json',dl=null;
