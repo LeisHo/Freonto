@@ -194,6 +194,13 @@ plus the two files that folder was missing (tools/build_catalogue.py,
 saves). Removed the matching items from PROJECT_PROGRESS.md and
 PROJECT_SUMMARY.txt.
 
+--------------------------------------------------------------------------------
+2026-12-20  -  12:11 PM UTC
+
+Correction: the entry above headed "12:40 PM UTC" was really written at about
+12:10 PM UTC (checked against the system clock). The time was estimated
+instead of read. Left in place per the append-only rule.
+
 ================================================================================
 APPEND-ONLY. Never rewrite, reorder, or delete a prior entry, even to fix
 formatting (CLAUDE.md §4a / Never-Skip rule #3). If an entry needs a
