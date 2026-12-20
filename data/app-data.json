@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-20T12:26:17.037Z",
+ "savedAt": "2026-12-20T12:26:20.327Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -347,10 +347,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Excon",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797769575639
+   "updated": 1797769579088
   },
   {
    "id": "mxvmsoom34h62",
