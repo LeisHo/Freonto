@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-20T12:24:41.325Z",
+ "savedAt": "2026-12-20T12:24:45.076Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -275,10 +275,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Wix Madefor Display",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797769478751
+   "updated": 1797769483874
   },
   {
    "id": "mxvmsoom34h62",
