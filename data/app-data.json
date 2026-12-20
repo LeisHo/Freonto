@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-20T12:27:28.128Z",
+ "savedAt": "2026-12-20T12:28:44.766Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -419,10 +419,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Miranda Sans",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797769646927
+   "updated": 1797769723565
   },
   {
    "id": "mxvmsoom34h62",
