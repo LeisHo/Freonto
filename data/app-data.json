@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-20T12:24:35.361Z",
+ "savedAt": "2026-12-20T12:24:38.707Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -257,10 +257,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Teachers",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797769474159
+   "updated": 1797769477505
   },
   {
    "id": "mxvmsoom34h62",
