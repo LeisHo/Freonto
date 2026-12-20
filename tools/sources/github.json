@@ -843,5 +843,1222 @@
 "hints": [
 "Serif/Humanist Venetian"
 ]
+},
+{
+"f": "Bedford",
+"c": "display",
+"l": "OFL",
+"repo": "23kb/bedford-font",
+"sha": "4cdfec874ff0505fdfaf858d53262f6b3aa4114c",
+"gf": {
+"400": "font/Bedford-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Ornate",
+"Look/Arabesque and Eastern-inspired"
+]
+},
+{
+"f": "Morata",
+"c": "display",
+"l": "OFL",
+"repo": "Arkadia95/morata",
+"sha": "ea5f89cc56ee6ffd798926ebc3b105fbd3261d90",
+"gf": {
+"400": "fonts/otf/Morata-Regular.otf"
+},
+"var": false,
+"hints": [
+"Look/Experimental"
+]
+},
+{
+"f": "Rally Display",
+"c": "display",
+"l": "OFL",
+"repo": "Bronnel721/Rally-Display",
+"sha": "06d2762c3a5f7b87b49b0dca0fb9fd59641bfa95",
+"gf": {
+"100": "Exports/OTF/RallyDisplay-Thin.otf",
+"200": "Exports/OTF/RallyDisplay-ExtraLight.otf",
+"300": "Exports/OTF/RallyDisplay-Light.otf",
+"400": "Exports/OTF/RallyDisplay-Regular.otf",
+"500": "Exports/OTF/RallyDisplay-Medium.otf",
+"600": "Exports/OTF/RallyDisplay-SemiBold.otf",
+"700": "Exports/OTF/RallyDisplay-Bold.otf",
+"800": "Exports/OTF/RallyDisplay-ExtraBold.otf",
+"900": "Exports/OTF/RallyDisplay-Black.otf"
+},
+"var": false,
+"hints": [
+"Look/Comic"
+]
+},
+{
+"f": "Baukunst Wien",
+"c": "display",
+"l": "OFL",
+"repo": "DominikScholz/baukunst-wien",
+"sha": "c19331e0d41643ad02a916b00bb9978ae55df5e0",
+"gf": {
+"300": "Baukunst Wien/Web/BaukunstWien-Light.woff2",
+"400": "Baukunst Wien/Web/BaukunstWien-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Theme/Art Nouveau",
+"Deco"
+]
+},
+{
+"f": "LCT Mogi",
+"c": "display",
+"l": "OFL",
+"repo": "LCTipografi/LCT-Mogi",
+"sha": "7075c3c16729859f56fb16ba25ecf1130c8cd018",
+"gf": {
+"400": "Fonts/Variable/LCTMogi-VF.ttf"
+},
+"var": true,
+"hints": [
+"Look/Fat face",
+"Look/Bubbly and blobby"
+]
+},
+{
+"f": "Moryarti Sans",
+"c": "display",
+"l": "OFL",
+"repo": "MORYARTI-inc/moryarti-sans-ltd",
+"sha": "91db6544b82de978b44113f05c078062e0154857",
+"gf": {
+"400": "fonts/webfonts/MoryartiSansLimited-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Experimental"
+]
+},
+{
+"f": "Nose Transport",
+"c": "display",
+"l": "OFL",
+"repo": "Nose-Design/Nose-Transport",
+"sha": "35b57ac404308be677ab2e5b2014574f0cd80148",
+"gf": {
+"400": "docs/assets/NoseTransport16-RegularDot.woff2"
+},
+"var": false,
+"hints": [
+"Look/Sci-fi"
+]
+},
+{
+"f": "Nerathis",
+"c": "display",
+"l": "OFL",
+"repo": "Paul1969White/nerathis-font",
+"sha": "f4807e54d25f88e78a83813dd987aafd6cac0fdc",
+"gf": {
+"400": "fonts/webfonts/Nerathis-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Medieval and fantasy"
+]
+},
+{
+"f": "MeloType",
+"c": "display",
+"l": "CC0",
+"repo": "ProjectMeloDRAMa/MeloType",
+"sha": "1e6eb1e18438c3fc98239a9f07574215b87a414b",
+"gf": {
+"400": "MeloType-Regular.ttf"
+},
+"var": false,
+"hints": [
+"Look/Geometric display"
+]
+},
+{
+"f": "Flux",
+"c": "display",
+"l": "OFL",
+"repo": "Ralphbruens/Flux",
+"sha": "ac4f77bb4169863ddff602f7209031d8fd909d1b",
+"gf": {
+"400": "fonts/WOFF2/FluxVF.woff2"
+},
+"var": false,
+"hints": [
+"Look/Experimental"
+]
+},
+{
+"f": "Hebdomadal",
+"c": "display",
+"l": "OFL",
+"repo": "RandomMaerks/Hebdomadal",
+"sha": "66d7327420e4c98712a31809e386cb5309f145b7",
+"gf": {
+"400": "fonts/Hebdomadal.woff2"
+},
+"var": false,
+"hints": [
+"Look/Ornate"
+]
+},
+{
+"f": "Aurethalen",
+"c": "display",
+"l": "OFL",
+"repo": "The-Gilded-Threshold/aurethalen",
+"sha": "b736649c32b9a4be6a69399a58daae00ec6d2009",
+"gf": {
+"400": "fonts/webfonts/Aurethalen-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Ornate"
+]
+},
+{
+"f": "Morana",
+"c": "display",
+"l": "OFL",
+"repo": "VeskoRadic/morana-font",
+"sha": "a56f8ae22a2a374cdb8ef2fb19e9ac2235566f94",
+"gf": {
+"400": "morana.otf"
+},
+"var": false,
+"hints": [
+"Look/Ornate"
+]
+},
+{
+"f": "Eleko",
+"c": "display",
+"l": "OFL",
+"repo": "Zfinix/eleko",
+"sha": "1d4b0af08b8d20e5d08373d21170ee17cac85a1d",
+"gf": {
+"400": "fonts/variable/Eleko[wght].ttf"
+},
+"var": true,
+"hints": [
+"Look/Experimental",
+"Look/Arabesque and Eastern-inspired"
+]
+},
+{
+"f": "Gnomus Clay",
+"c": "display",
+"l": "OFL",
+"repo": "agentic-work/gnomus-clay",
+"sha": "c88af037ba7613172a49b348c036f73c47b339ef",
+"gf": {
+"400": "GnomusClay-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Bubbly and blobby",
+"Look/Handmade and sketchy"
+]
+},
+{
+"f": "Gnomus Clay Relief",
+"c": "display",
+"l": "OFL",
+"repo": "agentic-work/gnomus-clay",
+"sha": "c88af037ba7613172a49b348c036f73c47b339ef",
+"gf": {
+"400": "GnomusClayRelief-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Shadow and 3D",
+"Look/Bubbly and blobby"
+]
+},
+{
+"f": "Alawonn",
+"c": "display",
+"l": "OFL",
+"repo": "alawonn/alawonn-font",
+"sha": "79e6ca0be83617947d8b334124db987106390c36",
+"gf": {
+"400": "dist/Alawonn-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Geometric display"
+]
+},
+{
+"f": "Shalymenov Block",
+"c": "display",
+"l": "OFL",
+"repo": "alexander-shalymenov/shalymenov-block",
+"sha": "d37f965652806b095edb5fe7761a4c93d5759fc5",
+"gf": {
+"300": "fonts/webfonts/ShalymenovBlock-Light.woff2",
+"400": "fonts/webfonts/ShalymenovBlock-Regular.woff2",
+"700": "fonts/webfonts/ShalymenovBlock-Bold.woff2",
+"800": "fonts/webfonts/ShalymenovBlock-ExtraBold.woff2"
+},
+"var": false,
+"hints": [
+"Look/Brutalist",
+"Look/Geometric display"
+]
+},
+{
+"f": "Beam Gothic",
+"c": "display",
+"l": "OFL",
+"repo": "almartin82/beam-gothic",
+"sha": "df1eace4bb2127827cbe57daee4c5af74196c37c",
+"gf": {
+"400": "fonts/webfonts/BeamGothic-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Brutalist"
+]
+},
+{
+"f": "Forty Yaks",
+"c": "display",
+"l": "OFL",
+"repo": "andrew-dougie/40-yaks",
+"sha": "6bc2e38fa5285b199d3896dfbf2bb8043baa53fd",
+"gf": {
+"400": "fonts/woff2/FortyYaks-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Brutalist",
+"Look/Experimental"
+]
+},
+{
+"f": "Crusted Cheese",
+"c": "display",
+"l": "OFL",
+"repo": "andrew-dougie/crusted-cheese",
+"sha": "7b0a9fe58ac67d6e46c3b5b4a86490cfb469aa39",
+"gf": {
+"400": "fonts/woff2/CrustedCheese-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Bubbly and blobby",
+"Look/Comic"
+]
+},
+{
+"f": "Cali Display",
+"c": "display",
+"l": "OFL",
+"repo": "anxkhn/cali-display",
+"sha": "7c4a19b318dda7bb5b55d03642ac2506a8ddcf0b",
+"gf": {
+"400": "fonts/CaliDisplay-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Handmade and sketchy"
+]
+},
+{
+"f": "Braah One",
+"c": "display",
+"l": "OFL",
+"repo": "artandtype/Braah",
+"sha": "2b7ba2ea006af5a55313158531b6f0b71eca5ff8",
+"gf": {
+"400": "fonts/webfonts/BraahOne-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Comic",
+"Look/Fat face"
+]
+},
+{
+"f": "York and Steele",
+"c": "display",
+"l": "OFL",
+"repo": "barbershop/York-and-Steele",
+"sha": "f2fbab4730e1ba308940ea4f0ad53a817f587a9a",
+"gf": {
+"400": "fonts/YorkandSteele-01-002-Regular.otf"
+},
+"var": false,
+"hints": [
+"Look/Stencil"
+]
+},
+{
+"f": "Art Disco",
+"c": "display",
+"l": "OFL",
+"repo": "barrymieny/art-disco",
+"sha": "046fa6ad77017a8b1799f9415febea3758bfdb2a",
+"gf": {
+"400": "fonts/webfonts/ArtDisco-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Theme/Art Deco",
+"Deco",
+"Look/Neon and 80s"
+]
+},
+{
+"f": "Sotoportego",
+"c": "display",
+"l": "OFL",
+"repo": "benwiggy/sotoportego",
+"sha": "14197aeff941cde9962ef937e00ce5b72ac5506a",
+"gf": {
+"400": "Sotoportego.otf"
+},
+"var": false,
+"hints": [
+"Look/Inline"
+]
+},
+{
+"f": "Lift-Off",
+"c": "display",
+"l": "OFL",
+"repo": "cjkeithley/Lift-Off_Stencil_Font",
+"sha": "9924f795544adab0017ebaf784a1d53b41728ddd",
+"gf": {
+"400": "fonts/LiftOff-Regular.otf"
+},
+"var": false,
+"hints": [
+"Look/Stencil",
+"Look/Sci-fi"
+]
+},
+{
+"f": "Lift-Off Worn",
+"c": "display",
+"l": "OFL",
+"repo": "cjkeithley/Lift-Off_Stencil_Font",
+"sha": "9924f795544adab0017ebaf784a1d53b41728ddd",
+"gf": {
+"400": "fonts/LiftOff-Worn.otf"
+},
+"var": false,
+"hints": [
+"Look/Stencil",
+"Look/Distressed"
+]
+},
+{
+"f": "Coddy Round",
+"c": "display",
+"l": "OFL",
+"repo": "coddytech/coddy-round",
+"sha": "d429d47be4209dcb7d65072a72c3a841cf0b10a5",
+"gf": {
+"400": "fonts/webfonts/CoddyRound-Regular.woff2",
+"500": "fonts/webfonts/CoddyRound-Medium.woff2",
+"600": "fonts/webfonts/CoddyRound-SemiBold.woff2",
+"700": "fonts/webfonts/CoddyRound-Bold.woff2",
+"800": "fonts/webfonts/CoddyRound-ExtraBold.woff2"
+},
+"var": false,
+"hints": [
+"Look/Sci-fi"
+]
+},
+{
+"f": "Ancial",
+"c": "display",
+"l": "OFL",
+"repo": "coursweb/ancial-font",
+"sha": "1c22678d5a2c0c0c544282e48faed92879d2651f",
+"gf": {
+"400": "fonts/webfonts/Ancial-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Medieval and fantasy",
+"Look/Sci-fi"
+]
+},
+{
+"f": "Bukvotron",
+"c": "display",
+"l": "OFL",
+"repo": "darko-sys/bukvotron",
+"sha": "27ae0bebc0575f7c777056300486bb67c2c34604",
+"gf": {
+"400": "fonts/Bukvotron-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Sci-fi"
+]
+},
+{
+"f": "Nudles",
+"c": "display",
+"l": "OFL",
+"repo": "daytonamess/Nudles",
+"sha": "21258d65bbfb57182e8233ae19f66827562bfe26",
+"gf": {
+"100": "fonts/webfonts/Nudles-Thin.woff2",
+"400": "fonts/webfonts/Nudles-Regular.woff2",
+"700": "fonts/webfonts/Nudles-Bold.woff2"
+},
+"var": false,
+"hints": [
+"Look/Psychedelic",
+"Look/Experimental"
+]
+},
+{
+"f": "Zuriel",
+"c": "display",
+"l": "OFL",
+"repo": "daytonamess/Zuriel",
+"sha": "51565a1256fee99983bb3fba81f57892b12b7e0e",
+"gf": {
+"400": "fonts/otf (no autohint)/Zuriel-Plain.otf"
+},
+"var": false,
+"hints": [
+"Look/Experimental",
+"Look/Ornate"
+]
+},
+{
+"f": "Zuriel Thorns",
+"c": "display",
+"l": "OFL",
+"repo": "daytonamess/Zuriel",
+"sha": "51565a1256fee99983bb3fba81f57892b12b7e0e",
+"gf": {
+"400": "fonts/otf (no autohint)/Zuriel-Thorns.otf"
+},
+"var": false,
+"hints": [
+"Look/Gothic and blackletter",
+"Look/Experimental"
+]
+},
+{
+"f": "Kalmunt",
+"c": "display",
+"l": "OFL",
+"repo": "drinking-code/kalmunt",
+"sha": "6d126bd71ca0a9c86a37aed678e6e04ffebe54b4",
+"gf": {
+"400": "out/kalmunt.ttf"
+},
+"var": false,
+"hints": [
+"Look/Fat face"
+]
+},
+{
+"f": "Brokken",
+"c": "display",
+"l": "OFL",
+"repo": "eisensafran/brokken",
+"sha": "eb0e166939cf2ed06b9a1816f20881fccbe54018",
+"gf": {
+"100": "fonts/otf/Brokken-Thin.otf",
+"300": "fonts/otf/Brokken-Light.otf",
+"400": "fonts/otf/Brokken-Regular.otf",
+"600": "fonts/otf/Brokken-Semibold.otf",
+"700": "fonts/otf/Brokken-Bold.otf"
+},
+"var": false,
+"hints": [
+"Look/Brutalist",
+"Look/Medieval and fantasy"
+]
+},
+{
+"f": "Nafile",
+"c": "display",
+"l": "OFL",
+"repo": "ertekinno/nafile",
+"sha": "991a35d44a0e5b8e4ffeb08b8e8f1a8c0905064c",
+"gf": {
+"100": "fonts/webfonts/Nafile-Thin.woff2",
+"300": "fonts/webfonts/Nafile-Light.woff2",
+"400": "fonts/webfonts/Nafile-Regular.woff2",
+"700": "fonts/webfonts/Nafile-Bold.woff2",
+"900": "fonts/webfonts/Nafile-Black.woff2"
+},
+"var": false,
+"hints": [
+"Look/Arabesque and Eastern-inspired"
+]
+},
+{
+"f": "New Venus",
+"c": "display",
+"l": "OFL",
+"repo": "evelynlin922/new-venus",
+"sha": "250041913e9c6026aec9834252960906c7f1dc49",
+"gf": {
+"400": "fonts/NewVenusAdvanced-Regular.otf"
+},
+"var": false,
+"hints": [
+"Look/Experimental"
+]
+},
+{
+"f": "NLS Display 1968",
+"c": "display",
+"l": "OFL",
+"repo": "gondwanagenesis/the-mother-of-all-fonts",
+"sha": "d7d48daa1ead1458daf99ba401e3f5e01d107bed",
+"gf": {
+"400": "Webfonts/NLS-Display-1968-Humanist.woff2"
+},
+"var": false,
+"hints": [
+"Look/Neon and 80s"
+]
+},
+{
+"f": "Heldenlied Minuskel",
+"c": "display",
+"l": "OFL",
+"repo": "heldenlied-rpg/heldenlied-minuskel-font",
+"sha": "be48402a250347f60e759f39abebef2745c23dda",
+"gf": {
+"400": "fonts/webfonts/HeldenliedMinuskel-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Medieval and fantasy"
+]
+},
+{
+"f": "Marjorie",
+"c": "display",
+"l": "OFL",
+"repo": "inkxel/marjorie",
+"sha": "0cf430a83bfc251adb25a1ce964d9b37ef23628a",
+"gf": {
+"400": "fonts/Marjorie-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Theme/Art Deco",
+"Deco"
+]
+},
+{
+"f": "Pelicula",
+"c": "display",
+"l": "OFL",
+"repo": "jackkershaw/pelicula",
+"sha": "e232533eb4214932c0cf966bc5d914d3085097e0",
+"gf": {
+"400": "Pelicula.otf"
+},
+"var": false,
+"hints": [
+"Look/Brutalist",
+"Look/Graffiti and street"
+]
+},
+{
+"f": "Genaminto",
+"c": "display",
+"l": "OFL",
+"repo": "jetsmaxstudio/Genaminto",
+"sha": "f6b0b6df13ae7b1af41d4d5be14b5fec25079054",
+"gf": {
+"400": "fonts/otf/Genaminto-Regular.otf"
+},
+"var": false,
+"hints": [
+"Look/Experimental"
+]
+},
+{
+"f": "Runtti",
+"c": "display",
+"l": "OFL",
+"repo": "juusohai/Runtti",
+"sha": "924ac0239e1628acf6c51e65795f378da781d0e9",
+"gf": {
+"400": "fonts/webfonts/Runtti-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Brutalist",
+"Look/Geometric display"
+]
+},
+{
+"f": "Panamericana",
+"c": "display",
+"l": "OFL",
+"repo": "leskah/Panamericana-typeface",
+"sha": "fe6df04fa71349c5f5fea8fa3b477c715e51c22f",
+"gf": {
+"400": "fonts/woff2/Panamericana-Display.woff2"
+},
+"var": false,
+"hints": [
+"Look/Western",
+"Look/Circus and Victorian"
+]
+},
+{
+"f": "On Top",
+"c": "display",
+"l": "OFL",
+"repo": "lrkqz/ontop-font",
+"sha": "c4a6ea3c3a93f1ce03871b19c67eeee10870024c",
+"gf": {
+"400": "fonts/webfonts/OnTop-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Fat face"
+]
+},
+{
+"f": "Honoria",
+"c": "display",
+"l": "OFL",
+"repo": "lvcivs/honoria-font",
+"sha": "290417b531dfeaff9e8f50f41705f7f189041e40",
+"gf": {
+"400": "Honoria-Regular.otf"
+},
+"var": false,
+"hints": [
+"Theme/Art Deco",
+"Deco"
+]
+},
+{
+"f": "Riottosa",
+"c": "display",
+"l": "OFL",
+"repo": "marcogoranromano/riottosa",
+"sha": "170f34e8c40bd78b53e541d71b887fd0f2efb45e",
+"gf": {
+"400": "docs/fonts/variable/RiottosaVF.woff2"
+},
+"var": true,
+"hints": [
+"Look/Graffiti and street",
+"Look/Experimental"
+]
+},
+{
+"f": "Kytoon One",
+"c": "display",
+"l": "OFL",
+"repo": "michaelsfonts/kytoon",
+"sha": "83fee135d7d561a7dadd960c8e8ae14686fae7db",
+"gf": {
+"400": "fonts/webfonts/KytoonOne-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Bubbly and blobby"
+]
+},
+{
+"f": "Lunar Blob",
+"c": "display",
+"l": "OFL",
+"repo": "mixfont/lunar-blob",
+"sha": "4378d31d22167e37fdccd18351ce351419230654",
+"gf": {
+"400": "fonts/ttf/LunarBlob-Regular.ttf"
+},
+"var": false,
+"hints": [
+"Look/Bubbly and blobby",
+"Look/Psychedelic"
+]
+},
+{
+"f": "Coaster Sans",
+"c": "display",
+"l": "OFL",
+"repo": "mother-type/CoasterSans",
+"sha": "c6d8e8462c2942f696f3ce48e332c0d26f56e2ed",
+"gf": {
+"400": "fonts/CoasterSans-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Experimental"
+]
+},
+{
+"f": "NCR Skade",
+"c": "display",
+"l": "OFL",
+"repo": "najah-pktr/NCR-Skade",
+"sha": "4548ab6809e933dd0e229fb694185b20aa417f74",
+"gf": {
+"400": "NCR-Skade-Regular.otf"
+},
+"var": false,
+"hints": [
+"Look/Medieval and fantasy"
+]
+},
+{
+"f": "Neosfera Display",
+"c": "display",
+"l": "OFL",
+"repo": "neosferabr/neosfera-fonts",
+"sha": "3224e5166cf71c54373db22c4262ff29adc55533",
+"gf": {
+"400": "fonts/neosferadisplay/webfonts/NeosferaDisplay-Regular.woff2",
+"700": "fonts/neosferadisplay/webfonts/NeosferaDisplay-Bold.woff2",
+"900": "fonts/neosferadisplay/webfonts/NeosferaDisplay-Black.woff2"
+},
+"var": false,
+"hints": [
+"Look/Fat face"
+]
+},
+{
+"f": "Neosfera Dither",
+"c": "display",
+"l": "OFL",
+"repo": "neosferabr/neosfera-fonts",
+"sha": "3224e5166cf71c54373db22c4262ff29adc55533",
+"gf": {
+"400": "fonts/neosferadither/webfonts/NeosferaDither-Regular.woff2",
+"700": "fonts/neosferadither/webfonts/NeosferaDither-Bold.woff2"
+},
+"var": false,
+"hints": [
+"Look/Glitch",
+"Look/Experimental"
+]
+},
+{
+"f": "Neosfera Glitch",
+"c": "display",
+"l": "OFL",
+"repo": "neosferabr/neosfera-fonts",
+"sha": "3224e5166cf71c54373db22c4262ff29adc55533",
+"gf": {
+"400": "fonts/neosferaglitch/webfonts/NeosferaGlitch-Regular.woff2",
+"700": "fonts/neosferaglitch/webfonts/NeosferaGlitch-Bold.woff2"
+},
+"var": false,
+"hints": [
+"Look/Glitch"
+]
+},
+{
+"f": "Newell",
+"c": "display",
+"l": "OFL",
+"repo": "newellink/newell-typeface",
+"sha": "1b486b61adc4d1e78361bf3bcb733fde2b023aed",
+"gf": {
+"300": "releases/Newell-Light.ttf",
+"400": "releases/Newell-Regular.woff2",
+"700": "releases/Newell-Bold.ttf",
+"900": "releases/Newell-Black.ttf"
+},
+"var": false,
+"hints": [
+"Look/Geometric display",
+"Look/Inline"
+]
+},
+{
+"f": "Tangent",
+"c": "display",
+"l": "OFL",
+"repo": "newellink/tangent-typeface",
+"sha": "ce78a93e556690051ca27fca18bd23cf2908f44c",
+"gf": {
+"400": "releases/Tangent-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Geometric display"
+]
+},
+{
+"f": "Afterhours Display",
+"c": "display",
+"l": "OFL",
+"repo": "nicolasesanchez50/afterhours-font",
+"sha": "3abbd6d6daf644b642c3b6cbf1255ddd77c1ee24",
+"gf": {
+"400": "Afterhours-Display.otf"
+},
+"var": false,
+"hints": [
+"Look/Gothic and blackletter",
+"Look/Sci-fi"
+]
+},
+{
+"f": "VT666",
+"c": "display",
+"l": "OFL",
+"repo": "nilor-corp/vt666",
+"sha": "110072c5b5706cd350ec634b884d6ee2cd757646",
+"gf": {
+"900": "fonts/VT666-WideUltraBlack.woff2"
+},
+"var": false,
+"hints": [
+"Look/Pixel",
+"Look/Fat face"
+]
+},
+{
+"f": "Faucet",
+"c": "display",
+"l": "CC0",
+"repo": "ninapilar/FaucetFont",
+"sha": "526fd643930698afbee6137161602c1c18b60dd3",
+"gf": {
+"400": "Faucet.otf"
+},
+"var": false,
+"hints": [
+"Look/Psychedelic",
+"Look/Horror"
+]
+},
+{
+"f": "Four by Four",
+"c": "display",
+"l": "OFL",
+"repo": "noponies/four-by-four",
+"sha": "185c0e6a0d217c2aefdd53ff0502bad4a0623328",
+"gf": {
+"400": "fonts/otf/FourbyFour-Dressed.otf"
+},
+"var": false,
+"hints": [
+"Look/Wood type"
+]
+},
+{
+"f": "Four by Four Roughsawn",
+"c": "display",
+"l": "OFL",
+"repo": "noponies/four-by-four",
+"sha": "185c0e6a0d217c2aefdd53ff0502bad4a0623328",
+"gf": {
+"400": "fonts/otf/FourbyFour-Roughsawn.otf"
+},
+"var": false,
+"hints": [
+"Look/Wood type",
+"Look/Distressed"
+]
+},
+{
+"f": "Klem Country",
+"c": "display",
+"l": "OFL",
+"repo": "plainblackcreative/klem-country",
+"sha": "f5cba3242de19c8d58b4cf3b3bcc6035928d58e1",
+"gf": {
+"400": "fonts/webfonts/KlemCountry-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Western"
+]
+},
+{
+"f": "Klem Country Rough",
+"c": "display",
+"l": "OFL",
+"repo": "plainblackcreative/klem-country",
+"sha": "f5cba3242de19c8d58b4cf3b3bcc6035928d58e1",
+"gf": {
+"400": "fonts/webfonts/KlemCountryRough-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Western",
+"Look/Distressed"
+]
+},
+{
+"f": "Laviacio Display",
+"c": "display",
+"l": "OFL",
+"repo": "preig88/laviacio",
+"sha": "17d81a96559f998a9ee64bd35a933854a61e1bf2",
+"gf": {
+"400": "fonts/webfonts/LaviacioDisplay-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Stencil",
+"Expressive/Vintage"
+]
+},
+{
+"f": "Kamphaeng",
+"c": "display",
+"l": "OFL",
+"repo": "rcampbellbassac/Kamphaeng",
+"sha": "3fc25573b7f736e2ec4dd58d60ee3a6aa06accec",
+"gf": {
+"400": "fonts/Kamphaeng-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Stencil",
+"Look/Fat face"
+]
+},
+{
+"f": "Outlaw Grizzly Hunter",
+"c": "display",
+"l": "OFL",
+"repo": "resouceboy/outlaw-grizzly-hunter",
+"sha": "6db19950467a51a060296d3aeec9d81e42115eb8",
+"gf": {
+"400": "font/OutlawGrizzlyHunter.ttf"
+},
+"var": false,
+"hints": [
+"Look/Western",
+"Look/Distressed"
+]
+},
+{
+"f": "Spicy Sauce",
+"c": "display",
+"l": "OFL",
+"repo": "resouceboy/spicy-sauce",
+"sha": "2a3d2fda4069b22bdf619d46523c886594bc6816",
+"gf": {
+"400": "font/Spicy Sauce.ttf"
+},
+"var": false,
+"hints": [
+"Look/Comic",
+"Look/Bubbly and blobby"
+]
+},
+{
+"f": "Brutek",
+"c": "display",
+"l": "OFL",
+"repo": "sdadsds/brutek-font",
+"sha": "0b1d39c6bf0eb424affd97d9a376245d46af47d2",
+"gf": {
+"400": "dist/Brutek-Regular.woff2",
+"i400": "dist/Brutek-Italic.woff2"
+},
+"var": false,
+"hints": [
+"Look/Brutalist"
+]
+},
+{
+"f": "Sanity",
+"c": "display",
+"l": "OFL",
+"repo": "seslanna/sanity",
+"sha": "5b659efd42f34336ce2b1875ea487e60eca97d66",
+"gf": {
+"400": "fonts/web/Sanity-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Geometric display",
+"Look/Sci-fi"
+]
+},
+{
+"f": "La Calle",
+"c": "display",
+"l": "OFL",
+"repo": "srivastsh/la-calle-font",
+"sha": "ecbe7a4b57c64dbc323cec4960cd66f80263e455",
+"gf": {
+"400": "build/LaCalle-Regular.woff2"
+},
+"var": false,
+"hints": [
+"Look/Ornate",
+"Look/Experimental"
+]
+},
+{
+"f": "Kame Poster",
+"c": "display",
+"l": "OFL",
+"repo": "wizhou/kame-font",
+"sha": "1b25a99efead489ad318e29a7a644e7ff09221d1",
+"gf": {
+"400": "fonts/webfont/Kame Poster Regular.woff2",
+"900": "fonts/webfont/Kame Poster Black.woff2"
+},
+"var": false,
+"hints": [
+"Look/Experimental"
+]
+},
+{
+"f": "Vogue Display",
+"c": "display",
+"l": "OFL",
+"repo": "vladimirnikolic1/Vogue.",
+"sha": "d6d8c47930c7c3c441d89162cbf1bc9cbdf5d3bb",
+"gf": {
+"400": "fonts/webfonts/Vogue.woff2"
+},
+"var": false,
+"hints": [
+"Serif/Didone",
+"Deco"
+]
+},
+{
+"f": "Mohave",
+"c": "display",
+"l": "OFL",
+"repo": "tokotype/Mohave-Typefaces",
+"sha": "703dda9b4da22ec66dd2a09cc492f6228401147a",
+"gf": {
+"300": "fonts/webfonts/Mohave-Light.woff2",
+"400": "fonts/webfonts/Mohave-Regular.woff2",
+"500": "fonts/webfonts/Mohave-Medium.woff2",
+"600": "fonts/webfonts/Mohave-SemiBold.woff2",
+"700": "fonts/webfonts/Mohave-Bold.woff2",
+"i300": "fonts/webfonts/Mohave-LightItalic.woff2",
+"i400": "fonts/webfonts/Mohave-Italic.woff2",
+"i500": "fonts/webfonts/Mohave-MediumItalic.woff2",
+"i600": "fonts/webfonts/Mohave-SemiBoldItalic.woff2",
+"i700": "fonts/webfonts/Mohave-BoldItalic.woff2"
+},
+"var": false,
+"hints": [
+"Look/Sci-fi"
+]
+},
+{
+"f": "Pentas Meong Seru",
+"c": "display",
+"l": "OFL",
+"repo": "Kaleidosium/pentas-meong-seru",
+"sha": "17166f4ac441be9a4e8384fb014f4dfca1fc79a1",
+"gf": {
+"200": "fonts/otf/PentasMeongSeru-ExtraLight.otf",
+"300": "fonts/otf/PentasMeongSeru-Light.otf",
+"400": "fonts/otf/PentasMeongSeru-Regular.otf",
+"500": "fonts/otf/PentasMeongSeru-Medium.otf",
+"600": "fonts/otf/PentasMeongSeru-SemiBold.otf",
+"700": "fonts/otf/PentasMeongSeru-Bold.otf",
+"800": "fonts/otf/PentasMeongSeru-ExtraBold.otf",
+"900": "fonts/otf/PentasMeongSeru-Black.otf"
+},
+"var": false,
+"hints": [
+"Look/Comic"
+]
+},
+{
+"f": "Miyuscules",
+"c": "display",
+"l": "OFL",
+"repo": "carolinashort/miyuscules",
+"sha": "9bfd7d165c21e774ce3b8e352bdb77c69a61060e",
+"gf": {
+"400": "documentation/fonts/Miyuscules.otf"
+},
+"var": false,
+"hints": [
+"Look/Experimental"
+]
+},
+{
+"f": "For Drawing Titles",
+"c": "display",
+"l": "OFL",
+"repo": "zirneklitis/ForDrawingTitles",
+"sha": "0f2bfcef4fb0d847f65ce37594aba8f16708dfab",
+"gf": {
+"300": "ttf/ForDrawingTitles-Light.ttf",
+"400": "ttf/ForDrawingTitles-Regular.ttf",
+"700": "ttf/ForDrawingTitles-Bold.ttf",
+"900": "ttf/ForDrawingTitles-Black.ttf"
+},
+"var": false,
+"hints": [
+"Look/Handmade and sketchy"
+]
+},
+{
+"f": "Amarna",
+"c": "display",
+"l": "OFL",
+"repo": "ijvanl/Amarna",
+"sha": "22819bafba78c7f3e4644b6f68683773180a5965",
+"gf": {
+"100": "fonts/webfonts/Amarna-Thin.woff2",
+"200": "fonts/webfonts/Amarna-ExtraLight.woff2",
+"300": "fonts/webfonts/Amarna-Light.woff2",
+"400": "fonts/webfonts/Amarna-Regular.woff2",
+"500": "fonts/webfonts/Amarna-Medium.woff2",
+"600": "fonts/webfonts/Amarna-Semibold.woff2",
+"700": "fonts/webfonts/Amarna-Bold.woff2",
+"i100": "fonts/webfonts/Amarna-ThinItalic.woff2",
+"i200": "fonts/webfonts/Amarna-ExtraLightItalic.woff2",
+"i300": "fonts/webfonts/Amarna-LightItalic.woff2",
+"i400": "fonts/webfonts/Amarna-Italic.woff2",
+"i500": "fonts/webfonts/Amarna-MediumItalic.woff2",
+"i600": "fonts/webfonts/Amarna-SemiboldItalic.woff2",
+"i700": "fonts/webfonts/Amarna-BoldItalic.woff2"
+},
+"var": false,
+"hints": [
+"Look/Arabesque and Eastern-inspired"
+]
+},
+{
+"f": "Interminable",
+"c": "display",
+"l": "OFL",
+"repo": "tigger-developer/Interminable",
+"sha": "9d5dbfd3f35c4223ea4d7e184e195d91b2273fb1",
+"gf": {
+"400": "Interminable-Regular.ttf",
+"700": "Interminable-Bold.ttf",
+"i400": "Interminable-Italic.ttf",
+"i700": "Interminable-BoldItalic.ttf"
+},
+"var": false,
+"hints": [
+"Look/Pixel",
+"Look/Sci-fi"
+]
 }
 ]

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free font library</title>
-<meta name="claude:search" content="A browsable library of nearly 3,000 free fonts that are licensed for commercial use, each shown with its license. Filter by category, tags like futuristic or handwritten, weights, italics and variable axes, preview your own text, and collect favourites into named font lists. Lists export as JSON, CSS or Markdown handoff files for the next app project. A layout mode gives a paper canvas for arranging text objects and pasted images with alignment, grid snap, grouping, locking and undo. Similar to a type foundry catalogue or a Google Fonts browser with collections.">
+<meta name="claude:search" content="A browsable library of over 3,000 free fonts that are licensed for commercial use, each shown with its license. Filter by category, tags like futuristic or handwritten, weights, italics and variable axes, preview your own text, and collect favourites into named font lists. Lists export as JSON, CSS or Markdown handoff files for the next app project. A layout mode gives a paper canvas for arranging text objects and pasted images with alignment, grid snap, grouping, locking and undo. Similar to a type foundry catalogue or a Google Fonts browser with collections.">
 <!-- Dev mode (?dev=1, localhost, file://): sets html.dev-mode before first paint, same rule as
      the dev panel template's own isDevAllowed check (keep both in sync). -->
 <script>(function(){var d=location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'||new URLSearchParams(location.search).get('dev')==='1';if(d)document.documentElement.classList.add('dev-mode')})();</script>
@@ -519,7 +519,7 @@ const specUrl=f=>f.sp||'https://fonts.google.com/specimen/'+encodeURIComponent(f
 const SRCNAME={g:'Google Fonts',fs:'Fontsource',sh:'Fontshare',fl:'Font Library',gh:'GitHub'};
 const WN={100:'Thin',200:'Extra light',300:'Light',400:'Regular',500:'Medium',600:'Semibold',700:'Bold',800:'Extra bold',900:'Black'};
 const ROLES=['','Heading','Body','UI','Display','Accent','Mono / code','Logo'];
-const GROUPS=[['Style','Style and era'],['Sans','Sans serif style'],['Serif','Serif style'],['Slab','Slab serif'],['Monospace','Monospace'],['Expressive','Mood'],['Theme','Theme'],['Script','Script and cursive'],['Purpose','Purpose'],['Special use','Special use'],['Seasonal','Seasonal']];
+const GROUPS=[['Style','Style and era'],['Look','Stylized looks'],['Sans','Sans serif style'],['Serif','Serif style'],['Slab','Slab serif'],['Monospace','Monospace'],['Expressive','Mood'],['Theme','Theme'],['Script','Script and cursive'],['Purpose','Purpose'],['Special use','Special use'],['Seasonal','Seasonal']];
 const SUBS=['latin','latin-ext','cyrillic','greek','vietnamese','arabic','hebrew','devanagari','thai','japanese','korean','chinese-simplified','chinese-traditional','bengali','tamil'];
 let PAGE=60;
 let F=[],byName=new Map(),shown=0,res=[],rndKey=new Map();
@@ -1427,7 +1427,7 @@ function start(saved){
     }else setSaveState(location.protocol==='file:'?'Saved in this browser (no server)':'Saved in this browser');
     F=d;F.forEach(f=>{byName.set(f.f,f);rndKey.set(f.f,Math.random())});
     const core=F.filter(f=>!f.x).length;
-    $('sub').textContent=`${core.toLocaleString()} hand-picked everyday fonts plus ${(F.length-core).toLocaleString()} extras from Google Fonts, Fontsource, Fontshare and Font Library, every one licensed for commercial use.`;
+    $('sub').textContent=`${core.toLocaleString()} hand-picked everyday fonts plus ${(F.length-core).toLocaleString()} extras from Google Fonts, Fontsource, Fontshare, Font Library and type designers' GitHub repos, every one licensed for commercial use.`;
     buildFilters();tagsChanged();renderLists();apply();moreObs.observe($('more'));connectDb();devInit();if(location.hash==='#layouts')showMode('layouts');
   }).catch(()=>{$('sub').textContent='Could not load the font catalogue. Reload the page to try again.'});
 }

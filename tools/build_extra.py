@@ -121,10 +121,11 @@ for line in FL_LINES:
 if os.path.exists(S('github.json')):
     for g in json.load(open(S('github.json'), encoding='utf-8')):
         n, i = split_keys(g['gf'].keys())
-        rec = {'f':g['f'],'c':g['c'],'n':n,'i':i,'t':name_tags(g['f'], g['c']) + [h for h in g['hints'] if '/' in h],'l':g['l'],'s':['latin','latin-ext'],
+        rec = {'f':g['f'],'c':g['c'],'n':n,'i':i,'t':name_tags(g['f'], g['c']) + [h for h in g['hints'] if '/' in h and not h.startswith('Look/')],'l':g['l'],'s':['latin','latin-ext'],
                'u':'2026-12-20','h':['gh', g['repo'] + '@' + g['sha']],'gf':g['gf'],'sp':'https://github.com/' + g['repo']}
         if g.get('var'): rec['gv'] = 1; rec['n'] = [300,400,500,600,700] if n else []; rec['i'] = [300,400,500,600,700] if i else []
         if 'Deco' in g['hints']: rec['dh'] = 1
+        rec['lk'] = [h for h in g['hints'] if h.startswith('Look/')]
         if add(rec): added['github'] += 1
 
 # ---------- derived Style tags ----------
@@ -187,6 +188,63 @@ for f in F:
     f['t'] = style_tags(f) + [x for x in f['t'] if not x.startswith('Style/')]
     f['t'] = list(dict.fromkeys(f['t']))
 
+# ---------- "Stylized looks" tag group (Look/...) ----------
+# Leis (2026-12-20): wants 100+ stylized fonts with real style variety and 20+ more tags.
+# Each look comes from Google's Theme/Expressive tags plus name patterns checked by eye.
+LOOKS = [
+    ('Stencil',          {'Theme/Stencil'}, None, r'stencil|stenodisplay|black ops|wallpoet|sirin|combat|résistance|resistance|k\.o\. activista|army|military|cargo|crate'),
+    ('Inline',           {'Theme/Inline'}, None, r'inline|monoton|fascinate inline|codystar|bevellier|megrim|tilt prism|kalnia glaze|striper|hi\.|pocketgull'),
+    ('Outline',          set(), None, r'outline|hollow|hairline|douar|nixie|raleway dots|londrina sketch|bungee hairline|kumar one outline|blaka hollow|runahollow|foldit'),
+    ('Shadow and 3D',    {'Theme/Shaded'}, None, r'shadow|shade|\b3d\b|rock 3d|nabla|bungee spice|bungee tint|jacques francois shadow|londrina shadow|bevel|extrude|emboss|kabartma|tilt warp|honk|foldit|train one|rampart'),
+    ('Psychedelic',      set(), None, r'psyche|groov|hippie|trippy|rubik (vinyl|puddles|microbe|beastly|moonrocks|wet paint)|zen loop|zen tokyo zoo|sarina|moo lah lah|spirax|wavefont|kavoon|flavors|shrikhand|lemon\b|oi\b|ouroboros|purple purse|ribeye marrow|syne tactile|decovar'),
+    ('Western',          {'Theme/Tuscan'}, None, r'western|saloon|rodeo|cowboy|rye\b|sancreek|smokum|ewert|ranchers|diplomata|caesar dressing|chela one|wanted|frontier|ribeye|trade winds|almendra display|tambourine|ducados|boeticher'),
+    ('Brutalist',        set(), None, r'brutal|concrete|monumental|block|grabstein|bowlby|climate crisis|dela gothic|boldonse|anybody|blackout|alien block|flow block|mess\b|matris|modul\b|modul grid|lment|clip break|stalinist|redaction|vina sans|bigshot|sigmar|chubbo|oi\b|squada|staatliches|koulen'),
+    ('Experimental',     set(), None, r'decovar|loci|eyebeam|fluma|teleportation|vektra|tekryno|gulax|lavasciuga|basteleur|darn|igne|kurodenwa|little character|mckitrick|slanter|backout|allkin|altertable|anthony|cubuk|caacupe|rondel|0xa000|bstyle|beon|brivido|bury caps|clayborn|clickuper|courrrrier|cramaten|crosterian|destroya|gizagiza|grupo3|lindbergh|marapfhont|mixo|modulo|montchauve|nemoy|nyanpose|obuu|onilesca|patchwork|pdw|peleja|polyont|process|pugsley|puk\b|rase\b|rocketfuel|rondure|round pegs|s3ij4s|sans guilt|silverblade|some time later|station|unique|zina|kihim|linefont|tagesschrift|styro|sekuya|yantar|shafarik|warnes|unlock|kablammo|rubik (maze|maps|lines|glitch|storm|marker hatch|doodle)'),
+    ('Sci-fi',           {'Theme/Techno','Expressive/Futuristic'}, 'display', r'sci.?fi|space|orbit|galax|cyber|robot|audiowide|orbitron|zen dots|exo\b|bruno ace|oxanium|tektur|goldman|geostar|iceland|turret road|nova (square|flat|cut)|revalia|teleportation|tekryno|vektra|sputnik|atomic age|contrail|michroma|syncopate|aldrich|quantico|electrolize|aldone'),
+    ('Glitch',           set(), None, r'glitch|matrix|corrupt|vhs|kalem kesik|rubik (maze|storm)|blackout two'),
+    ('Horror',           set(), None, r'creep|nosifer|eater|butcherman|metal mania|new rocker|jolly lodger|frijole|griffy|vampiro|sinistre|mystery quest|freckle|ghoul|zombie|blood|horror|spooky|halloween|risque|piedra'),
+    ('Gothic and blackletter', {'Theme/Blackletter'}, None, r'fraktur|unifraktur|gotisch|blackletter|textura|pirata|grenze gotisch|fruktur|germania|metal\b|old english|degerm|kjv'),
+    ('Medieval and fantasy', {'Theme/Medieval'}, None, r'medieval|uncial|almendra|macondo|metamorphous|cinzel decorative|federant|gideon|lancelot|amarante|ouroboros|celtic|runa|fjellrune|elfish|fantasy|imago mundi|beuron|ponomar|monomakh|triodion|pochaevsk|kallaikos'),
+    ('Comic',            set(), None, r'comic|bangers|luckiest guy|kablammo|bubblegum|chewy|boogaloo|titan one|lilita|carter one|knewave|slackey|skranji|spicy rice|chango|fredoka|sigmar|rowdies|kavoon|cherry cream|underdog|kranky|coiny|cartoon|bad comic|komika|irish grover'),
+    ('Bubbly and blobby', {'Theme/Blobby'}, None, r'bubbl|blob|chubbo|bagel|modak|darumadrop|sniglet|dynapuff|gorditas|galindo|chicle|cherry bomb|bowlby|lemon\b|gluten|grandstander|life savers|kavoon|caprasimo|coiny|poller'),
+    ('Graffiti and street', set(), None, r'graffiti|spray|street|tag\b|urban|barrio|bahianita|bahiana|lacquer|marker hatch|rubik (spray paint|dirt|wet paint)|protest|knewave|sedgwick|permanent marker|rock salt|road rage|sharpie|plaster'),
+    ('Brush',            {'Theme/Brush'}, None, r'brush|paint|sumi|finger paint|kaushan|yuji|carattere'),
+    ('Wood type',        {'Theme/Woodtype'}, None, r'woodtype|wood ?type|poster|smokum|sancreek|rye\b|ultra\b|holtwood|bevan|alfa slab|bungee|abril fatface|playbill|clarendon'),
+    ('Circus and Victorian', set(), None, r'circus|carnival|victorian|edwardian|fairground|ewert|sancreek|diplomata|vast shadow|fontdiner|cherry swash|victorianna|mops antiqua|smythe|bigelow|miltonian|elsie|emilys candy|fascinate|sonsie|chicle|ceviche|stardom|risque|purple purse'),
+    ('Distressed',       {'Theme/Distressed'}, None, r'distress|dirt|burn|grunge|rough|worn|scratch|rubik (distressed|dirt|burned|scribble|storm)|stamp|ruined|crushed|tattered|destroya|rocketfuel'),
+    ('Stitched and textile', set(), None, r'stitch|threadline|kanavice|orgu|knit|yarn|embroid|cross ?stitch|patchwork|quilt|weave|woven|ilmek'),
+    ('Geometric display', set(), 'display', r'geometric|bauhaus|geo\b|kumar one|poiret|lexend|tulpen|josefin|unica one|megrim|zen dots|tourney|gugi|righteous|baumans|bellota|comfortaa|codystar|modul|matris|flow (block|circular|rounded)|nova (round|oval|slim)'),
+    ('Ornate',           set(), None, r'ornate|ornament|decorative|fancy|swash|filigree|flourish|lily script|cinzel decorative|kalnia|rosmaryn|sail\b|elsie swash|macondo swash|sansita swashed|bigelow|trochut|aboreto|cantique|smythe|elemenz initials|nouveau'),
+    ('Tattoo',           set(), None, r'tattoo|miltonian tattoo|pirata|new rocker|rye\b|lacquer|tattoo u'),
+    ('Surf and tiki',    set(), None, r'surf|tiki|hawai|aloha|hanalei|trade winds|original surfer|luau|tropic|beach'),
+    ('Neon and 80s',     set(), None, r'neon|80s|retrowave|synth|laser|faster one|tilt neon|monoton|rubik 80s|racing sans|nixie|neonderthaw|beon|outrun'),
+    ('Fat face',         {'Serif/Fat Face'}, None, r'fat ?face|fatface|ultra\b|black\b|heavy|abril|gravitas|erica one|chonburi|rammetto|bowlby|sigmar|bagel fat|alfa slab|sonsie|freeman|poller|titan one'),
+    ('Handmade and sketchy', set(), 'display', r'sketch|doodle|hand.?made|scribble|finger|crayon|chalk|cabin sketch|fredericka|happy monkey|henny penny|love ya|freckle|unkempt|averia|londrina sketch|rubik doodle|kalam|patrick'),
+    ('Pixel',            {'Theme/Pixel'}, None, r'pixel|8.?bit|bitcount|tiny5|silkscreen|press start|vt323|sixtyfour|jersey|micro5'),
+    ('Arabesque and Eastern-inspired', set(), None, r'shojumaru|chela|kenia|rakkas|katibeh|jomhuria|badeen|aladin|mogra|chonburi|sevillana|flamenco|jharokha|zen tokyo|reggae one|potta one|yuji'),
+]
+def look_tags(f):
+    n = f['f'].lower(); t = set(f['t']); out = []
+    out += [x for x in f.get('lk', [])]
+    for name, tags, cat, rx in LOOKS:
+        if cat and f['c'] != cat and not (t & tags): 
+            if not re.search(rx, n) or f['c'] not in ('display',): continue
+        if (t & tags) or re.search(rx, n):
+            if f['c'] == 'handwriting' and not (t & tags) and name not in ('Brush','Graffiti and street','Horror','Comic','Handmade and sketchy'):
+                continue
+            if f['c'] in ('sans-serif','serif','monospace') and not (t & tags) and name not in ('Stencil','Inline','Outline','Shadow and 3D','Pixel','Gothic and blackletter','Wood type','Fat face') :
+                continue  # name hits on text families are usually false positives
+            if 'Look/' + name not in out: out.append('Look/' + name)
+    stylized = f['c'] == 'display' and not ({'Style/Clean','Style/Swiss'} & t) or bool(out) and f['c'] != 'handwriting'
+    if stylized: out.insert(0, 'Look/Stylized')
+    return out
+
+for f in F:
+    f['t'] = [x for x in f['t'] if not x.startswith('Look/')]
+    lt = look_tags(f)
+    i = sum(1 for x in f['t'] if x.startswith('Style/'))
+    f['t'] = f['t'][:i] + lt + f['t'][i:]
+
 # ---------- core vs extras for new fonts ----------
 NOV = re.compile(r'pixel|bitmap|8.?bit|dseg|lcd|segment|matrix|minecraft|crass|mustache|butts|dodgy|trashy|sloppy|ugly|scramble', re.I)
 for f in F:
@@ -213,7 +271,20 @@ for f in F:
     if f.get('x') and 'Style/Deco and Moderne' in f['t'] and 'latin' in f['s'] and not {'Style/Grunge','Theme/Pixel','Theme/Distressed'} & set(f['t']) and not NOV.search(f['f']):
         del f['x']; promoted += 1
 print('retro/deco promoted to core', promoted, file=sys.stderr)
-for f in F: f.pop('dl', None); f.pop('dh', None)
+# Leis (2026-12-20): "i want at least 100 stylized fonts ... more style variation". Stylized display
+# fonts are core unless they are pixel, barcode/redaction/symbol fonts, mainly for a non-Latin script,
+# or crude novelty names.
+NONLATIN = {'korean','japanese','chinese-simplified','chinese-traditional','chinese-hongkong','devanagari','bengali','tamil','telugu',
+            'kannada','khmer','thai','gujarati','adlam','gurmukhi','malayalam','oriya','sinhala','tibetan','arabic','hebrew','lao','myanmar'}
+NOT_STYLE = re.compile(r'math|barcode|redact|musical|hangul|babelstone|boustrophedon|vg 5000|fjellrune|kjv1611|imago mundi|symbol|dings|icons?\b|emoji', re.I)
+sp = 0
+for f in F:
+    if f.get('x') and 'Look/Stylized' in f['t'] and f['c'] == 'display' and 'latin' in f['s'] and not (set(f['s']) & NONLATIN) \
+            and not {'Look/Pixel','Theme/Pixel','Special use/Barcode','Special use/Redaction','Special use/Symbols'} & set(f['t']) \
+            and not NOV.search(f['f']) and not NOT_STYLE.search(f['f']):
+        del f['x']; sp += 1
+print('stylized promoted to core', sp, file=sys.stderr)
+for f in F: f.pop('dl', None); f.pop('dh', None); f.pop('lk', None)
 
 F.sort(key=lambda x: x['f'].lower())
 with open(out_path, 'w') as fp:
