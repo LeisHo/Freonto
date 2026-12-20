@@ -286,6 +286,53 @@ Verified:
   Effloresce italic, HiLo-Deco, Comprehension) loaded from fontlibrary.org.
 - Rest of the 51 not individually load-tested. UNVERIFIED.
 
+--------------------------------------------------------------------------------
+2026-12-20 08:10 AM ET (13:10 UTC) -- More serifs from foundry GitHub repos, Deco and Moderne tag
+Commit: 5d9b9ed (code); docs in the following commit.
+Request (Leis): "i also wante more serif fonts in general" and "more fonts in
+teh vibe of art deco fonts ... fonts that are styistic like that".
+
+Changed:
+- 48 new families from foundry GitHub repos (tools/sources/github.json): 40
+  serifs (30 modern/text serifs such as ET Book, Anticva, Bentinck, Carbon
+  Serif, Common Serif, Stelzer, Sun Serif, Gatilab Serif, plus 10 ANRT
+  historic proto-romans) and 8 deco/display faces (Fulgent, Godia, Gatura,
+  St. Martin, Coconat, Victorianna, DN Extended/Condensed Capital Serif...).
+- New `gh` loader in index.html: fonts load from raw.githubusercontent.com
+  pinned to a commit; ghFaces() writes @font-face rules, also included in CSS
+  exports (fontFaceCss).
+- New "Style/Deco and Moderne" tag (103 fonts, 101 core): Art Deco/Art
+  Nouveau theme tags, high-contrast Didone display, a curated deco name list
+  (DECO in build_extra.py) and Deco hints in github.json. Deco fonts that are
+  Latin and not grunge/pixel/novelty are promoted to core.
+- Catalogue 3,004 families (was 2,956), 1,967 core (was 1,903). Serifs 558
+  (was 518), 533 shown by default (was 493).
+
+Decisions:
+- GitHub repos only when the font files are committed in the repo (release-
+  only repos skipped: Kerberos, Mozilla Text, Garamondia, Tisane and others).
+  jsDelivr gh refused big repos (50 MB limit), so raw.githubusercontent.com is
+  used, pinned to a commit sha. (Autonomous.)
+- Licenses read from each repo's license file: OFL unless noted (Savate Serif
+  MIT, Gatura CC0, Times Nu Roman Bitstream Vera/DejaVu).
+- Skipped: Font Squirrel, Velvetyne GitLab and CTAN (no CORS-friendly file
+  hosting); open-metric-fonts (AI-built clones of existing fonts). Families
+  already in via Fontsource (Cooper, Chunk Five, Ortica Linear, Mazius,
+  Ribes, Daubenton, Pitagon Serif, Trickster, AhmiPrint) were deduped.
+- "Deco and Moderne" is a name for the vibe: geometric display, Streamline
+  Moderne, inline caps, Didone display and Nouveau/Secession lettering.
+
+Verified:
+- Device browser: the regular file of all 48 GitHub families loaded with
+  FontFace from raw.githubusercontent.com, 0 errors. Other weights not
+  individually tested. UNVERIFIED.
+- Headless browser on the local test server: 1,967 fonts on show; chips
+  "Deco and Moderne" (101), "Modern serif" (102); Deco filter returns 101;
+  Stelzer added to a list and exported as CSS gives @font-face rules with
+  raw.githubusercontent.com URLs. Only page error: the offline test browser
+  couldn't fetch the font file (expected, its network is blocked).
+- Known oddity: "Stint Ultra Condensed/Expanded" match the deco name list.
+
 ================================================================================
 APPEND-ONLY. Never rewrite, reorder, or delete a prior entry, even to fix
 formatting (CLAUDE.md §4a / Never-Skip rule #3). If an entry needs a

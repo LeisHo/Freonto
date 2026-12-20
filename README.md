@@ -1,20 +1,21 @@
 # FREONTO — free font library for picking commercial-use fonts
 
-A browser app for choosing fonts for your other projects: 2,956 families, all licensed for
+A browser app for choosing fonts for your other projects: 3,004 families, all licensed for
 commercial use (1,969 from Google Fonts, 428 more from Fontsource, 64 Fontshare fonts under the
 ITF Free Font License and 495 from Font Library under OFL, MIT, Apache, CC0, public domain or
-Bitstream Vera). Filter, preview, tag, collect fonts into lists, export them, and try them
+Bitstream Vera, plus 48 fonts served straight from foundries' GitHub repos (OFL, MIT or
+CC0)). Filter, preview, tag, collect fonts into lists, export them, and try them
 together on a paper space. A single-user tool, not a font host.
 
 See `docs/PROJECT_SUMMARY.txt` for the current state (objective, scope, current state, recent
 decisions, known limitations, next action) and `docs/PROJECT_PROGRESS.md` for what's being worked
 on right now. This README stays a short pointer, not a duplicate of either.
 
-- **Fonts tab:** filters (incl. a "Style and era" group: Modern, Modern serif, Retro, Swiss, Bauhaus,
+- **Fonts tab:** filters (incl. a "Style and era" group: Modern, Modern serif, Deco and Moderne, Retro, Swiss, Bauhaus,
   Clean, ...), grid and list views with a card size slider, preview controls, your own tags with a quick
   tag/untag mode, collapsible font lists with JSON, CSS and Markdown export. "Hide saved fonts"
-  hides everything already in a list; each list's Show box hides just that list's fonts. 1,903 everyday fonts show by
-  default; 1,053 novelty, pixel, handwriting and non-Latin extras sit behind "Include extras".
+  hides everything already in a list; each list's Show box hides just that list's fonts. 1,967 everyday fonts show by
+  default; 1,037 novelty, pixel, handwriting and non-Latin extras sit behind "Include extras".
 - **Layouts tab:** paper space for text objects and pasted images, align, grid/snap, groups,
   lock, opacity, unlimited undo/redo, saved layouts in groups.
 - **Dev mode:** add `?dev=1` to the URL (always on for localhost and file://). Opens the

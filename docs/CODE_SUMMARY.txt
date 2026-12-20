@@ -28,7 +28,7 @@ FILE MAP
 - `tools/build_catalogue.py` -- stage 1: Google Fonts catalogue. Kept for
   reference: reads hardcoded /tmp/fv/ inputs, not runnable as-is; its output
   is kept as tools/sources/google-fonts.json.
-- `tools/build_extra.py` -- stage 2: Fontsource, Fontshare, Font Library,
+- `tools/build_extra.py` -- stage 2: Fontsource, Fontshare, Font Library, GitHub repos,
   Style tags, core/extras split.
 - `tools/sources/` -- cached source lists the stage 2 build reads.
 
@@ -42,9 +42,12 @@ never calls the build tools or the source APIs for the catalogue.
 Runtime: index.html reads window.FONTS. Each font record has f (family),
 c (category), n (weights), i (italic weights), t (tags as "Group/Value", Style first),
 l (license), s (subsets), u (updated), x (1 = extras), a (variable axes, when present). Non-Google fonts add
-h:[src,id] (fs Fontsource, sh Fontshare, fl Font Library), sp (specimen URL),
+h:[src,id] (fs Fontsource, sh Fontshare, fl Font Library, gh "owner/repo@sha"), sp (specimen URL),
 lu (license URL), ff (CSS family name) and fm (weight key -> per-style family
-name, Font Library only). Previews load stylesheets lazily per font through
+name, Font Library only), gf (weight key -> repo file path) and gv (1 =
+variable), GitHub only. GitHub fonts have no stylesheet: ghFaces() writes
+@font-face rules pointing at raw.githubusercontent.com, used both for previews
+(as a data: CSS URL) and as fontFaceCss in CSS exports. Previews load stylesheets lazily per font through
 fontCss(); every font-family string goes through fontDecl().
 
 Hiding saved fonts: apply() first builds HID (calcHid) from S.hideSaved and
@@ -84,3 +87,5 @@ GOTCHAS
   computed style, so an untouched control saves the current look.
 - The cloud container can't reach jsDelivr, Fontshare or Font Library -- test
   font loading in a real browser.
+- GitHub fonts: keep h pinned to a commit sha, never a branch; jsDelivr gh has a
+  50 MB repo limit, which is why raw.githubusercontent.com is used.

@@ -2,7 +2,7 @@ FREONTO -- PROJECT SUMMARY
 ================================================================================
 
 Status: working single-page font library with lists, tags, export and a
-layout editor, 2,956 font families, git-backed saving on Vercel, as of
+layout editor, 3,004 font families, git-backed saving on Vercel, as of
 2026-12-20. See PROJECT_PROGRESS.md for what's actively being worked on right
 now, and CHANGELOG.txt for the full historical log -- this file stays a
 mid-altitude snapshot, not a duplicate of either.
@@ -39,9 +39,10 @@ changes save to the repo, so it's effectively a one-person tool.
 --------------------------------------------------------------------------------
 CURRENT STATE
 
-- Catalogue: 2,956 families, 1,903 core and 1,053 extras (MEASURED, build
-  script, commit 25d3ae1). Loaders: Google 1,904, Fontsource 493, Font Library
-  495, Fontshare 64. 518 serifs (100 tagged Modern serif), 736 retro.
+- Catalogue: 3,004 families, 1,967 core and 1,037 extras (MEASURED, build
+  script, commit 5d9b9ed). Loaders: Google 1,904, Fontsource 493, Font Library
+  495, Fontshare 64, GitHub 48. 558 serifs (102 tagged Modern serif), 738
+  retro, 103 Deco and Moderne.
 - Fonts tab and Layouts tab feature-complete for everything in the
   2026-12-18 voice-call list (CONFIRMED built; not every feature has a
   recorded test -- see Known Limitations).
@@ -59,7 +60,11 @@ DECISIONS
 - Google Fonts as the base catalogue, then Fontsource, Fontshare (ITF) and
   Font Library as extras -- every font must be commercial-use; Velvetyne and
   other sources were looked at, Font Library chosen for its size and
-  permissive filter.
+  permissive filter. Foundry GitHub repos added for more serifs (fonts must
+  be committed as files in the repo; release-only repos skipped). Font
+  Squirrel, Velvetyne GitLab and CTAN have no CORS-friendly hosting, so they
+  weren't used; most Velvetyne, Collletttivo, League and Indestructible fonts
+  are already in via Fontsource. open-metric-fonts skipped (AI-built clones).
 - Core/extras split -- Leis wanted normal text fonts, few novelty/8-bit, so
   novelty, pixel, handwriting and non-Latin fonts hide behind "Include extras".
 - Git is the only store on Vercel -- Leis: "not local not cache". Browser
@@ -88,6 +93,9 @@ DATA SOURCES
   permissive licenses only -> tools/sources/fontlibrary.txt.
 - The cloud container can't reach jsDelivr, Fontshare or Font Library; those
   were fetched and tested through the device's browser.
+- Foundry GitHub repos: shallow blobless git clones, pinned commit ->
+  tools/sources/github.json; files load from raw.githubusercontent.com.
+  License from each repo's license file.
 
 --------------------------------------------------------------------------------
 KNOWN LIMITATIONS
@@ -97,11 +105,14 @@ KNOWN LIMITATIONS
 - Image saves (data/images/) and dev panel Save on Vercel haven't been
   confirmed live; only an app-data save has been observed.
 - Google font loading wasn't tested from the container (proxy); the other
-  three loaders were tested in the device's browser.
+  four loaders were tested in the device's browser (GitHub fonts: the
+  regular file of all 48 loaded; other weights not individually tested).
+- GitHub-hosted fonts depend on raw.githubusercontent.com, which isn't a
+  real CDN (no guarantees on uptime or rate limits).
 - tools/build_catalogue.py (stage 1) reads hardcoded /tmp/fv/ inputs from
   the session that built it, so it can't be re-run as-is; stage 2 starts from
   the kept tools/sources/google-fonts.json.
-- Style tags are rule-based (Modern serif partly curated by name), so some
+- Style tags are rule-based (Modern serif and Deco partly curated by name), so some
   fonts will be mis-tagged.
 - Font Library fonts under CC-BY, GUST and M+ licenses aren't included yet.
 - Layout mode features have no recorded automated test.

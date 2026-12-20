@@ -23,6 +23,9 @@ standard doc set was created.)
 
 ## Recently completed
 
+- 2026-12-20, commit 5d9b9ed: 48 fonts from foundry GitHub repos (40 serifs,
+  incl. 10 ANRT historic romans), `gh` loader with @font-face CSS export,
+  "Deco and Moderne" tag (103 fonts), 3,004 families (1,967 core).
 - 2026-12-20, commit 25d3ae1: 51 more fonts (mostly serif and retro), a
   "Modern serif" tag (100 fonts), 438 retro fonts on show (was 275).
 - 2026-12-20, commit 06a9dde: "Hide saved fonts" switch, per-list Show

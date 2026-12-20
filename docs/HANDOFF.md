@@ -10,7 +10,7 @@ convention as `PROJECT_PROGRESS.md` (CLAUDE.md §4c).
 ## Current State
 
 Freonto is a single-page font library (`index.html` + generated `fonts.js`)
-with 2,956 commercial-use font families (1,903 core, 1,053 extras), a Fonts
+with 3,004 commercial-use font families (1,967 core, 1,037 extras), a Fonts
 tab (filters, grid/list, tags, collapsible lists with hide/show, JSON/CSS/Markdown export) and a Layouts
 tab (paper-space editor). It's deployed on Vercel from
 github.com/LeisHo/Freonto (`main`) and saves everything to the repo through
@@ -18,7 +18,7 @@ github.com/LeisHo/Freonto (`main`) and saves everything to the repo through
 
 Tested: a Puppeteer run of the Fonts tab on 2026-12-20 (counts, grid columns,
 filters, dialog, exports, no page errors) and font loading for Fontsource,
-Fontshare and Font Library in a real browser. One live save from the
+Fontshare, Font Library and the GitHub-hosted fonts in a real browser. One live save from the
 deployed site is in git (278568b). Layouts features have no recorded test.
 
 ## Known Issues
@@ -38,6 +38,8 @@ Desktop-only dev values, rule-based Style tags) are listed in
 - Always set font-family via `fontDecl()`; never re-host font files.
 - Cloud sessions can't reach jsDelivr, Fontshare or Font Library; test fonts
   in the device's browser.
+- GitHub-hosted fonts (`gh`) load from raw.githubusercontent.com pinned to a
+  commit; their list is `tools/sources/github.json`.
 
 ## Next Steps
 
