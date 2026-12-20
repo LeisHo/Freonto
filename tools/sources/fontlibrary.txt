@@ -1,0 +1,446 @@
+chicagoflf|ChicagoFLF|sans|PD|402|1:ChicagoFLFRegular:400
+d-din|D-DIN|sans|OFL|351|m:DDIN:400=Regular,700=DINBold,i400=DINItalic
+segment7|Segment7|mono|OFL|287|1:Segment7Standard:i400
+u-din-1451-mittelschrift|u_DIN 1451 Mittelschrift|sans|OFL|256|1:uDIN1451MittelschriftRegular:400
+anka-coder|Anka/Coder|mono|OFL|243|S:AnkaCoder:400 700 i700 i400
+pixel-operator|Pixel Operator|disp|CC0|229|S:PixelOperator:400 700
+now|Now|sans|OFL|216|S:Now:100 200 300 400 500 600 700 800 900
+frigg-cafe|Frigg Café|seri|OFL|211|1:Frigg Café:400
+archicoco|Archicoco|sans|OFL|197|1:ArchicocoRegular:700
+miama-nueva|Miama Nueva|hand|OFL|193|1:MiamaNuevaMedium:i400
+go-mono|Go Mono|mono|MIT|191|S:GoMono:400 700 i700 i400
+orkney|Orkney|sans|OFL|186|S:Orkney:300 400 500 700 i700 i400 i300 i500
+trueno|Trueno|sans|OFL|184|m:Trueno:200=UltraLight,300=Light,400=Regular,600=SemiBold,700=Bold,800=ExtraBold,900=Black,i900=BlackItalic,i700=BoldItalic,i800=ExtraBoldItalic,i300=LightItalic,i400=RegularItalic,i600=SemiBoldItalic,i200=UltraLightItalic
+koskobold-bold|KoskoBold-Bold|sans|OFL|178|1:Kosko Bold:700
+fifteentwenty|FifteenTwenty|mono|CC0|171|m:FifteenTwenty:200=UltraLight,300=Light,400=Regular,700=Bold,i700=BoldOblique,i300=LightOblique,i400=Oblique
+minecraft-seven|Minecraft-Seven|sans|OFL|169|1:Minecraft Seven:400
+gostrus-type-a|GOSTRUS|sans|OFL|169|m:GOSTRUStype:400=A,i400=sB
+railway-sans|Railway Sans|sans|OFL|168|m:Railway:400=Regular,700=N12Semibold
+rawline|Rawline|sans|OFL|166|S:Rawline:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+the-strike-nest|The Strike Nest|disp|OFL|160|1:StrikeNestRegular:400
+radis-sans|Radis Sans|sans|OFL|155|1:RadisSansRegular:400
+now-alt|Now Alt|sans|OFL|153|S:NowAlt:100 300 400 500 700 900
+coelacanth|Coelacanth|seri|OFL|150|m:Coelacanth:200=ExtraLight,300=Light,400=Pearl,700=Bold,i400=Italic
+boon-v1-1|boon v1.1|sans|OFL|148|m:Boon:300=Light,400=Regular,500=Medium,600=SemiBold,700=Bold,i700=BoldOblique,i300=LightOblique,i500=MediumOblique,i400=RegularOblique,i600=SemiBoldOblique
+xolonium|Xolonium|sans|OFL|137|1:Xolonium:700 400
+echotopia|Echotopia|disp|OFL|136|1:EchotopiaRegular:400
+gnutypewriter|GNUTypewriter|mono|OFL|135|1:GNUTypewriterStandard:400
+l-internationale|L'Internationale|disp|OFL|134|1:LInternationaleRegular:400
+anarchist-mustache|Anarchist Mustache|disp|OFL|133|1:AnarchistMustacheRegular:400
+the-alarm|The Alarm|disp|OFL|132|1:TheAlarmRegular:400
+courier-code|Courier Code|mono|Vera|129|m:CourierCode:400=Roman,700=Bold,i700=BoldItalic,i400=Italic
+sst|SST|seri|MIT|129|m:SST:300=Light,400=Roman,500=Medium,700=Bold,900=Heavy,i700=BoldItalic,i900=HeavyItalic,i400=Italic,i300=LightItalic,i500=MediumItalic
+clickuper|Clickuper|disp|OFL|128|1:ClickuperRegular:700
+horta|Horta|disp|OFL|127|1:HortaRegular:400
+misto|Misto|seri|MIT|126|1:MistoBook:400
+edge-case|Round Pegs|disp|OFL|125|1:Round Pegs:400
+code-new-roman|Code New Roman|mono|OFL|125|1:CodeNewRomanRegular:400
+tt2020-style-b|TT2020 Style B|mono|OFL|124|S:TT2020StyleB:400 i400
+liera-sans|Liera Sans|sans|OFL|121|S:LieraSans:200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600
+cactron|Cactron|sans|OFL|121|S:Cactron:400 700 i700 i400
+vintage-propagandist|Vintage Propagandist|disp|OFL|120|1:VintagePropagandistRegular:400
+clip-break-grid|Clip Break Grid|disp|MIT|119|1:Clip Break Grid:400
+notcouriersans|NotCourierSans|mono|OFL|118|S:NotCourierSans:400 700
+hk-grotesk|HK Grotesk|sans|OFL|115|S:HKGrotesk:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+uglytypist|UglyTypist|hand|OFL|112|1:UglyTypistRegular:400
+18th-century|18th Century|hand|OFL|111|m:18thCentury:400=InitialsRegular
+some-time-later|Some Time Later|disp|OFL|111|1:SomeTimeLaterRegular:400
+patchwork|Patchwork|disp|OFL|109|m:Patchwork:700=Regular
+crosterian|Crosterian|disp|OFL|107|1:CrosterianRegular:700
+office-code-pro|Office Code Pro|mono|OFL|106|m:OfficeCodePro:300=Light,400=Regular,500=Medium,700=Bold,i700=BoldItalic,i300=LightItalic,i500=MediumItalic,i400=RegularItalic
+dogica|Dogica|mono|OFL|105|S:Dogica:400 700
+alanesiana|Alanesiana|sans|OFL|105|1:AlanesianaRegular:400
+libra-serif-modern|Libra Serif Modern|seri|OFL|105|S:LibraSerifModern:400 700 i700 i400
+quebec|Québec|sans|OFL|105|S:Quebec:300 400 600 700 i700 i400 i300 i600
+ouroboros|Ouroboros|disp|OFL|103|1:OuroborosRegular:400
+precursive|PreCursive|sans|OFL|103|m:PreCursiveOFL:400=Lined,700=Bold,i400=Italic
+brimmer|Brimmer|seri|OFL|101|m:Brimmer:400=,500= Medium,700=,i700=,i400=,i500= Medium Italic
+grotesque-bourgeoisie|Grotesque Bourgeoisie|disp|OFL|101|1:GrotesqueBourgeoisieRegular:400
+tt2020-style-e|TT2020 Style E|mono|OFL|101|1:TT2020E:400
+linux-biolinum|Linux Biolinum|sans|OFL|101|S:LinuxBiolinum:400 700 i400
+lucymar-sans|Lucymar Sans|sans|OFL|99|S:LucymarSans:200 300 400 500 600 700 i700 i200 i400 i300 i500 i600
+superia|Superia|seri|OFL|99|m:Superia:400=Regular,600=Demibold,700=Bold,900=Black
+futura-renner|Futura Renner|sans|OFL|99|S:FuturaRenner:300 400
+teleindicadores-1|Teleindicadores 1|disp|PD|99|1:Teleindicadores1Regular:400
+consolamono|ConsolaMono|mono|OFL|98|m:ConsolaMonoBo:400=ok,700=ld
+freeuniversal|FreeUniversal|sans|OFL|98|S:FreeUniversal:400 700 i700 i400
+isabella-sans|Isabella Sans|sans|OFL|97|S:IsabellaSans:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+mrs-beasley|Mrs Beasley|disp|OFL|97|1:MrsBeasleyRegular:700
+nyanpose|Nyanpose|disp|OFL|96|1:Nyanpose:400
+cramaten|Cramaten|disp|OFL|96|1:CramatenRegular:400
+concrete|Concrete|disp|OFL|96|1:ConcreteRegular:700
+semyon-soviet|Semyon Soviet|disp|OFL|96|1:SemyonSovietRegular:400
+retro-edge|Retro-Edge|sans|OFL|96|1:RETROEDGERegular:400
+rondure|Rondure|disp|MIT|95|1:RondureRegular:400
+tt2020-base-style|TT2020 Base Style|mono|OFL|95|S:TT2020Base:400 i400
+metropolitano|Metropolitano|sans|OFL|94|S:Metropolitano:100 300 400 500 700 900 i900 i700 i400 i300 i500 i100
+celtica|Celtica|seri|OFL|94|m:CelticaBo:400=ok,700=ld,i700=ldOblique,i400=okOblique
+jellee-typeface|Jellee Typeface|sans|OFL|94|1:JelleeBold:400
+liberation-sans|Liberation Sans|sans|OFL|94|S:LiberationSans:400 700 i700 i400
+pecita|Pecita|hand|OFL|94|1:PecitaBook:400
+gowa|Gowa|seri|OFL|93|S:Gowa:400 i400
+destroya|Destroya|disp|OFL|93|S:Destroya:700
+morrison|Morrison|sans|OFL|93|S:Morrison:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+arco-perpetuo|Arco Perpetuo|sans|OFL|93|1:ArcoPerpetuoRegular:400
+eadui|Eadui|hand|OFL|93|1:EaduiMedium:400
+constructium|Constructium|seri|OFL|92|1:ConstructiumRegular:400
+liberation-serif|Liberation Serif|seri|OFL|92|S:LiberationSerif:400 700 i700 i400
+logisoso|Logisoso|sans|OFL|92|1:LogisosoMedium:400
+space-meatball|Space Meatball|seri|PD|92|1:SpaceMeatballRegular:400
+justus|Justus|seri|OFL|91|m:Justus:400=Roman,700=Bold,i400=Italic
+sean-slab|Sean Slab|seri|OFL|91|m:SeanSlab:100=WideThin,200=WideExtralight,300=WideLight,400=NormalBold,500=WideMedium,600=WideSemibold,700=WideBold,800=WideExtrabold,900=WideBlack
+hanken|Hanken|sans|OFL|91|m:Hanken:300=Light,400=Book
+engineer-hand|Engineer Hand|hand|OFL|91|1:EngineerHandRegular:i400
+5by7|5by7|disp|OFL|90|S:5by7:400 700
+russisch-sans|Russisch Sans|sans|OFL|89|S:RussischSans:200 300 400 500 600 700 i700 i200 i400 i300 i500 i600
+funtype|Funtype|hand|OFL|89|1:FuntypeRegular:400
+le-murmure|Le Murmure|seri|OFL|89|1:LeMurmureRegular:400
+invoku|invoku|sans|OFL|89|1:invokuRegular:400
+c-reduci|C reduci|sans|OFL|89|1:CreduciMedium:400
+monterchi-book|Monterchi Book|disp|MIT|88|1:MonterchiBook:400
+arima-koshi|Arima Koshi|disp|OFL|88|S:ArimaKoshi:100 200 300 400 500 700 800 900
+decalotype|Decalotype|sans|OFL|88|S:Decalotype:300 400 500 600 700 800 900 i900 i700 i800 i400 i300 i500 i600
+karla-bold-stencil|Karla Bold Stencil|disp|OFL|88|1:KarlaBoldStencil:700
+lets-trace|Lets Trace|hand|OFL|88|m:LetsTrace:400=basic,500=RuledMedium,i400=Italic
+natural-mono|Natural Mono|mono|OFL|87|S:NaturalMono:400
+journal-74|Journal 74|disp|OFL|87|S:Journal74:400 700
+tracedots|TraceDots|hand|OFL|87|1:TraceDotsMedium:400
+samaano|SAMAANO|mono|OFL|86|1:Samaano:700
+broadaxe-revolution|Broadaxe Revolution|disp|OFL|86|1:BroadaxeRevolutionRegular:400
+generale-station|Générale Station|mono|OFL|86|m:GeneraleStation:300=UltraExtended,400=Regular
+fairfax-hd|Fairfax HD|mono|OFL|86|m:Fairfax:500=HDMedium
+comphand|CompHand|hand|OFL|86|1:CompHandMedium:400
+uniwide|UniWide|hand|OFL|86|1:UniWideRegular:400
+saigon-sans|Saigon Sans|sans|OFL|85|S:SaigonSans:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+joe-letter|Joe Letter|hand|OFL|85|1:JoeLetterRegular:400
+open-baskerville|Open Baskerville|seri|OFL|85|1:OpenBaskerville0053Normal:400
+brisa-sans|Brisa Sans|sans|MIT|84|S:BrisaSans:100 300 400 700 i700 i400 i300 i500 i100
+sputnik|Sputnik|disp|OFL|84|m:Sputnik:700=Regular
+tt2020-style-f|TT2020 Style F|mono|OFL|84|1:TT2020F:400
+subotype|Subotype|hand|OFL|84|1:SubotypeSteady:400
+khnum|Hhenum|seri|OFL|84|S:Hhenum:400 i400
+keypunch029|Keypunch029|mono|OFL|84|S:Keypunch029:400 700 i700 i400
+lingua-franca|Lingua Franca|seri|OFL|84|S:LinguaFranca:400 700 i700 i400
+capitalis-minimalis|Capitalis Minimalis|seri|OFL|84|1:CapitalisMedium:400
+sani-trixie-sans|Sani Trixie Sans|sans|OFL|84|1:SaniTrixieSansRegular:400
+new-telegraph|New Telegraph|seri|OFL|83|S:NewTelegraph:400 700
+musical|Musical|disp|OFL|83|1:MusicalRegular:700
+gotica|GOTICA|seri|OFL|83|m:GothicaBo:400=ok,700=ld,i700=ldOblique,i400=okOblique
+bedstead|Bedstead|mono|PD|83|m:Bedstead:300=UltraCondensed,400=Regular
+mitica|MiTica|disp|OFL|82|1:MiTicaRegular:400
+merom-sans|Merom Sans|sans|OFL|82|S:MeromSans:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+puk|Puk|disp|OFL|82|1:PukRegular:400
+standard|Standard|sans|OFL|81|m:StandardBo:400=ok,700=ld,i700=ldItalic,i400=okItalic
+pdw|pdW|disp|OFL|81|1:pdWMix:400
+biolilbert|Biolilbert|sans|OFL|81|S:Biolilbert:400 700 i700 i400
+helvetia-verbundene|Helvetia Verbundene|hand|OFL|81|1:HelvetiaVerbundeneRegular:400
+crass-roots-alt|!CRASS ROOTS Alt|disp|OFL|81|1:CRASSROOTSAltREG:400
+autopia|Autopia|hand|OFL|81|m:Autopia:400=regular,700=Bold,i700=AutopiaBoldItalic,i400=Italic
+feltpen|Feltpen|hand|OFL|81|1:FeltpenRegular:400
+amburegul|Amburegul|hand|OFL|81|1:AmburegulRegular:400
+pliska|Pliska|seri|MIT|80|S:Pliska:400 700 i700 i400
+criativa-sans|Criativa Sans|sans|OFL|80|S:CriativaSans:200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600
+argentum-novus|Argentum Novus|sans|OFL|80|S:ArgentumNovus:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+libhanddis|LibHandDis|hand|OFL|80|1:LibHandDisRegular:400
+drukaatieburti|DrukaatieBurti|hand|OFL|80|S:Drukaatieburti:100 300 400 700
+simply-sans|Simply Sans|sans|OFL|79|m:SimplySansBo:400=ok,700=ld,i700=ldItalic,i400=okItalic
+dodgy-ultra|Dodgy Ultra|disp|OFL|79|1:DodgyUltraUltra:400
+spotcookie-regular|SpotCookie|sans|OFL|79|1:SpotCookieRegular:400
+kelvinch|Kelvinch|seri|OFL|79|1:KelvinchItalic:i400
+comili|Comili|hand|OFL|79|1:ComiliBook:400
+simple-print|Simple Print|sans|OFL|79|S:SimplePrint:400 700
+mr-pixel|Mr Pixel|disp|OFL|79|m:VTFMisterPixel:400=Tools
+cyanotype|Cyanotype|hand|OFL|79|1:CyanotypeRegular:i400
+coleo-studio-ms33558|Coleo Studio MS33558|sans|OFL|78|1:Coleo Studio MS33558:400
+tambourine|Tambourine|disp|OFL|78|m:Tambourine:700=Regular
+dzhitl|Dizhitl|sans|OFL|78|S:Dizhitl:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+lment|Lment|disp|OFL|78|m:Lment:400=v02v02,500=Medium
+avara|Avara|seri|OFL|78|1:AvaraBold:400
+blackletter-hand|Blackletter Hand|hand|OFL|78|1:BlackletterHandRegular:i700
+xp-paatch|XP Paatch|seri|OFL|78|S:XPPaatch:400 700 i700 i400
+intuitive|Intuitive|hand|OFL|78|1:IntuitiveRegular:400
+freehand521|Freehand521|seri|Vera|77|1:Freehand521BTRegular:400
+kaligrafica-kaligraf|Kaligrafica|seri|MIT|77|1:KaligraficaRegular:400
+silverblade|Silverblade|disp|OFL|77|m:Silverblade:700=Regular
+constantine|Constantine|seri|OFL|77|S:Constantine:400 700
+redkost-comic|Redkost Comic|hand|OFL|77|1:RedkostComicRegular:400
+datalegreya|Datalegreya|sans|OFL|77|m:Datalegreya:100=Thin,400=Dot
+charger-sport|Charger Sport|sans|OFL|77|m:ChargerSport:300=Ult,400=Df,700=Bd,900=Blk,i400=Lit
+mops-antiqua|Mops Antiqua|disp|OFL|77|1:MopsMedium:400
+clayborn|Clayborn|disp|OFL|76|1:ClaybornRegular:700
+storia-sans|Storia Sans|sans|OFL|76|S:StoriaSans:100 200 300 400 500 600 700 800 i700 i800 i200 i400 i300 i500 i600 i100
+babelstone-modern|Babelstone Modern|disp|OFL|76|1:BabelStoneModernRegular:400
+nord-sud|Nord-Sud|disp|OFL|76|m:NordSud:400=A
+fyodor|Fyodor|disp|OFL|76|m:FyodorBold:700=,i700=Oblique
+resistance|Résistance|disp|OFL|76|1:ResistanceRegular:400
+fabrik|Fabrik|sans|OFL|76|m:Fabrik:400=Normal,700=Bold,i400=Italic
+repo|Repo|sans|OFL|76|m:Repo:300=Light,400=Regular,500=Medium,600=DemiBold,700=Bold,800=ExtraBold,900=Black
+nanook|Nanook|seri|OFL|76|S:nanook:400 700
+luculent|Luculent|mono|OFL|76|S:Luculent:400 700 i700 i400
+manic-monday|Manic Monday|hand|OFL|76|S:ManicMonday:400 700
+beorc-gothic|Beorc Gothic|sans|OFL|76|S:BeorcGothic:400 700
+kirifont|KiriFont|disp|OFL|76|1:KiriFontNormal:400
+unique|UNIQUE|disp|OFL|76|1:UniqueRegular:400
+ttnorms-black|TTNorms-Black|sans|MIT|75|1:TTNormsBlack:700
+obuu|Obuu|disp|OFL|75|1:Obuu Fieldnotes:400
+alphabutts-initials|Alphabutts Initials|disp|OFL|75|1:AlphabuttsRegular:400
+venryn-sans|Venryn Sans|sans|OFL|75|S:VenrynSans:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+zapus-sans|Zapus Sans|sans|OFL|75|S:ZapusSans:100 200 300 400 500 600 700 i700 i200 i400 i300 i500 i600 i100
+acevedo|Acevedo|mono|OFL|75|1:AcevedoRegular:400
+scramblefont|ScrambleFont|hand|OFL|75|1:ScrambleFontRegular:400
+retni-sans|Retni Sans|sans|OFL|75|S:RetniSans:300 400 500 700 i700 i400 i300 i500
+hannibal-writing-font|Hannibal writing font|hand|OFL|75|1:CalligraphrRegular:400
+avrile-sans-condensed|Avrile Sans Condensed|sans|OFL|75|m:AvrileSans:100=CondensedThin,200=CondensedExtraLight,300=CondensedLight,400=CondensedRegular,500=CondensedMedium,600=CondensedSemiBold,700=CondensedBold,800=CondensedExtraBold,900=CondensedBlack,i900=CondensedBlackItalic,i700=CondensedBoldItalic,i200=CondensedExtraLightItalic,i400=CondensedItalic,i300=CondensedLightItalic,i500=CondensedMediumItalic,i600=CondensedSemiBoldItalic,i100=CondensedThinItalic
+lightshadow|Lightshadow|mono|OFL|75|1:LightshadowRegular:400
+kolar|Kolar|seri|OFL|75|S:Kolar:300 400 500 600 700 800
+millimetre|Millimetre|sans|OFL|75|S:Millimetre:400 700
+ruji-s-handwriting-font-v-2-0|Ruji's Handwriting Font v.2.0|hand|OFL|75|1:RujisHandwritingFontv20Medium:400
+nehama|Nehama|hand|OFL|75|1:NehamaRegular:400
+polyont|polyont|disp|OFL|74|S:polyont:100 500
+hjet|Hjet|seri|OFL|74|S:Hjet:400 i400
+diggity|Diggity|hand|OFL|74|1:DiggityMedium:400
+sans-guilt-wafer|Sans Guilt Wafer|disp|OFL|74|1:SansGuiltWaferMedium:400
+fanwood|Fanwood|seri|MIT|73|S:Fanwood:400 i400
+elemenz-initials|Elemenz Initials|disp|OFL|73|S:ElemenzInitials:400 700
+joszika|Jozsika|mono|OFL|73|m:Jozsika:100=Thin,200=Extralight,300=Light,400=Regular,500=Medium,600=Semibold,700=Bold,i700=BoldItalic,i200=ExtralightItalic,i400=Italic,i300=LightItalic,i500=MediumItalic,i600=SemiboldItalic,i100=ThinItalic
+linik-sans|Linik Sans|sans|OFL|73|S:LinikSans:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+secuela-variable|Secuela|sans|OFL|73|S:Secuela:300 400 500 700 800 i700 i800 i400 i300 i500
+avrile-serif|Avrile Serif|seri|OFL|73|S:AvrileSerif:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+ezarion|Ezarion|sans|OFL|73|S:Ezarion:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+threefourtwotwo|ThreeFourTwoTwo|mono|OFL|73|1:ThreeFourTwoTwoRegular:400
+veleka|Veleka|seri|OFL|73|S:Veleka:400 700 i700 i400
+yahfie|Yahfie|hand|OFL|73|m:Yahfie:300=Light,400=Normal,900=Heavy
+grammatika|Grammatika|sans|OFL|73|1:GrammatikaRegular:400
+combat|Combat|disp|OFL|73|1:CombatRegular:400
+otfpoc|Aghja|hand|OFL|73|1:AghjaMedium:400
+monumental|Monumental|disp|OFL|72|m:Monumental:700=Regular
+tt2020-style-d|TT2020 Style D|mono|OFL|72|1:TT2020D:400
+mga|Mga|seri|OFL|72|1:MgaRegular:400
+marapfhont|Marapfhont|disp|OFL|72|1:MarapfhontBook:400
+linux-libertine|Linux Libertine|seri|OFL|72|S:LinuxLibertine:400 700 i700 i400
+tipotype|Tipotype|seri|OFL|72|S:Tipotype:400 i400
+risestarhand|RiseStarHand|hand|OFL|72|m:RiseStarHand:300=Light,400=Regular,700=SemiBold
+effects-eighty|Effects Eighty|mono|OFL|72|S:EffectsEighty:500 700 i700 i400
+lavoir|Lavoir|sans|OFL|72|S:Lavoir:400
+certege-italic|Certege italic|hand|OFL|72|1:Certegeitalic:i400
+strato|Strato|hand|OFL|72|m:Strato:400=linked
+osp-din|OSP-DIN|sans|OFL|72|1:OSPDINDIN:400
+remind-sans|Remind Sans|sans|OFL|71|S:RemindSans:200 300 400 500 600 700 800 i700 i800 i200 i400 i300 i500 i600
+transpass|Transpass|sans|OFL|71|S:Transpass:100 200 300 400 600 700 900 i900 i700 i200 i400 i300 i600 i100
+brassia|Brassia|disp|OFL|71|1:BrassiaRegular:400
+decovar|DECOVAR|disp|OFL|71|m:DecovarRegular24:400=,500=TermD
+yantiq|Yantiq|hand|OFL|71|1:YantiqRegular:400
+museum|Museum|seri|OFL|71|m:Museum:400=Sixty
+belgica-belgika|Belgica-Belgika|sans|OFL|71|m:Belgika:400=5th
+courneuf-family|Courneuf|disp|OFL|71|m:Courneuf:400=Outline
+atlantico|Atlantico|hand|OFL|71|1:AtlanticoRegular:400
+saucy-jack|Saucy Jack|hand|OFL|71|1:SaucyJackItalic:i400
+hananiah|Hananiah|disp|OFL|71|1:HananiahBook:400
+dashley|Dashley|hand|OFL|71|1:DashleyRegular:400
+interval|Interval|mono|OFL|71|m:Interval:400=Book,700=Bold
+asimov|Asimov|sans|Apache|70|m:Asimov:400=Ou,i400=It
+ulagadi-sans|Ulagadi Sans|sans|OFL|70|S:UlagadiSans:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+vg-5000-master|VG 5000|disp|OFL|70|1:VG5000Regular:400
+neomatrixcode|Neomatrix Code|mono|OFL|70|1:NeomatrixCodeRegular:400
+montserrat-ace|Montserrat Ace|sans|OFL|70|S:MontserratAce:300 400 500 600 700 i700 i400 i300 i500 i600
+acari-sans-neue|Acari Sans Neue|sans|OFL|70|S:AcariSansNeue:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+quinze|Quinze|mono|OFL|70|1:QuinzeRegular:400
+mnicmp|mnicmp|mono|OFL|70|S:mnicmp:300 400 700 i700 i400 i300
+dehuti|Dehuti|seri|OFL|70|m:Dehuti:400=Book,700=Bold,i700=BoldItalic,i400=Italic
+andada|Andada|seri|OFL|70|S:Andada:400 700 i700 i400
+bluebird|Bluebird|sans|OFL|70|m:Bluebird:400=Li,700=SfBd
+condenbitmap|CondenBitmap|disp|OFL|70|1:CondenBitmapCondenBitmap:400
+gulax|VTF Gulax|disp|OFL|70|1:VTFGulaxRegular:400
+fengardo-neue|Fengardo Neue|sans|OFL|70|m:FengardoNeue:400=Regular,700=Black
+courrrrier|Courrrrier|disp|OFL|70|1:CourrrierMedium:400
+cubellan|Cubellan|sans|OFL|70|S:Cubellan:400 700 i400
+crass-roots-ofl|!Crass Roots OFL|disp|OFL|70|1:CRASSROOTSOFLREG:400
+bretan|Coval|sans|OFL|70|m:Coval:100=Thin,200=ExtraLight,300=Light,400=Book,700=Bold,i900=BlackItalic,i700=BoldItalic,i400=Italic,i600=DemiBoldItalic,i800=ExtraBoldItalic,i200=ExtraLightItalic,i300=LightItalic,i500=MediumItalic,i100=ThinItalic
+grupo3|Grupo3|disp|OFL|70|1:GRUPO3Regular:400
+aardvark-sans|Aardvark Fixed|mono|OFL|69|m:AardvarkFixed:100=Thin,200=ExtraLight,300=Light,400=Regular,500=Medium,700=Bold,i700=BoldItalic,i200=ExtralightItalic,i400=Italic,i300=LightItalic,i500=MediumItalic,i100=ThinItalic
+recurso-sans|Recurso Sans|sans|OFL|69|S:RecursoSans:200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600
+tt2020-style-g|TT2020 Style G|mono|OFL|69|1:TT2020G:400
+beuron|Beuron|disp|OFL|69|S:Beuron:400
+sturkopf-grotesk|Sturkopf Grotesk|disp|OFL|69|1:SturkopfGroteskMedium:400
+schilder-grotesk|Schilder Grotesk|disp|OFL|69|1:SchilderGroteskMedium:400
+poorfish|PoorFish|hand|OFL|69|1:PoorFishRegular:400
+linguistics-pro|Linguistics Pro|seri|OFL|69|S:LinguisticsPro:400 700 i700 i400
+bolshevik|Bolshevik|sans|OFL|69|m:Bolshevik:400=PL,700=Bd,900=Blk
+runaserif|RunaSerif|disp|OFL|69|S:RunaSerif:300 500 700
+jose-carlos-latorre|Jose Carlos Latorre|hand|OFL|69|1:JoseCarlosLatorreRegular:400
+brush-lettering-one|Brush Lettering One|hand|OFL|69|1:BrushLetteringOneBoldItalic:i700
+arc-old-standart|ARC Old Standart|disp|OFL|69|1:OldStandardTTstencil:700
+putintin|PUTINTIN|mono|OFL|69|1:PUTINTINBold:700
+terminal-grotesque|Terminal Grotesque|sans|OFL|69|S:TerminalGrotesque:400
+neocyr|Neocyr|sans|OFL|69|1:NeocyrRegular:400
+douar-outline|Douar Outline|disp|OFL|69|1:DouarOutline:400
+boxfont-round|Boxfont Round|disp|PD|69|1:BoxfontRoundRegular:400
+hack|Hack|mono|Vera|68|S:Hack:400 700 i700 i400
+kamillo-grotesk|Kamillo Grotesk|sans|OFL|68|S:KamilloGrotesk:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+prologue|Prologue|sans|OFL|68|S:Prologue:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+prodigy-sans|Prodigy Sans|sans|OFL|68|S:ProdigySans:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+happy-times|Happy Times|seri|OFL|68|S:HappyTimesattheIKOB:400 i400
+better-eb-garamond|Better EB Garamond|seri|OFL|68|1:BetterEBGaramondRegular:400
+kallaikos-revve-kallaikosrevve|Kallaikos Revve|disp|OFL|68|1:KallaikosrevveRegular:400
+space-text|Space Text|sans|OFL|68|S:SpaceText:300 400 500 600 700
+connection|Connection|mono|OFL|68|S:Connection:400 700
+blocktwo|BlockTwo|disp|OFL|68|1:BlockTwoRegular:400
+that-nogo-font-casual|That Nogo Font Casual|hand|OFL|68|1:ThatNogoFontCasual:400
+eunomia|Eunomia|disp|OFL|68|S:Eunomia:300 400 700
+averia-gwf|Avería GWF|seri|OFL|68|m:AveriaGWF:300=Light,400=Regular,700=Bold,i700=BoldItalic,i400=Gruesa,i300=LightItalic
+fibel-sued|Fibel Süd|sans|OFL|68|S:FibelSued:400 700 i400 i700
+sztylet|Sztylet|sans|OFL|68|1:SztyletBold:700
+nick-s-font|Nick's Font|hand|OFL|68|1:NicksFontRegular:400
+crusoe-text|Crusoe Text|sans|OFL|68|S:CrusoeText:400 700 i700 i400
+nicolas-frespech|Nicolas Frespech|hand|OFL|68|1:NicolasFrespechRegular:400
+vshandprinted|vSHandprinted|hand|OFL|68|1:vSHandprintedMedium:400
+rouse-sans|Gratia Sans|sans|OFL|67|S:GratiaSans:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+draughtsman-a|Draughtsman A|sans|OFL|67|1:DraughtsmanARegular:400
+lindbergh-baby|Lindbergh Baby|disp|OFL|67|1:LindberghBabyRegular:400
+ushuaia|Ushuaia|sans|OFL|67|m:Ushuaia:400=Regular,700=Bold,i700=BoldOblique,i400=Oblique
+littlelara|LittleLara|hand|OFL|67|1:LittleLaraMedium:400
+gapsans|GapSans|sans|OFL|67|S:GapSans:400 700
+fibel-nord|Fibel Nord|sans|OFL|67|S:FibelNord:400 700 i700 i400
+reglo|Reglo|sans|OFL|67|1:RegloBold:700
+genome|Genome|sans|OFL|67|1:GenomeThin:400
+stormning|Stormning|sans|OFL|67|m:Stormning:300=Light,400=Obl,700=Bold
+sisperdotze|Sisperdotze|seri|OFL|67|1:SisperdotzeRegular:400
+station|Station|disp|OFL|67|1:StationMedium:400
+ruji-s-handwriting-font|Ruji's Handwriting Font|hand|OFL|67|1:RujisHandwritingFontRegular:400
+thabit|Thabit|mono|OFL|67|S:Thabit:400 700
+asakim|Asakim|mono|OFL|67|1:AsakimBold:400
+franzo|Franzo|seri|Apache|66|S:Franzo:100 300 400 700
+nabi-regular|Nabi|sans|MIT|66|1:NabiRegular:400
+uacari-legacy|Uacari Legacy|sans|OFL|66|S:UacariLegacy:100 200 300 400 500 700 800 i700 i800 i200 i400 i300 i500 i600 i100
+hezaedrus|Hezaedrus|sans|OFL|66|S:Hezaedrus:200 300 400 500 700 900 i900 i700 i200 i400 i300 i500
+bstyle|BStyle|disp|OFL|66|S:BStyle:400 700
+costarica|CostaRica|sans|OFL|66|1:CostaRicaNormal:400
+montreal|Montreal|sans|OFL|66|S:Montreal:400 700
+sloppy-joetsu|Sloppy Joetsu|hand|OFL|66|1:sloppyjoetsujoetsu:400
+fproject|FProject|sans|OFL|66|1:FProjectRegular:400
+bretan-pro|Bretan Pro|sans|OFL|66|m:Bretan:400=Regular,700=ProBold
+bury-caps|Bury Caps|disp|OFL|66|1:BuryCapsMedium:400
+gauge|Gauge|sans|OFL|66|m:Gauge:400=Regular,700=Heavy,i400=Italic
+odstemplik|Odstemplik|hand|OFL|66|m:odstemplik:i700=Bold,i400=Regular
+circus|Circus|seri|OFL|66|m:Libertinage:400=a
+heraclito|Heraclito|sans|OFL|65|S:Heraclito:100 200 300 400 500 600 700 800 i700 i800 i200 i400 i300 i500 i600 i100
+khwan-sans|Khwan Sans|sans|OFL|65|S:KhwanSans:100 200 300 400 500 600 700 800 i700 i800 i200 i400 i300 i500 i600 i100
+square-grotesk|Squarion|sans|OFL|65|S:Squarion:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+flamingo|Flamingo|sans|OFL|65|1:FlamingoRegular:400
+libra-sans-modern|Libra Sans Modern|sans|OFL|65|S:LibraSansModern:400 700 i700 i400
+monoid|Monoid|mono|OFL|65|m:Monoid:400=Retina,700=Bold,i400=Italic
+mixo|Mixo|disp|OFL|65|1:VTFMixoRegular:400
+isserley|Isserley|sans|OFL|65|S:Isserley:400 700 i700 i400
+anke|Anke|sans|OFL|65|1:AnkeRegular:400
+beams|Beams|sans|OFL|65|1:BeamsRegular:400
+vds|VDS|sans|OFL|65|m:VDS:100=Thin,300=CompensatedLight,400=Regular,700=Bold,i700=BoldItalic,i400=Italic,i100=ThinItalic,i300=CompensatedLightItalic
+rocketfuel|RocketFuel|disp|Apache|64|S:Rocketfuel:400 i400
+hebert-sans|Hebert Sans|sans|OFL|64|S:HebertSans:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+trujillo|Trujillo|sans|OFL|64|S:Trujillo:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+manix-sans-hl|Manix Sans HL|sans|OFL|64|m:ManixSansHL:100=ThinBETA,200=ExtraLightBETA,300=LightBETA,400=Regular,500=Medium,600=SemiBold,700=Bold,800=ExtraBold,900=Black,i900=BlackItalic,i700=BoldItalic,i800=ExtraBoldItalic,i200=ExtraLightItalicBETA,i400=Italic,i300=LightItalicBETA,i500=MediumItalic,i600=SemiBoldItalic,i100=ThinItalicBETA
+corbi-mono-s|Corbi Mono S|mono|OFL|64|1:CorbiMonoSRegular:400
+generalemono|Générale Mono|mono|OFL|64|m:GeneraleMono:400=A
+lcd|LCD|mono|OFL|64|m:LCD14:400=,i400=Italic
+tattoo-u|Tattoo U|disp|OFL|64|1:TattooUMedium:400
+grabstein-grotesk|Grabstein Grotesk|disp|OFL|64|1:GrabsteinMedium:400
+argon|Argon|seri|OFL|64|1:ArgonRegular:400
+steps-mono|Steps Mono|mono|OFL|64|m:StepsMono:100=MonoThin,400=Regular
+taylor-sans|Taylor Sans|sans|OFL|64|m:TaylorSans:400=Regular,800=ExtraBold,i700=Bold,i300=Light,i600=SemiBoldItalic,i100=ThinItalic
+process|Process|disp|OFL|64|m:Process:400=cyan,700=black
+ackermann|Ackermann|seri|OFL|64|1:AckermannMedium:i400
+at-night|At Night|disp|OFL|64|1:AtNightRegular:400
+modulo|Modulo|disp|OFL|64|1:ModuloRegular:400
+a-bebedera|A Bebedera|disp|OFL|64|1:ABebederaHeavy:400
+classica|Classica|seri|OFL|64|m:ClassicaBo:400=ok,700=ld,i700=ldOblique,i400=okOblique
+on-the-wall|On The Wall|hand|OFL|64|1:OnTheWallBook:400
+passageway|Passageway|sans|Apache|63|m:Passageway:400=Regular,i400=It
+avrile-sans-ui|Avrile Sans UI|sans|OFL|63|S:AvrileSansUI:100 300 400 500 700 800 900 i900 i700 i800 i400 i300 i500 i100
+rosa-sans|Rosa Sans|sans|OFL|63|S:RosaSans:300 400 500 600 700 900 i900 i700 i400 i300 i500 i600
+cello-sans|Cello Sans|sans|OFL|63|S:CelloSans:300 400 500 700 i700 i400 i300 i500
+elaine-sans|Elaine Sans|sans|OFL|63|S:ElaineSans:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+aneliza|Aneliza|sans|OFL|63|S:Aneliza:100 200 300 400 500 600 700 800 i700 i800 i200 i400 i300 i500 i600 i100
+saarland|Saarland|disp|OFL|63|1:SaarlandMedium:400
+love-me-chain-v2-monospaced|Love Me Chain Mono|mono|OFL|63|1:LoveMeChainV2MonoLight:400
+addex|AddeX|hand|OFL|63|1:AddeXMedium:400
+gizagiza|Gizagiza|disp|OFL|63|1:gizagizaRegular:400
+alexiafont|AlexiaFont|disp|OFL|63|1:AlexiaFontMedium:400
+charger-pro|Charger Pro|sans|OFL|63|m:ChargerPro:300=Ultra,400=Ol,700=Bd,900=Blk,i400=Lit
+runahollow|RunaHollow|disp|OFL|63|1:RunaHollowMedium:400
+omnibus-sans-serif|Omnibus Sans Serif|sans|OFL|63|1:OmnibusRegular:400
+pfennig|Pfennig|sans|OFL|63|S:Pfennig:500 700 i700 i400
+grana-padano|Grana Padano|sans|OFL|63|1:GranaPadanoMedium:400
+pugsley|Pugsley|disp|OFL|63|m:Pugsley:400=Upright,i400=Oblique
+dragon|Dragon|hand|OFL|63|1:DragonRegular:400
+graziano|Graziano|hand|OFL|63|1:GrazianoMedium:400
+cheyenne-sans-novus|Cheyenne Sans Novus|sans|OFL|62|S:CheyenneSansNovus:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+dxquant-antiqa-libertin|DXQuant Antiqua Libertin|seri|OFL|62|1:DXQuantAntiquaLibertinRegular:400
+readiness|Readiness|sans|OFL|62|S:Readiness:100 200 300 400 500 600 700 800 i700 i800 i200 i400 i300 i500 i600 i100
+gudariak-color|Gudariak|disp|OFL|62|S:Gudariak:400
+miasma|Miasma|sans|OFL|62|m:Miasma:300=LightLight,400=ExtendedExtended,500=Medium,700=LightBoldLightBold,i400=ItalicItalic,i700=LightBoldObliqueLightBoldOblique,i300=LightItalicLightItalic
+lovematrix|LoveMatrix|mono|OFL|62|1:LoveMatrixRegular:400
+garcia|Garcia Libre|sans|OFL|62|1:GarciaRegular:400
+lashema|Lashema|disp|OFL|62|S:Lashema:100 400 700 i700 i400 i100
+baralikto|Baralikto|disp|OFL|62|1:BaraliktoRegular:400
+courier-prime-sans|Courier Prime Sans|mono|OFL|62|S:CourierPrimeSans:400 700 i700 i400
+cotham|Cotham|sans|OFL|62|1:CothamSansRegular:400
+dauphine|Dauphine|sans|OFL|62|1:DauphineRegular:400
+liberation-mono|Liberation Mono|mono|OFL|62|S:LiberationMono:400 700 i700 i400
+montchauve|Montchauve|disp|OFL|62|1:MontchauveMedium:400
+c-coker-hand-1|C Coker Hand 1|hand|OFL|62|1:CCokerHand1Medium:400
+laverick|Laverick|seri|OFL|62|S:Laverick:400 700
+torsha|Torsha|hand|OFL|62|1:TorshaMedium:400
+libra-sans|Libra Sans|sans|OFL|62|S:LibraSans:400 700 i700 i400
+melissa|Melissa|hand|OFL|62|1:MelissaMedium:400
+nordica-advanced|Nordica Advanced|sans|OFL|62|m:NordicaAdvancedRegular:400=
+oaxaquena-tall|Oaxaqueña Tall|disp|OFL|62|1:OaxaqueaTallTallCondensed:400
+wachinanga|Wachinanga|seri|OFL|62|1:WachinangaRegular:400
+retep-relleum|Retep Relleum|hand|OFL|62|1:RetepRelleumMedium:400
+rase-gpl|Rase|disp|OFL|62|S:RaseGPL:400
+trabajo|Trabajo|seri|OFL|62|1:TrabajoRegular:400
+tinesgothic|TimesGothic|seri|OFL|62|1:TimesGothic:400
+segment14|Segment14|disp|OFL|62|1:Segment14Regular:400
+klaudia-and-berenika|Klaudia and Berenika|sans|OFL|62|m::400=KlaudiaBook,700=KlaudiaBold,i700=KlaudiaBoldOblique,i400=KlaudiaBookOblique
+dataface|Dataface|sans|OFL|62|1:DatafaceRegular:400
+plata-sans|Plata Sans|sans|OFL|61|S:PlataSans:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+funtauna|Funtauna|seri|OFL|61|m:Funtauna:300=Light,400=Regular,700=Bold,i700=BoldOblique,i300=LightOblique,i400=Oblique
+petra-sans|Petra Sans|sans|OFL|61|S:PetraSans:200 300 400 500 600 700 800 i700 i800 i200 i400 i300 i500 i600
+tecnico|Tecnico|sans|OFL|61|m:Tecnico:400=Fino,700=Grueso,i400=FinoInclinado,i700=GruesoInclinado
+degerm-locase|DeGerm LoCase|disp|OFL|61|1:DeGermLoCaseRegular:400
+being-human|Being Human|sans|OFL|61|1:BeingHumannormalhuman:400
+courier-prime-code|Courier Prime Code|mono|OFL|61|S:CourierPrimeCode:400 i400
+euler-otf|Neo Euler|seri|OFL|61|1:NeoEulerMedium:400
+tucan|Tucan|sans|OFL|61|1:TucanRegular:400
+averia-serif-gwf|Avería Serif GWF|seri|OFL|61|S:AveriaSerifGWF:300 400 700 i700 i400 i300
+akiza-sans|Luna Sans|sans|OFL|61|S:LunaSans:100 300 400 600 700 800 900 i900 i700 i800 i400 i300 i600 i100
+0xa000|0xA000|disp|OFL|61|S:0xA000:400 700
+bloklinksangular|BloklinksAngular|sans|OFL|61|1:BloklinksAngularRegular:400
+carpathe|Carpathe|seri|OFL|61|S:Carpathe:300 400 700
+sibila|Sibila|seri|OFL|61|1:SibilaRegular:400
+km-standard-tt|KM Standard TT|seri|OFL|61|1:KmStandardTTBold:700
+ron-s-font|Ron's Font|hand|OFL|61|1:RonsFontMedium:400
+acro-script|Acro Script|hand|OFL|61|1:acroscriptRegular:400
+earthbound|Earthbound|sans|OFL|61|m:Earthbound:400=Regular,700=CondensedBold,i700=CondensedBoldItalic
+nocurvesboustrophedon|NoCurvesBoustrophedon|disp|OFL|61|1:NoCurvesBoustrophedonRegular:400
+ajar-sans|Ajar Sans|sans|Apache|60|m:AjarSans:i700=Bold,i300=Light,i400=Regular
+mulinito|Winston|sans|OFL|60|S:Winston:200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600
+chocotxt|ChocoTxt|disp|OFL|60|1:ChocoTxtRegular:400
+lvc-sans|LVC Sans|sans|OFL|60|S:LVCSans:400 700 i700 i400
+auca|Auca|seri|OFL|60|1:AucaRegular:400
+hk-venetian|HK Venetian|seri|OFL|60|S:HKVenetian:400 i400
+calcutta|Calcutta|sans|OFL|60|S:Calcutta:300 400 500 600 700 i700 i400 i300 i500
+ptah|Petahja|sans|OFL|60|S:Petahja:400 i400
+kilde-sans|Kilde Sans|sans|OFL|60|m:KildeSans:i700=Bold,i200=ExtraLight,i300=Light,i400=Regular
+slapa|Slapa|seri|OFL|60|1:SlapaRegular:400
+seterset|Setperset|mono|OFL|60|1:SetpersetRegular:400
+oswald-stenbab|Oswald Stenbab|sans|OFL|60|1:OswaldStencbab:400
+k-o-activista|K.O. Activista|disp|OFL|60|1:KOActivistaBold:700
+sajon-trashy|Sajon Trashy|hand|OFL|60|1:SajonTrashy:400
+eptkazoo|EptKazoo|hand|OFL|60|1:EptKazooMedium:400
+beon|Beon|disp|OFL|60|1:BeonRegular:400
+serreria-sobria|Serrería Sobria|sans|OFL|60|1:SerreriaSobriaMedium:400
+clementfive|ClementFive|seri|PD|60|1:ClementFiveRegular:400
+franko-and-franco|Franko and Franco|sans|Apache|59|m:Fran:100=koThin,300=coLight,400=coRegular,500=koMedium,700=coBold,i700=coBoldItalic,i400=coItalic,i300=coLightItalic,i500=koMediumItalic,i100=koThinItalic
+bert-sans|Bert Sans|sans|MIT|59|S:BertSans:100 200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600 i100
+corey-sans|Corey Sans|sans|OFL|59|S:CoreySans:200 300 400 600 700 800 900 i900 i700 i800 i200 i400 i300 i600
+betinya-sans|Betina Sans|sans|OFL|59|S:BetinaSans:200 300 400 500 600 700 800 i700 i800 i200 i400 i300 i500 i600
+verano-sans|Verano Sans|sans|OFL|59|S:VeranoSans:200 300 400 500 600 700 800 900 i900 i700 i800 i200 i400 i300 i500 i600

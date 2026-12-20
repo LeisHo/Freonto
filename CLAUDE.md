@@ -12,7 +12,10 @@ No UI Layout Engine (§13): single-page app with its own CSS grid layout.
 ## File map
 
 - `index.html` — the whole app (Fonts tab, Layouts tab, git saving, dev wiring `FREONTO_DEV`).
-- `fonts.js` / `fonts.json` — generated catalogue; rebuild with `tools/build_catalogue.py`.
+- `fonts.js` / `fonts.json` — generated catalogue; rebuild with `tools/build_catalogue.py` (Google) then
+  `tools/build_extra.py` (other sources, Style tags). Font record `h:[src,id]` picks the loader
+  (`fs` Fontsource via jsDelivr, `sh` Fontshare, `fl` Font Library; none = Google); `fm` maps
+  weight keys to per-style family names for Font Library fonts — always go through `fontDecl()`.
 - `api/app-data.js`, `api/images.js`, `api/save-settings.js`, `api/_github.js` — Vercel functions.
 - `data/` — written by the live site (app data, images, dev settings). Expect auto-commits.
 

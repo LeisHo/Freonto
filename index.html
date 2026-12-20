@@ -56,19 +56,19 @@ input[type=range]{accent-color:var(--sky);width:100%}
 .status{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute);padding:10px 0}
 .status b{color:var(--ink)}
 .linkbtn{background:none;border:0;color:var(--sky);padding:0;font-size:13px;text-decoration:underline}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--cardmin,300px),100%),1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--cardsz,var(--cardmin,300px)),100%),1fr));gap:var(--cardgap,10px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px 8px;display:flex;flex-direction:column;gap:4px;position:relative;min-width:0;container-type:inline-size}
 .card.inl{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
 .card .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.card .nm{font-weight:600;font-size:15px;background:none;border:0;padding:0;text-align:left}
+.card .nm{font-weight:600;font-size:14px;line-height:1.25;overflow-wrap:anywhere;background:none;border:0;padding:0;text-align:left}
 .card .nm:hover{color:var(--sky)}
-.card .meta{font-size:12px;color:var(--mute)}
-.pv{font-size:var(--sz,40px);line-height:1.15;min-height:2.4em;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;cursor:pointer;opacity:.25;transition:opacity .3s}
+.card .meta{font-size:11.5px;color:var(--mute);line-height:1.3}
+.pv{font-size:min(var(--sz,40px),17cqw);line-height:1.15;min-height:1.2em;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;cursor:pointer;opacity:.25;transition:opacity .3s}
 .pv.ok{opacity:1}
-.badges{display:flex;flex-wrap:wrap;gap:4px}
-.b{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--mute);white-space:nowrap}
+.badges{display:flex;flex-wrap:nowrap;gap:3px;overflow:hidden;mask-image:linear-gradient(90deg,#000 85%,transparent)}.badges .tg2{display:contents}.badges .b{flex:none}
+.b{font-size:10.5px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--mute);white-space:nowrap}
 .b.lic{color:var(--sky);border-color:var(--sky)}
-.add{flex:none;border:1px solid var(--line);background:transparent;border-radius:8px;width:36px;height:36px;font-size:20px;line-height:1}
+.add{flex:none;border:1px solid var(--line);background:transparent;border-radius:7px;width:30px;height:30px;font-size:18px;line-height:1}
 .card.inl .add{background:var(--pink);border-color:var(--pink);color:#fff}
 .more{display:block;margin:20px auto;padding:10px 20px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 12px;font-size:14px;min-height:38px}
@@ -207,7 +207,7 @@ select.mini{width:auto;padding:4px 6px;font-size:13px}
 <header>
   <h1>Free font library</h1>
   <span id="saveState" class="save-state" role="status"></span>
-  <p id="sub">Loading fonts… Every font here is licensed for commercial use (SIL OFL, Apache 2.0 or Ubuntu Font Licence).</p>
+  <p id="sub">Loading fonts… Every font here is licensed for commercial use.</p>
   <nav class="seg" role="group" aria-label="Mode"><button id="tabFonts" aria-pressed="true">Fonts</button><button id="tabLayouts" aria-pressed="false">Layouts</button></nav>
   <button class="btn hbtn f" id="tgF">Filters</button>
   <button class="btn hbtn l" id="tgL">My lists <span id="lcount"></span></button>
@@ -245,6 +245,7 @@ select.mini{width:auto;padding:4px 6px;font-size:13px}
       <label>Preview weight<select id="pw"><option value="400">Regular 400</option><option value="100">Thin 100</option><option value="300">Light 300</option><option value="500">Medium 500</option><option value="700">Bold 700</option><option value="900">Black 900</option></select></label>
     <div class="ctl wide" style="grid-column:1/-1">
       <div class="seg" role="group" aria-label="View"><button id="vGrid" aria-pressed="true">Grid</button><button id="vList" aria-pressed="false">List</button></div>
+      <label title="Drag left for smaller cards and more columns">Card size <input type="range" id="gc" min="120" max="600" step="10" value="300"><span id="gcv">300px</span></label>
       <label>Line spacing <input type="range" id="lh" min="0.8" max="2.4" step="0.05" value="1.15"><span id="lhv">1.15</span></label>
       <label>Letter spacing <input type="range" id="ls" min="-0.1" max="0.4" step="0.01" value="0"><span id="lsv">0</span></label>
       <label class="ck" style="min-height:0"><input type="checkbox" id="ol"> Outline</label>
@@ -504,14 +505,17 @@ select.mini{width:auto;padding:4px 6px;font-size:13px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CAT={'sans-serif':'Sans serif','serif':'Serif','display':'Display','handwriting':'Handwriting','monospace':'Monospace'};
-const LIC={OFL:['SIL Open Font License 1.1','https://openfontlicense.org'],Apache:['Apache License 2.0','https://www.apache.org/licenses/LICENSE-2.0'],UFL:['Ubuntu Font Licence 1.0','https://ubuntu.com/legal/font-licence']};
+const LIC={OFL:['SIL Open Font License 1.1','https://openfontlicense.org'],Apache:['Apache License 2.0','https://www.apache.org/licenses/LICENSE-2.0'],UFL:['Ubuntu Font Licence 1.0','https://ubuntu.com/legal/font-licence'],MIT:['MIT License','https://opensource.org/license/mit'],ITF:['ITF Free Font License (Fontshare)','https://www.fontshare.com/licenses/itf-ffl'],CC0:['CC0 public domain dedication','https://creativecommons.org/publicdomain/zero/1.0/'],PD:['Public domain','https://fontlibrary.org/en/guidebook/public_domain'],Vera:['Bitstream Vera License','https://www.gnome.org/fonts/'],Unlicense:['The Unlicense','https://unlicense.org']};
+const LICNOTE={ITF:'Free to use in commercial work. Load it from Fontshare or download it there; you may not resell or redistribute the font files themselves.'};
+const specUrl=f=>f.sp||'https://fonts.google.com/specimen/'+encodeURIComponent(f.f).replace(/%20/g,'+');
+const SRCNAME={g:'Google Fonts',fs:'Fontsource',sh:'Fontshare',fl:'Font Library'};
 const WN={100:'Thin',200:'Extra light',300:'Light',400:'Regular',500:'Medium',600:'Semibold',700:'Bold',800:'Extra bold',900:'Black'};
 const ROLES=['','Heading','Body','UI','Display','Accent','Mono / code','Logo'];
-const GROUPS=[['Sans','Sans serif style'],['Serif','Serif style'],['Slab','Slab serif'],['Monospace','Monospace'],['Expressive','Mood'],['Theme','Theme'],['Script','Script and cursive'],['Purpose','Purpose'],['Special use','Special use'],['Seasonal','Seasonal']];
+const GROUPS=[['Style','Style and era'],['Sans','Sans serif style'],['Serif','Serif style'],['Slab','Slab serif'],['Monospace','Monospace'],['Expressive','Mood'],['Theme','Theme'],['Script','Script and cursive'],['Purpose','Purpose'],['Special use','Special use'],['Seasonal','Seasonal']];
 const SUBS=['latin','latin-ext','cyrillic','greek','vietnamese','arabic','hebrew','devanagari','thai','japanese','korean','chinese-simplified','chinese-traditional','bengali','tamil'];
 let PAGE=60;
 let F=[],byName=new Map(),shown=0,res=[],rndKey=new Map();
-const DEF={cat:[],ital:false,bold:false,vari:false,onlyList:false,extras:false,minW:1,ws:[],sub:'',lic:[],tags:[],mode:'all',q:'',pt:'',sz:40,pw:400,pItal:false,sort:'az',view:'grid',lh:1.15,ls:0,outline:false,fg:'',bg:''};
+const DEF={cat:[],ital:false,bold:false,vari:false,onlyList:false,extras:false,minW:1,ws:[],sub:'',lic:[],tags:[],mode:'all',q:'',pt:'',sz:40,pw:400,pItal:false,sort:'az',view:'grid',cs:0,lh:1.15,ls:0,outline:false,fg:'',bg:''};
 const S=JSON.parse(JSON.stringify(DEF));
 let L={lists:[],active:null};
 let TG=[]; // your tags: [{id,name,fonts:[family],updated}]
@@ -633,13 +637,29 @@ function flush(){
     document.head.appendChild(ln);
   }
 }
+const linkDone=new Map();
+function addCss(href){let p=linkDone.get(href);if(p)return p;p=new Promise(res=>{const ln=document.createElement('link');ln.rel='stylesheet';ln.href=href;ln.onload=ln.onerror=()=>res();document.head.appendChild(ln)});linkDone.set(href,p);return p}
+const FSCDN='https://cdn.jsdelivr.net/gh/fontsource/font-files@29493df0bcd8724c4f566895fcd357dfb4b55044/fonts/';
+const srcOf=f=>f&&f.h?f.h[0]:'g';
+function fontCss(f,pairs){const s=srcOf(f),id=f.h&&f.h[1];
+  if(s==='fs')return pairs.map(([w,it])=>FSCDN+id+'/'+w+(it?'-italic':'')+'.css');
+  if(s==='sh')return['https://api.fontshare.com/v2/css?f[]='+id+'@'+[...new Set(pairs.map(([w,it])=>w+(it?1:0)))].join(',')+'&display=swap'];
+  if(s==='fl')return['https://fontlibrary.org/face/'+id];
+  return[]}
+function gspec(pairs){const u=[...new Set(pairs.map(([w,i])=>(i?1:0)+','+w))].sort((a,b)=>{const x=a.split(',').map(Number),y=b.split(',').map(Number);return x[0]-y[0]||x[1]-y[1]});return pairs.some(p=>p[1])?'ital,wght@'+u.join(';'):'wght@'+u.map(x=>x.split(',')[1]).join(';')}
+const allPairs=f=>[...f.n.map(w=>[w,false]),...f.i.map(w=>[w,true])];
+function loadStyles(f,pairs,cb){if(!pairs||!pairs.length)pairs=allPairs(f);if(srcOf(f)==='g'){want(f.f,gspec(pairs),cb);return}Promise.all(fontCss(f,pairs).map(addCss)).then(()=>cb&&cb())}
+function famOf(f,w=400,it=false){if(f&&f.fm){const ks=Object.keys(f.fm);const same=ks.filter(k=>k.startsWith('i')===!!it);const pool=same.length?same:ks;const best=pool.reduce((b,k)=>Math.abs(+k.replace('i','')-w)<Math.abs(+b.replace('i','')-w)?k:b,pool[0]);return f.fm[best]}return f?(f.ff||f.f):''}
+const cssFam=(f,w,it)=>"'"+famOf(f,w,it).replace(/[\\']/g,'')+"'";
+/* font-family + weight + style for one font; Font Library fonts that ship one family per style get their own family and no synthesised weight */
+function fontDecl(f,w,it){if(!f)return'';return`font-family:${cssFam(f,w,it)},var(--ui);font-weight:${f.fm?400:w};font-style:${it&&!f.fm?'italic':'normal'}`}
 const near=(arr,w)=>arr.reduce((b,x)=>Math.abs(x-w)<Math.abs(b-w)?x:b,arr[0]);
 function cardStyle(f){const it=S.pItal&&f.i.length>0;const arr=it?f.i:f.n.length?f.n:f.i;const w=near(arr,+S.pw);return{w,it,spec:(it?'ital,wght@1,':'wght@')+w}}
 const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;io.unobserve(e.target);loadCard(e.target)}},{rootMargin:'400px'});
 function loadCard(card){
   const f=byName.get(card.dataset.f);if(!f)return;const st=cardStyle(f);const pv=card.querySelector('.pv');
-  pv.style.fontWeight=st.w;pv.style.fontStyle=st.it?'italic':'normal';
-  want(f.f,st.spec,()=>{document.fonts.load(`${st.it?'italic ':''}${st.w} 20px "${f.f}"`,pv.textContent).finally(()=>pv.classList.add('ok'))});
+  pv.style.cssText+=';'+fontDecl(f,st.w,st.it);const fw=f.fm?400:st.w,fi=st.it&&!f.fm;
+  loadStyles(f,[[st.w,st.it]],()=>{document.fonts.load(`${fi?'italic ':''}${fw} 20px "${famOf(f,st.w,st.it)}"`,pv.textContent).finally(()=>pv.classList.add('ok'))});
 }
 
 /* ---------- filtering ---------- */
@@ -680,7 +700,7 @@ function more(){
     return `<article class="card${inl?' inl':''}" data-f="${esc(f.f)}">
       <div class="top"><div><button class="nm" data-open>${esc(f.f)}</button><div class="meta">${CAT[f.c]} · ${ws.length} weight${ws.length>1?'s':''}${f.i.length?' · italics':''}${f.a?' · variable':''}</div></div>
       <button class="add" data-add aria-label="Add ${esc(f.f)} to list" title="Add to active list">${inl?'✓':'+'}</button></div>
-      <div class="pv" data-open style="font-family:'${esc(f.f)}',var(--ui)">${esc(S.pt||sample(f))}</div>
+      <div class="pv" data-open style="font-family:${esc(cssFam(f))},var(--ui)">${esc(S.pt||sample(f))}</div>
       <div class="badges"><span class="b lic" title="${esc(LIC[f.l][0])}">${f.l}</span><span class="tg2">${cardTags(f)}</span></div></article>`}).join('');
   $('grid').insertAdjacentHTML('beforeend',html);
   [...$('grid').children].slice(shown-next.length).forEach(c=>io.observe(c));
@@ -718,6 +738,8 @@ function renderFilterCounts(){
 }
 function applyLook(){
   const r=document.documentElement.style;
+  if(S.cs)r.setProperty('--cardsz',S.cs+'px');else r.removeProperty('--cardsz');
+  const csNow=S.cs||parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cardmin'))||300;$('gc').value=csNow;$('gcv').textContent=csNow+'px';
   r.setProperty('--sz',S.sz+'px');r.setProperty('--lh',S.lh);r.setProperty('--ls',S.ls+'em');
   if(S.fg)r.setProperty('--pfg',S.fg);else r.removeProperty('--pfg');
   if(S.bg)r.setProperty('--pbg',S.bg);else r.removeProperty('--pbg');
@@ -750,6 +772,7 @@ $('ol').onchange=e=>{S.outline=e.target.checked;applyLook();saveFilters()};
 $('fg').oninput=e=>{S.fg=e.target.value;applyLook();saveFilters()};
 $('bg').oninput=e=>{S.bg=e.target.value;applyLook();saveFilters()};
 $('colReset').onclick=()=>{S.fg='';S.bg='';S.outline=false;$('fg').value='#f4f8fc';$('bg').value='#10345a';syncInputs();saveFilters()};
+$('gc').oninput=e=>{S.cs=+e.target.value;applyLook();saveFilters()};
 $('vGrid').onclick=()=>{S.view='grid';applyLook();saveFilters()};$('vList').onclick=()=>{S.view='list';applyLook();saveFilters()};
 $('pw').onchange=e=>{S.pw=+e.target.value;rerender()};
 $('sort').onchange=e=>{S.sort=e.target.value;if(S.sort==='rnd')F.forEach(f=>rndKey.set(f.f,Math.random()));apply()};
@@ -794,26 +817,26 @@ let cur=null;
 function openFont(f){
   cur=f;
   const ws=[...new Set([...f.n,...f.i])].sort((a,b)=>a-b);
-  want(f.f,'ital,wght@'+[...f.n.map(w=>'0,'+w),...f.i.map(w=>'1,'+w)].join(';'));
+  loadStyles(f);
   const a=active();const it=a&&a.items.find(x=>x.family===f.f);
   const selW=new Set(it?it.weights:defaultWeights(f));
   const txt=S.pt||'The quick brown fox jumps over the lazy dog 0123456789';
   const rows=[...f.n.map(w=>[w,false]),...f.i.map(w=>[w,true])].sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
   const ax=f.a?Object.entries(f.a).map(([k,[lo,hi]])=>`${k} ${lo}–${hi}`).join(', '):'';
-  const url='https://fonts.google.com/specimen/'+encodeURIComponent(f.f).replace(/%20/g,'+');
+  const url=specUrl(f);
   const look=`letter-spacing:${S.ls}em;line-height:${S.lh};${S.fg?'color:'+S.fg+';':''}${S.outline?'color:transparent;-webkit-text-stroke:1px '+(S.fg||'currentColor')+';':''}`;
   $('dlgBody').innerHTML=`<button class="close" data-close aria-label="Close">×</button>
-   <h3 style="font-family:'${esc(f.f)}',var(--ui)">${esc(f.f)}</h3>
+   <h3 style="${esc(fontDecl(f,near(f.n.length?f.n:f.i,400),!f.n.length))}">${esc(f.f)}</h3>
    <div class="tagrow" id="dTags"></div>
    <form class="row" id="dTagF" style="flex-wrap:nowrap;max-width:420px"><input type="text" id="dTagI" list="tagNames" placeholder="Add your own tag" aria-label="Add your own tag"><button class="btn">Add tag</button></form>
    <dl class="kv"><dt>Category</dt><dd>${CAT[f.c]}</dd>
-   <dt>License</dt><dd><a href="${LIC[f.l][1]}" target="_blank" rel="noopener">${LIC[f.l][0]}</a>. Free to use in commercial apps; you can bundle or self-host it.</dd>
+   <dt>License</dt><dd><a href="${esc(f.lu||LIC[f.l][1])}" target="_blank" rel="noopener">${LIC[f.l][0]}</a>. ${LICNOTE[f.l]||'Free to use in commercial apps; you can bundle or self-host it.'}</dd>
    <dt>Weights</dt><dd>${ws.map(w=>w+' '+(WN[w]||'')).join(', ')}</dd>
    <dt>Italics</dt><dd>${f.i.length?(f.i.length===f.n.length?'Yes, for every weight':'Yes: '+f.i.join(', ')):'No'}</dd>
    ${ax?`<dt>Variable axes</dt><dd>${esc(ax)}</dd>`:''}
    <dt>Languages</dt><dd>${esc(f.s.join(', '))}</dd>
    <dt>Catalogue tags</dt><dd>${f.t.length?f.t.map(t=>`<span class="b">${esc(t.replace('/',': '))}</span>`).join(' '):'None'}</dd>
-   <dt>Source</dt><dd><a href="${url}" target="_blank" rel="noopener">Google Fonts specimen and download</a></dd></dl>
+   <dt>Source</dt><dd><a href="${esc(url)}" target="_blank" rel="noopener">${SRCNAME[srcOf(f)]} page and download</a></dd></dl>
    <div style="border:1px solid var(--line);border-radius:10px;padding:12px">
      <b style="font-size:14px">Add to ${esc(a?a.name:'a new list')}</b>
      <div class="pick" id="dW">${ws.map(w=>chip('dw',String(w),w+' '+(WN[w]||''),selW.has(w))).join('')}</div>
@@ -821,7 +844,7 @@ function openFont(f){
      <label class="row" style="font-size:14px">Role <select id="dR" style="width:auto">${ROLES.map(r=>`<option${it&&it.role===r?' selected':''} value="${r}">${r||'Not set'}</option>`).join('')}</select></label>
      <button class="btn" id="dTry">Try in layout</button><button class="btn pri" id="dAdd">${it?'Update in list':'Add to list'}</button>${it?'<button class="btn dan" id="dRem">Remove</button>':''}</div>
    </div>
-   <div class="styles" style="${S.bg?'background:'+S.bg+';padding:0 12px;border-radius:10px':''}">${rows.map(([w,i])=>`<div class="st"><small>${WN[w]||w} ${w}${i?' italic':''}</small><div style="font-family:'${esc(f.f)}',var(--ui);font-weight:${w};font-style:${i?'italic':'normal'};${look}">${esc(txt)}</div></div>`).join('')}</div>`;
+   <div class="styles" style="${S.bg?'background:'+S.bg+';padding:0 12px;border-radius:10px':''}">${rows.map(([w,i])=>`<div class="st"><small>${WN[w]||w} ${w}${i?' italic':''}</small><div style="${esc(fontDecl(f,w,i))};${look}">${esc(txt)}</div></div>`).join('')}</div>`;
   renderDTags();
   $('dTagF').onsubmit=e=>{e.preventDefault();const n=cleanTag($('dTagI').value);if(!n)return;setTag(n,[f.f],true);$('dTagI').value='';renderDTags()};
   $('dTags').onclick=e=>{const b=e.target.closest('[data-untag]');if(b){setTag(b.dataset.untag,[f.f],false);renderDTags()}};
@@ -841,7 +864,7 @@ function renderLists(){
   if(!L.lists.length){box.innerHTML='<p class="empty">No lists yet. Create one above, or press + on any font.</p>';$('lcount').textContent='';return}
   box.innerHTML=L.lists.map(l=>`<div class="lst${l.id===L.active?' act':''}" data-id="${esc(l.id)}">
     <div class="lh"><input type="radio" name="al" ${l.id===L.active?'checked':''} aria-label="Make ${esc(l.name)} the active list"><input class="ln" value="${esc(l.name)}" aria-label="List name"><span class="note" style="margin:0">${l.items.length}</span></div>
-    ${l.items.length?`<ul>${l.items.map((it,ix)=>{const f=byName.get(it.family);if(f)want(f.f,'wght@'+near([...f.n,...f.i],400));const mt=myTags(it.family);return `<li data-ix="${ix}"><span class="fn" data-openf style="font-family:'${esc(it.family)}',var(--ui)">${esc(it.family)}</span><button class="x" data-rm aria-label="Remove ${esc(it.family)}">×</button>
+    ${l.items.length?`<ul>${l.items.map((it,ix)=>{const f=byName.get(it.family);if(f)loadStyles(f,[[near(f.n.length?f.n:f.i,400),!f.n.length]]);const mt=myTags(it.family);return `<li data-ix="${ix}"><span class="fn" data-openf style="${f?esc(fontDecl(f,near(f.n.length?f.n:f.i,400),!f.n.length)):''}">${esc(it.family)}</span><button class="x" data-rm aria-label="Remove ${esc(it.family)}">×</button>
       <span class="fd"><select data-role aria-label="Role">${ROLES.map(r=>`<option value="${r}"${it.role===r?' selected':''}>${r||'Role…'}</option>`).join('')}</select>${esc(it.weights.join(', '))}${it.italic?' + italic':''}${f?' · '+f.l:''}${mt.length?' · '+mt.map(esc).join(', '):''}</span></li>`}).join('')}</ul>`:'<p class="empty">Empty. Press + on a font to add it.</p>'}
     ${l.items.length?`<form class="lt" data-tagall><input type="text" list="tagNames" placeholder="Tag every font in this list" aria-label="Tag for every font in ${esc(l.name)}"><button class="btn sm" data-tagop="add">Tag all</button><button class="btn sm" data-tagop="rm" type="button">Untag all</button></form>`:''}
     <div class="lf"><button class="btn sm" data-exp>Export</button><button class="btn sm" data-dup>Duplicate</button><button class="btn sm dan" data-del>Delete</button></div></div>`).join('');
@@ -874,17 +897,20 @@ const gcss=items=>'https://fonts.googleapis.com/css2?'+items.map(it=>{const f=by
 const fb=c=>({'sans-serif':'sans-serif','serif':'serif','monospace':'monospace','handwriting':'cursive','display':'sans-serif'}[c]||'sans-serif');
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'fonts';
 function exportData(l){
-  return{name:l.name,exportedAt:new Date().toISOString(),source:'Google Fonts (all fonts are free for commercial use)',googleFontsCss:gcss(l.items),
-    fonts:l.items.map(it=>{const f=byName.get(it.family)||{};return{family:it.family,role:it.role||null,category:CAT[f.c]||null,weights:[...it.weights].sort((a,b)=>a-b),italic:!!it.italic,
-      cssFontFamily:`'${it.family}', ${fb(f.c)}`,variableAxes:f.a||null,license:LIC[f.l]?.[0]||null,licenseUrl:LIC[f.l]?.[1]||null,specimen:'https://fonts.google.com/specimen/'+encodeURIComponent(it.family).replace(/%20/g,'+'),tags:f.t||[],myTags:myTags(it.family)}})};
+  const g=l.items.filter(it=>srcOf(byName.get(it.family))==='g');
+  const pairsOf=(f,it)=>{const w=[...it.weights].sort((a,b)=>a-b);const n=w.filter(x=>f.n.includes(x)),i=it.italic?w.filter(x=>f.i.includes(x)):[];return[...(n.length?n:w).map(x=>[x,false]),...i.map(x=>[x,true])]};
+  const fonts=l.items.map(it=>{const f=byName.get(it.family)||{f:it.family,n:[],i:[]};const src=srcOf(f);return{family:it.family,role:it.role||null,category:CAT[f.c]||null,weights:[...it.weights].sort((a,b)=>a-b),italic:!!it.italic,
+      cssFontFamily:`${cssFam(f)}, ${fb(f.c)}`,faceFamilies:f.fm||null,source:SRCNAME[src],cssUrls:src==='g'?null:[...new Set(fontCss(f,pairsOf(f,it)))],variableAxes:f.a||null,license:LIC[f.l]?.[0]||null,licenseUrl:f.lu||LIC[f.l]?.[1]||null,licenseNote:LICNOTE[f.l]||null,specimen:specUrl(f),tags:f.t||[],myTags:myTags(it.family)}});
+  return{name:l.name,exportedAt:new Date().toISOString(),source:'Free font library (every font is free for commercial use; see each license)',googleFontsCss:g.length?gcss(g):null,otherCss:[...new Set(fonts.flatMap(f=>f.cssUrls||[]))],fonts};
 }
 function exportText(l,fmt){
   const d=exportData(l);
   if(fmt==='json')return JSON.stringify(d,null,2);
   const key=f=>f.role?slug(f.role):slug(f.family);
   const v=(f,ix)=>'--font-'+key(f)+(d.fonts.filter(x=>key(x)===key(f)).length>1?'-'+(ix+1):'');
-  if(fmt==='css')return `/* ${l.name}: fonts exported from Free font library */\n@import url('${d.googleFontsCss}');\n\n:root {\n${d.fonts.map((f,ix)=>`  ${v(f,ix)}: ${f.cssFontFamily}; /* ${f.weights.join(', ')}${f.italic?' + italic':''} · ${f.license} */`).join('\n')}\n}\n`;
-  return `# Fonts for ${l.name}\n\nAll fonts below are free to use in commercial and public apps. They come from Google Fonts, can be self-hosted or bundled, and the license is listed for each one.\n\n| Font | Role | Weights | Italic | Category | License | My tags |\n|---|---|---|---|---|---|---|\n${d.fonts.map(f=>`| [${f.family}](${f.specimen}) | ${f.role||'—'} | ${f.weights.join(', ')} | ${f.italic?'Yes':'No'} | ${f.category||''} | [${f.license}](${f.licenseUrl}) | ${f.myTags.join(', ')||'—'} |`).join('\n')}\n\n## Load them on the web\n\n\`\`\`html\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="${d.googleFontsCss}">\n\`\`\`\n\n## CSS font stacks\n\n\`\`\`css\n${d.fonts.map(f=>`/* ${f.role||f.family} */ font-family: ${f.cssFontFamily};`).join('\n')}\n\`\`\`\n\n## For native or offline apps\n\nDownload each family from its specimen link above (or from github.com/google/fonts) and bundle only the weights listed. Keep the license file next to the font files.\n`;
+  const imports=[d.googleFontsCss,...d.otherCss].filter(Boolean).map(u=>`@import url('${u}');`).join('\n');
+  if(fmt==='css')return `/* ${l.name}: fonts exported from Free font library */\n${imports}\n\n:root {\n${d.fonts.map((f,ix)=>`  ${v(f,ix)}: ${f.cssFontFamily}; /* ${f.weights.join(', ')}${f.italic?' + italic':''} · ${f.license}${f.faceFamilies?' · one family per weight: '+f.weights.map(w=>w+" '"+(f.faceFamilies[w]||'')+"'").join(', '):''} */`).join('\n')}\n}\n`;
+  return `# Fonts for ${l.name}\n\nAll fonts below are free to use in commercial and public apps. The source and license are listed for each one.\n\n| Font | Role | Weights | Italic | Category | License | My tags |\n|---|---|---|---|---|---|---|\n${d.fonts.map(f=>`| [${f.family}](${f.specimen}) (${f.source}) | ${f.role||'—'} | ${f.weights.join(', ')} | ${f.italic?'Yes':'No'} | ${f.category||''} | [${f.license}](${f.licenseUrl}) | ${f.myTags.join(', ')||'—'} |`).join('\n')}\n\n## Load them on the web\n\n\`\`\`html\n${[d.googleFontsCss,...d.otherCss].filter(Boolean).map(u=>`<link rel="stylesheet" href="${u}">`).join('\n')}\n\`\`\`\n\n## CSS font stacks\n\n\`\`\`css\n${d.fonts.map(f=>`/* ${f.role||f.family} */ font-family: ${f.cssFontFamily};`).join('\n')}\n\`\`\`\n\n## For native or offline apps\n\nDownload each family from its link above and bundle only the weights listed. Keep the license file next to the font files. Fontshare fonts (ITF Free Font License) are free for commercial use but must be downloaded from Fontshare, not redistributed.\n`;
 }
 let expList=null,expFmt='json',dl=null;
 function openExport(l){expList=l;$('expName').textContent=l.name;showExp();$('exp').showModal()}
@@ -979,7 +1005,7 @@ $('lName').onchange=e=>{if(!LY.cur)return;LY.cur.name=e.target.value.trim()||'Un
 
 /* ---- fonts in layouts ---- */
 const famLoaded=new Set();
-function loadFam(fam){const f=byName.get(fam);if(!f||famLoaded.has(fam))return;famLoaded.add(fam);want(f.f,'ital,wght@'+[...f.n.map(w=>'0,'+w),...f.i.map(w=>'1,'+w)].join(';'))}
+function loadFam(fam){const f=byName.get(fam);if(!f||famLoaded.has(fam))return;famLoaded.add(fam);loadStyles(f)}
 
 /* ---- rendering ---- */
 function zoomVal(){if(LY.zoom!=='fit')return+LY.zoom;const st=$('stage');const z=Math.min((st.clientWidth-60)/LY.cur.w,(st.clientHeight-60)/LY.cur.h);return Math.max(.1,Math.min(2,z))}
@@ -988,7 +1014,7 @@ function imgUrl(o){let u=LY.urls.get(o.src);if(u)return u;if(GIT.server)return'a
 function objHTML(o){
   const s=LY.sel.has(o.id);const st=`left:${o.x}px;top:${o.y}px;width:${o.w}px;${o.type==='image'?`height:${o.h}px;`:''}opacity:${o.opacity}`;
   const inner=o.type==='image'?`<img alt="" src="${esc(imgUrl(o))}">`:
-    `<div class="tx" style="font-family:'${esc(o.font)}',var(--ui);font-weight:${o.weight};font-style:${o.italic?'italic':'normal'};font-size:${o.size}px;color:${esc(o.color)};text-align:${o.align};line-height:${o.lh};letter-spacing:${o.ls}em">${esc(o.text)}</div>`;
+    `<div class="tx" style="${esc(byName.has(o.font)?fontDecl(byName.get(o.font),o.weight,o.italic):`font-family:'${o.font}',var(--ui);font-weight:${o.weight};font-style:${o.italic?'italic':'normal'}`)};font-size:${o.size}px;color:${esc(o.color)};text-align:${o.align};line-height:${o.lh};letter-spacing:${o.ls}em">${esc(o.text)}</div>`;
   return `<div class="obj${s?' sel':''}${o.locked?' lk':''}${o.group?' gp':''}" data-id="${o.id}" style="${st}">${inner}${s&&!o.locked&&LY.sel.size===1?'<div class="hdl" data-h></div>':''}</div>`;
 }
 function render(){
@@ -1367,7 +1393,7 @@ function start(saved){
     }else setSaveState(location.protocol==='file:'?'Saved in this browser (no server)':'Saved in this browser');
     F=d;F.forEach(f=>{byName.set(f.f,f);rndKey.set(f.f,Math.random())});
     const core=F.filter(f=>!f.x).length;
-    $('sub').textContent=`${core.toLocaleString()} hand-picked everyday fonts plus ${(F.length-core).toLocaleString()} extras, every one licensed for commercial use (SIL OFL, Apache 2.0 or Ubuntu Font Licence).`;
+    $('sub').textContent=`${core.toLocaleString()} hand-picked everyday fonts plus ${(F.length-core).toLocaleString()} extras from Google Fonts, Fontsource, Fontshare and Font Library, every one licensed for commercial use.`;
     buildFilters();tagsChanged();renderLists();apply();moreObs.observe($('more'));connectDb();devInit();if(location.hash==='#layouts')showMode('layouts');
   }).catch(()=>{$('sub').textContent='Could not load the font catalogue. Reload the page to try again.'});
 }
