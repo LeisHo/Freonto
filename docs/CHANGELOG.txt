@@ -185,6 +185,15 @@ Found while documenting:
   that built it, so stage 1 can't be re-run as-is. Documented as reference
   only; not changed (out of scope for a docs task).
 
+--------------------------------------------------------------------------------
+2026-12-20  -  12:40 PM UTC
+
+Copied the new docs, README.md and CLAUDE.md to J:\CLAUDE\PROJECTS\FREEFONTO,
+plus the two files that folder was missing (tools/build_catalogue.py,
+.gitignore), so it now matches the repo apart from data/ (the live site's
+saves). Removed the matching items from PROJECT_PROGRESS.md and
+PROJECT_SUMMARY.txt.
+
 ================================================================================
 APPEND-ONLY. Never rewrite, reorder, or delete a prior entry, even to fix
 formatting (CLAUDE.md §4a / Never-Skip rule #3). If an entry needs a

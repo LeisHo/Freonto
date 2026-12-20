@@ -103,8 +103,6 @@ KNOWN LIMITATIONS
   the kept tools/sources/google-fonts.json.
 - Style tags are rule-based, so some fonts will be mis-tagged.
 - Layout mode features have no recorded automated test.
-- The local FREEFONTO folder lacks tools/build_catalogue.py and .gitignore
-  (repo has both).
 
 --------------------------------------------------------------------------------
 NEXT ACTION

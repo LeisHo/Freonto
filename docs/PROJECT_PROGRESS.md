@@ -38,10 +38,7 @@ standard doc set was created.)
    commit (only an app-data save has been seen).
 2. Leis to decide on the §11 folder skeleton: keep `tools/` as a stated
    exception, or move the build scripts to `scripts/active/`.
-3. Sync the local `J:\CLAUDE\PROJECTS\FREEFONTO` folder fully with the repo
-   (it lacks `tools/build_catalogue.py` and `.gitignore`), or clone the repo
-   there.
-4. Optional: refresh or retire the old "Free font library" Claude artifact.
+3. Optional: refresh or retire the old "Free font library" Claude artifact.
 
 ## Open questions / blockers
 
