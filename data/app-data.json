@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-20T12:23:36.181Z",
+ "savedAt": "2026-12-20T12:23:47.820Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -140,10 +140,28 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Lexend",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
+    },
+    {
+     "family": "Lexend Deca",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797769414963
+   "updated": 1797769426585
   },
   {
    "id": "mxvmsoom34h62",
