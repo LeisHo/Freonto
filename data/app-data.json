@@ -1,0 +1,88 @@
+{
+ "version": 1,
+ "savedAt": "2026-12-20T11:56:19.268Z",
+ "lists": [
+  {
+   "id": "mxvmskb2vfg3c",
+   "name": "Modern Sans",
+   "items": [
+    {
+     "family": "Afacad",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
+    },
+    {
+     "family": "Afacad Flux",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
+    },
+    {
+     "family": "Akshar",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
+    },
+    {
+     "family": "Albert Sans",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
+    },
+    {
+     "family": "Alexandria",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
+    },
+    {
+     "family": "Alumni Sans",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
+    },
+    {
+     "family": "Alumni Sans SC",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
+    }
+   ],
+   "created": 1797758162894,
+   "updated": 1797758224824
+  },
+  {
+   "id": "mxvmsoom34h62",
+   "name": "Modern Serif",
+   "items": [],
+   "created": 1797758168566,
+   "updated": 1797758168566
+  }
+ ],
+ "activeList": "mxvmskb2vfg3c",
+ "tags": [],
+ "layouts": [],
+ "layoutFolders": []
+}
