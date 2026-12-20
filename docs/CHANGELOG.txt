@@ -201,6 +201,15 @@ Correction: the entry above headed "12:40 PM UTC" was really written at about
 12:10 PM UTC (checked against the system clock). The time was estimated
 instead of read. Left in place per the append-only rule.
 
+--------------------------------------------------------------------------------
+2026-12-20  -  07:12 AM ET (12:12 PM UTC)
+
+Leis's time zone is now confirmed as America/New_York (US Eastern), which
+replaces the INFERRED note at the top of this file. Entries above stay in UTC
+(append-only); from this entry on, times are US Eastern with UTC alongside.
+For reference: 05:17 AM UTC on 2026-12-18 = 12:17 AM ET; 09:07 AM UTC on
+2026-12-20 = 04:07 AM ET; 11:32 AM UTC = 06:32 AM ET.
+
 ================================================================================
 APPEND-ONLY. Never rewrite, reorder, or delete a prior entry, even to fix
 formatting (CLAUDE.md §4a / Never-Skip rule #3). If an entry needs a

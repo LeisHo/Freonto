@@ -45,5 +45,3 @@ standard doc set was created.)
 - ETA History rows for Freonto work can't be appended from cloud sessions
   (the append script runs on the device). Needs a Remote Control session or a
   local run.
-- Leis's local time zone isn't recorded (US Eastern INFERRED from a -0500
-  commit offset); docs use UTC until confirmed.
