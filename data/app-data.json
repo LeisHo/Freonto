@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-20T12:26:20.327Z",
+ "savedAt": "2026-12-20T12:26:43.874Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -356,10 +356,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Golos Text",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797769579088
+   "updated": 1797769602673
   },
   {
    "id": "mxvmsoom34h62",
