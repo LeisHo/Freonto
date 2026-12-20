@@ -30,8 +30,9 @@ None yet.
 
 - **Core / extras** — every font has `x:1` if it's an extra (novelty, pixel, handwriting,
   non-Latin); extras hide unless "Include extras" is on.
-- **Style and era** — the derived tag group (Modern, Retro, Swiss, Bauhaus, Clean, ...), stored
-  as `Style/<name>` first in each font's `t` tags.
+- **Style and era** — the derived tag group (Modern, Modern serif, Retro, Swiss, Bauhaus, Clean,
+  ...), stored as `Style/<name>` first in each font's `t` tags. Modern serif uses the curated
+  `MODERN_SERIF` name list in `build_extra.py` plus rules. Clean retro fonts are always core.
 - **Paper space** — a Layouts tab canvas; each has its own undo history.
 - **Source codes** — `fs` Fontsource, `sh` Fontshare, `fl` Font Library; no `h` = Google Fonts.
 - **Hidden saved fonts** — `S.hideSaved` (global) or a list's `l.hidden` (its Show box off);

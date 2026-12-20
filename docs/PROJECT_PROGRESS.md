@@ -23,6 +23,8 @@ standard doc set was created.)
 
 ## Recently completed
 
+- 2026-12-20, commit 25d3ae1: 51 more fonts (mostly serif and retro), a
+  "Modern serif" tag (100 fonts), 438 retro fonts on show (was 275).
 - 2026-12-20, commit 06a9dde: "Hide saved fonts" switch, per-list Show
   checkboxes and collapsible lists.
 - 2026-12-20: standard documentation set created from the workspace

@@ -2,7 +2,7 @@ FREONTO -- PROJECT SUMMARY
 ================================================================================
 
 Status: working single-page font library with lists, tags, export and a
-layout editor, 2,905 font families, git-backed saving on Vercel, as of
+layout editor, 2,956 font families, git-backed saving on Vercel, as of
 2026-12-20. See PROJECT_PROGRESS.md for what's actively being worked on right
 now, and CHANGELOG.txt for the full historical log -- this file stays a
 mid-altitude snapshot, not a duplicate of either.
@@ -39,9 +39,9 @@ changes save to the repo, so it's effectively a one-person tool.
 --------------------------------------------------------------------------------
 CURRENT STATE
 
-- Catalogue: 2,905 families, 1,762 core and 1,143 extras (MEASURED, build
-  script, commit 6e2fe99). Loaders: Google 1,904, Fontsource 493, Font Library
-  444, Fontshare 64.
+- Catalogue: 2,956 families, 1,903 core and 1,053 extras (MEASURED, build
+  script, commit 25d3ae1). Loaders: Google 1,904, Fontsource 493, Font Library
+  495, Fontshare 64. 518 serifs (100 tagged Modern serif), 736 retro.
 - Fonts tab and Layouts tab feature-complete for everything in the
   2026-12-18 voice-call list (CONFIRMED built; not every feature has a
   recorded test -- see Known Limitations).
@@ -71,7 +71,7 @@ DECISIONS
 - Fontsource via jsDelivr GitHub links pinned to one font-files commit, not npm
   -- 98 of 493 ids aren't on npm.
 - "Style and era" tags derived by rules -- covers all sources consistently
-  without hand-tagging 2,905 fonts (autonomous decision).
+  without hand-tagging thousands of fonts (autonomous decision).
 - Build tools live in tools/ rather than scripts/active -- predates adopting
   the §11 skeleton; kept until Leis decides (see CLAUDE.md exceptions).
 
@@ -101,7 +101,9 @@ KNOWN LIMITATIONS
 - tools/build_catalogue.py (stage 1) reads hardcoded /tmp/fv/ inputs from
   the session that built it, so it can't be re-run as-is; stage 2 starts from
   the kept tools/sources/google-fonts.json.
-- Style tags are rule-based, so some fonts will be mis-tagged.
+- Style tags are rule-based (Modern serif partly curated by name), so some
+  fonts will be mis-tagged.
+- Font Library fonts under CC-BY, GUST and M+ licenses aren't included yet.
 - Layout mode features have no recorded automated test.
 
 --------------------------------------------------------------------------------

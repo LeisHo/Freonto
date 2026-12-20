@@ -239,6 +239,53 @@ Verified:
   cleared, collapsed/hidden came back from the git store; Show on again ->
   1,762. No page errors. Screenshot of the panel checked.
 
+--------------------------------------------------------------------------------
+2026-12-20  -  07:34 AM - 07:45 AM ET (12:34 PM - 12:45 PM UTC)
+
+Leis asked for more serif fonts, to see whether there are modern serif fonts,
+and for more retro fonts. Code commit 25d3ae1.
+
+Added:
+- 51 new families from Font Library (26 serif, 21 display, 3 sans, 1 script),
+  listed in the new tools/sources/fontlibrary-more.txt. Includes five CC0
+  families by Ray Larabie (Kingsbridge, Goodfish, Effloresce, Blue Highway,
+  Canada1500) plus Dream Orphans and Deftone Stylus, and retro display faces
+  such as Hemingway, Boeticher, HiLo-Deco, Mourier and Chaumont. Total now
+  2,956 families, 1,903 core / 1,053 extras. (MEASURED, build output.)
+- "Modern serif" Style tag: 100 fonts (Fraunces, Newsreader, Young Serif,
+  Instrument Serif, DM Serif, Literata, Bitter, Zilla Slab, Besley, Gloock,
+  Fontshare's Erode/Gambetta/Zodiak/Boska and more). Picked by a curated name
+  list plus rules (Fontshare serifs, geometric slabs, Innovative/Futuristic
+  Google scores). These also get the Modern tag now; before, Modern skipped
+  every serif, so there were 0 modern serifs.
+- Retro tag widened (Vintage score threshold 40 for display / 55 otherwise,
+  more name keywords): 736 retro fonts (was 577).
+- Clean retro fonts (not grunge, pixel, blackletter, wacky) moved out of
+  extras: 79 promoted, so 438 retro fonts show by default (was 275).
+- Single-weight Font Library serifs now count as core. Serifs: 518 total
+  (was 492), 493 shown by default (was 430).
+
+Decisions:
+- Font Library was the only source left with unused commercial-use serifs:
+  Google Fonts, Fontsource and Fontshare were already fully included. Of its
+  1,430 families, candidates were Serif/Display with OFL, MIT, Apache, CC0,
+  public domain or Bitstream Vera licenses; non-Latin, math, re-uploads of
+  commercial fonts (e.g. "Bebas Neue ... not for commercial", TT Norms, SF UI)
+  and gimmick fonts were dropped. CC-BY, GUST and M+ licensed fonts were left
+  out for now (they'd need new license entries). (Autonomous.)
+- Older Font Library uploads of families already in the catalogue under
+  another name are skipped (FL_DUPES: Avería, Crimson, Old Standard, Source
+  Serif Pro, Gentium Basic, Charis).
+
+Verified:
+- Headless browser on the local test server: 1,903 fonts on show, "Modern
+  serif" chip (100) and "Retro" chip (438) present, Modern serif filter
+  returns 100 fonts, no page errors.
+- In the device's browser, 10 of the new Font Library families (Kingsbridge,
+  Goodfish, Hemingway, Tenderness, Caslon OS, Canada1500, Blue Highway,
+  Effloresce italic, HiLo-Deco, Comprehension) loaded from fontlibrary.org.
+- Rest of the 51 not individually load-tested. UNVERIFIED.
+
 ================================================================================
 APPEND-ONLY. Never rewrite, reorder, or delete a prior entry, even to fix
 formatting (CLAUDE.md §4a / Never-Skip rule #3). If an entry needs a
