@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-20T12:25:52.345Z",
+ "savedAt": "2026-12-20T12:25:54.630Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -320,10 +320,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Barlow Semi Condensed",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797769551144
+   "updated": 1797769552507
   },
   {
    "id": "mxvmsoom34h62",
