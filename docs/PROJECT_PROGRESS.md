@@ -23,6 +23,8 @@ standard doc set was created.)
 
 ## Recently completed
 
+- 2026-12-20, commit 06a9dde: "Hide saved fonts" switch, per-list Show
+  checkboxes and collapsible lists.
 - 2026-12-20: standard documentation set created from the workspace
   templates, with a catch-up history (`docs/`, README and CLAUDE.md reshaped).
 - 2026-12-20, commit 6e2fe99: 2,905 fonts (Fontsource, Fontshare, Font

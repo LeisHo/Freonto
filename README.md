@@ -12,7 +12,8 @@ on right now. This README stays a short pointer, not a duplicate of either.
 
 - **Fonts tab:** filters (incl. a "Style and era" group: Modern, Retro, Swiss, Bauhaus, Clean,
   ...), grid and list views with a card size slider, preview controls, your own tags with a quick
-  tag/untag mode, font lists with JSON, CSS and Markdown export. 1,762 everyday fonts show by
+  tag/untag mode, collapsible font lists with JSON, CSS and Markdown export. "Hide saved fonts"
+  hides everything already in a list; each list's Show box hides just that list's fonts. 1,762 everyday fonts show by
   default; 1,143 novelty, pixel, handwriting and non-Latin extras sit behind "Include extras".
 - **Layouts tab:** paper space for text objects and pasted images, align, grid/snap, groups,
   lock, opacity, unlimited undo/redo, saved layouts in groups.

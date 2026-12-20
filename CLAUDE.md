@@ -34,6 +34,8 @@ None yet.
   as `Style/<name>` first in each font's `t` tags.
 - **Paper space** — a Layouts tab canvas; each has its own undo history.
 - **Source codes** — `fs` Fontsource, `sh` Fontshare, `fl` Font Library; no `h` = Google Fonts.
+- **Hidden saved fonts** — `S.hideSaved` (global) or a list's `l.hidden` (its Show box off);
+  computed into `HID` by `calcHid()`. The global switch never changes the per-list flags.
 - **Dev mode** — `?dev=1`, localhost or file://; loads the dev panel.
 
 ## Known gotchas

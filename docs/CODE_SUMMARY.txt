@@ -47,6 +47,12 @@ lu (license URL), ff (CSS family name) and fm (weight key -> per-style family
 name, Font Library only). Previews load stylesheets lazily per font through
 fontCss(); every font-family string goes through fontDecl().
 
+Hiding saved fonts: apply() first builds HID (calcHid) from S.hideSaved and
+each list's l.hidden; matches() drops HID fonts unless "Only fonts in the
+active list" is on. touchList() calls refreshHidden(), which prunes newly
+hidden cards in place (keeps scroll) or re-runs apply() when a font comes back.
+Lists also carry l.collapsed for the panel.
+
 Saving: the client loads app data from /api/app-data on start; edits debounce
 about a second and PUT back; the function commits to GitHub. If the first
 load fails, saving is blocked. With no server (file://), the same state goes

@@ -210,6 +210,35 @@ replaces the INFERRED note at the top of this file. Entries above stay in UTC
 For reference: 05:17 AM UTC on 2026-12-18 = 12:17 AM ET; 09:07 AM UTC on
 2026-12-20 = 04:07 AM ET; 11:32 AM UTC = 06:32 AM ET.
 
+--------------------------------------------------------------------------------
+2026-12-20  -  07:23 AM - 07:26 AM ET (12:23 PM - 12:26 PM UTC)
+
+Leis asked for a "Hide saved fonts" option that hides any font already added
+to a list, collapsible lists, and a show/hide checkbox on each list's label
+that hides that list's fonts when off. The global box is an off switch for all
+lists; turning it back off leaves individually hidden lists hidden. Code commit
+06a9dde.
+
+Added:
+- "Hide saved fonts" checkbox at the top of the lists panel (S.hideSaved,
+  kept with the other filter settings in the browser, like every filter).
+- Per-list "Show" checkbox (l.hidden) and a collapse chevron (l.collapsed).
+  Both are stored on the list, so they save to git with the lists.
+- Count line now says how many saved fonts are hidden.
+- Rule: a font is hidden if Hide saved fonts is on and it's in any list, or
+  it's in a list whose Show box is off. "Only fonts in the active list"
+  ignores both, since it would otherwise show nothing.
+- Adding a font while hiding is on removes its card in place (no jump back to
+  the top of the grid); removing one or showing a list re-filters.
+
+Verified:
+- Puppeteer against the local test server (fake GitHub): 3 fonts added ->
+  global on hides 3 (1,759 of 1,762); a font added to a second list vanished in
+  place (1,758); list 1 Show off + global off -> only list 1's 3 hidden;
+  collapse hides the list body; after reload with browser list storage
+  cleared, collapsed/hidden came back from the git store; Show on again ->
+  1,762. No page errors. Screenshot of the panel checked.
+
 ================================================================================
 APPEND-ONLY. Never rewrite, reorder, or delete a prior entry, even to fix
 formatting (CLAUDE.md §4a / Never-Skip rule #3). If an entry needs a
