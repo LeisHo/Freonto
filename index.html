@@ -89,6 +89,13 @@ input[type=range]{accent-color:var(--sky);width:100%}
 .lst .x{background:none;border:0;color:var(--mute);font-size:18px;width:30px;height:30px}
 .lst .x:hover{color:var(--pink)}
 .lst .lf{display:flex;flex-wrap:wrap;gap:6px;padding:10px}
+.lst .cv{background:none;border:0;color:var(--mute);font-size:15px;width:22px;height:22px;padding:0;cursor:pointer;transition:transform .15s;flex:none}
+.lst.col .cv{transform:rotate(-90deg)}
+.lst.col>:not(.lh){display:none}
+.lst.col .lh{padding-bottom:10px}
+.lst .shw{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mute);cursor:pointer;flex:none}
+.lst .shw input{accent-color:var(--pink);margin:0}
+.lst.off .ln{opacity:.6}
 .empty{color:var(--mute);font-size:13px;padding:6px 10px 10px}
 .note{font-size:12px;color:var(--mute);margin-top:14px}
 dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:0;width:min(920px,94vw);max-height:90vh}
@@ -272,6 +279,7 @@ select.mini{width:auto;padding:4px 6px;font-size:13px}
   <section id="lists" aria-label="My font lists">
     <div class="row" style="justify-content:space-between"><h2 style="margin:4px 0">My font lists</h2><span class="note" id="sync" style="margin:0"></span></div>
     <form class="row" id="newList" style="margin:8px 0 14px;flex-wrap:nowrap"><input type="text" id="newName" placeholder="New list, e.g. Budget app" aria-label="New list name"><button class="btn pri">Create</button></form>
+    <label class="ck" style="margin:-4px 0 8px"><input type="checkbox" id="hideSaved"> Hide saved fonts (every font already in a list)</label>
     <div id="listBox"></div>
     <div class="row" style="margin-top:8px"><button class="btn sm" id="impBtn">Import a list</button></div>
     <p class="note">Your own tags live on each font: add them from a font's details, tag a whole list at once below, or use Quick tag mode to click through fonts. Lists and tags save automatically (to git on the live site).</p>
@@ -515,7 +523,7 @@ const GROUPS=[['Style','Style and era'],['Sans','Sans serif style'],['Serif','Se
 const SUBS=['latin','latin-ext','cyrillic','greek','vietnamese','arabic','hebrew','devanagari','thai','japanese','korean','chinese-simplified','chinese-traditional','bengali','tamil'];
 let PAGE=60;
 let F=[],byName=new Map(),shown=0,res=[],rndKey=new Map();
-const DEF={cat:[],ital:false,bold:false,vari:false,onlyList:false,extras:false,minW:1,ws:[],sub:'',lic:[],tags:[],mode:'all',q:'',pt:'',sz:40,pw:400,pItal:false,sort:'az',view:'grid',cs:0,lh:1.15,ls:0,outline:false,fg:'',bg:''};
+const DEF={cat:[],ital:false,bold:false,vari:false,onlyList:false,extras:false,minW:1,ws:[],sub:'',lic:[],tags:[],mode:'all',q:'',pt:'',sz:40,pw:400,pItal:false,sort:'az',view:'grid',cs:0,hideSaved:false,lh:1.15,ls:0,outline:false,fg:'',bg:''};
 const S=JSON.parse(JSON.stringify(DEF));
 let L={lists:[],active:null};
 let TG=[]; // your tags: [{id,name,fonts:[family],updated}]
@@ -579,7 +587,7 @@ function saveFilters(){try{localStorage.setItem(LSF,JSON.stringify(S))}catch(e){
 function put(coll,item){if(!ready[coll])return;db.doc('data/users/'+uid+'/'+coll+'/'+item.id).set(JSON.parse(JSON.stringify(item))).catch(()=>setSync('Saved in this browser'))}
 function drop(coll,id){if(ready[coll])db.doc('data/users/'+uid+'/'+coll+'/'+id).delete().catch(()=>{})}
 function setSync(t){$('sync').textContent=t}
-function touchList(l){l.updated=Date.now();saveLocal();put('lists',l);renderLists();markCards()}
+function touchList(l){l.updated=Date.now();saveLocal();put('lists',l);renderLists();markCards();refreshHidden()}
 function touchTag(t){t.updated=Date.now();if(!t.fonts.length){TG=TG.filter(x=>x!==t);drop('tags',t.id)}else put('tags',t);saveLocal();tagsChanged()}
 function sync(coll,get,set){
   db.collection('data/users/'+uid+'/'+coll).onSnapshot(snap=>{
@@ -677,18 +685,34 @@ function matches(f){
   if(S.lic.length&&!S.lic.includes(f.l))return false;
   if(S.tags.length){const has=S.tags.map(t=>t.startsWith('u:')?!!tagByName(t.slice(2))?.fonts.includes(f.f):f.t.includes(t));if(S.mode==='all'?!has.every(Boolean):!has.some(Boolean))return false}
   if(S.onlyList){const a=active();if(!a||!a.items.some(i=>i.family===f.f))return false}
+  else if(HID.has(f.f))return false;
   if(S.q){const q=S.q.toLowerCase().trim();const hay=(f.f+' '+CAT[f.c]+' '+f.t.join(' ')+' '+myTags(f.f).join(' ')+(f.a?' variable':'')+(f.t.some(t=>t.startsWith('Script'))?' cursive':'')).toLowerCase();if(!q.split(/\s+/).every(w=>hay.includes(w)))return false}
   return true;
 }
+/* Hidden saved fonts: "Hide saved fonts" (S.hideSaved) hides every font in any list; otherwise
+   only fonts in lists whose Show box is off (l.hidden). Turning the global switch off never
+   changes the per-list boxes. "Only fonts in the active list" ignores both. */
+let HID=new Set();
+function calcHid(){const s=new Set();for(const l of L.lists)if(S.hideSaved||l.hidden)for(const i of l.items)s.add(i.family);return s}
+function setCount(){const total=S.extras?F.length:F.filter(f=>!f.x).length;
+  const h=S.onlyList?0:F.filter(f=>HID.has(f.f)&&(S.extras||!f.x)).length;
+  $('count').innerHTML=`<span><b>${res.length.toLocaleString()}</b> of ${total.toLocaleString()} fonts${h?` · ${h.toLocaleString()} saved font${h===1?'':'s'} hidden`:''}</span>`}
+/* After a list change: re-filter if a font came back, otherwise just drop newly hidden cards so
+   the grid keeps its scroll position. */
+function refreshHidden(){const old=HID,now=calcHid();
+  if([...old].some(f=>!now.has(f))){apply();return}
+  HID=now;if(S.onlyList||![...now].some(f=>!old.has(f)))return setCount();
+  res=res.filter(f=>!HID.has(f.f));for(const c of [...$('grid').children])if(HID.has(c.dataset.f)){io.unobserve(c);c.remove();shown--}
+  setCount();$('more').hidden=shown>=res.length}
 function apply(){
+  HID=calcHid();
   res=F.filter(matches);
   const s=S.sort;
   if(s==='za')res.reverse();
   else if(s==='w')res.sort((a,b)=>new Set([...b.n,...b.i]).size-new Set([...a.n,...a.i]).size||(b.i.length>0)-(a.i.length>0));
   else if(s==='new')res.sort((a,b)=>b.u.localeCompare(a.u));
   else if(s==='rnd')res.sort((a,b)=>rndKey.get(a.f)-rndKey.get(b.f));
-  const total=S.extras?F.length:F.filter(f=>!f.x).length;
-  $('count').innerHTML=`<span><b>${res.length.toLocaleString()}</b> of ${total.toLocaleString()} fonts</span>`;
+  setCount();
   shown=0;$('grid').innerHTML='';more();renderFilterCounts();saveFilters();
 }
 function cardTags(f){return myTags(f.f).map(t=>`<span class="b ut">${esc(t)}</span>`).join('')+f.t.slice(0,3).map(t=>`<span class="b">${esc(tagLabel(t))}</span>`).join('')}
@@ -748,7 +772,7 @@ function applyLook(){
   $('lhv').textContent=(+S.lh).toFixed(2);$('lsv').textContent=(+S.ls).toFixed(2)+'em';
 }
 function syncInputs(){
-  $('fItal').checked=S.ital;$('fBold').checked=S.bold;$('fVar').checked=S.vari;$('fList').checked=S.onlyList;$('fX').checked=S.extras;$('fMinW').value=S.minW;$('mwv').textContent=S.minW;
+  $('fItal').checked=S.ital;$('fBold').checked=S.bold;$('fVar').checked=S.vari;$('fList').checked=S.onlyList;$('fX').checked=S.extras;$('hideSaved').checked=S.hideSaved;$('fMinW').value=S.minW;$('mwv').textContent=S.minW;
   $('fSub').value=S.sub;$('q').value=S.q;$('pt').value=S.pt;$('sz').value=S.sz;$('szv').textContent=S.sz+'px';$('pw').value=S.pw;$('pItal').checked=S.pItal;$('sort').value=S.sort;
   $('lh').value=S.lh;$('ls').value=S.ls;$('ol').checked=S.outline;if(S.fg)$('fg').value=S.fg;if(S.bg)$('bg').value=S.bg;
   $('mAll').setAttribute('aria-pressed',S.mode==='all');$('mAny').setAttribute('aria-pressed',S.mode==='any');
@@ -780,6 +804,7 @@ function rerender(){saveFilters();for(const c of $('grid').children){io.unobserv
 $('reset').onclick=()=>{Object.assign(S,{cat:[],ital:false,bold:false,vari:false,onlyList:false,extras:false,minW:1,ws:[],sub:'',lic:[],tags:[],mode:'all',q:''});buildFilters();apply()};
 $('more').onclick=more;
 $('tgF').onclick=()=>{$('filters').classList.toggle('open');$('lists').classList.remove('open')};
+$('hideSaved').onchange=e=>{S.hideSaved=e.target.checked;renderLists();apply()};
 $('tgL').onclick=()=>{$('lists').classList.toggle('open');$('filters').classList.remove('open')};
 
 /* ---------- quick tag mode ---------- */
@@ -862,8 +887,8 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))e.targ
 function renderLists(){
   const box=$('listBox');
   if(!L.lists.length){box.innerHTML='<p class="empty">No lists yet. Create one above, or press + on any font.</p>';$('lcount').textContent='';return}
-  box.innerHTML=L.lists.map(l=>`<div class="lst${l.id===L.active?' act':''}" data-id="${esc(l.id)}">
-    <div class="lh"><input type="radio" name="al" ${l.id===L.active?'checked':''} aria-label="Make ${esc(l.name)} the active list"><input class="ln" value="${esc(l.name)}" aria-label="List name"><span class="note" style="margin:0">${l.items.length}</span></div>
+  box.innerHTML=L.lists.map(l=>`<div class="lst${l.id===L.active?' act':''}${l.collapsed?' col':''}${l.hidden||S.hideSaved?' off':''}" data-id="${esc(l.id)}">
+    <div class="lh"><button class="cv" data-col aria-expanded="${!l.collapsed}" aria-label="${l.collapsed?'Expand':'Collapse'} ${esc(l.name)}" title="${l.collapsed?'Expand':'Collapse'}">▾</button><input type="radio" name="al" ${l.id===L.active?'checked':''} aria-label="Make ${esc(l.name)} the active list"><input class="ln" value="${esc(l.name)}" aria-label="List name"><span class="note" style="margin:0">${l.items.length}</span><label class="shw" title="${S.hideSaved?'Hide saved fonts is on, so every list is hidden right now':'Show this list\'s fonts in the grid'}"><input type="checkbox" data-show ${l.hidden?'':'checked'}>Show</label></div>
     ${l.items.length?`<ul>${l.items.map((it,ix)=>{const f=byName.get(it.family);if(f)loadStyles(f,[[near(f.n.length?f.n:f.i,400),!f.n.length]]);const mt=myTags(it.family);return `<li data-ix="${ix}"><span class="fn" data-openf style="${f?esc(fontDecl(f,near(f.n.length?f.n:f.i,400),!f.n.length)):''}">${esc(it.family)}</span><button class="x" data-rm aria-label="Remove ${esc(it.family)}">×</button>
       <span class="fd"><select data-role aria-label="Role">${ROLES.map(r=>`<option value="${r}"${it.role===r?' selected':''}>${r||'Role…'}</option>`).join('')}</select>${esc(it.weights.join(', '))}${it.italic?' + italic':''}${f?' · '+f.l:''}${mt.length?' · '+mt.map(esc).join(', '):''}</span></li>`}).join('')}</ul>`:'<p class="empty">Empty. Press + on a font to add it.</p>'}
     ${l.items.length?`<form class="lt" data-tagall><input type="text" list="tagNames" placeholder="Tag every font in this list" aria-label="Tag for every font in ${esc(l.name)}"><button class="btn sm" data-tagop="add">Tag all</button><button class="btn sm" data-tagop="rm" type="button">Untag all</button></form>`:''}
@@ -875,17 +900,19 @@ function tagAll(form,on){const l=L.lists.find(x=>x.id===form.closest('.lst').dat
 $('listBox').addEventListener('submit',e=>{e.preventDefault();if(e.target.matches('[data-tagall]'))tagAll(e.target,true)});
 $('listBox').addEventListener('click',e=>{
   const el=e.target.closest('.lst');if(!el)return;const l=L.lists.find(x=>x.id===el.dataset.id);
+  if(e.target.closest('[data-col]')){l.collapsed=!l.collapsed;touchList(l);return}
   if(e.target.matches('input[type=radio]')){L.active=l.id;saveLocal();renderLists();markCards();if(S.onlyList)apply();return}
   if(e.target.closest('[data-tagop=rm]')){tagAll(e.target.closest('form'),false);return}
   if(e.target.closest('[data-rm]')){l.items.splice(+e.target.closest('li').dataset.ix,1);touchList(l);if(S.onlyList)apply();return}
   if(e.target.closest('[data-openf]')){const f=byName.get(l.items[+e.target.closest('li').dataset.ix].family);if(f){L.active=l.id;saveLocal();renderLists();markCards();openFont(f)}return}
   if(e.target.closest('[data-exp]')){openExport(l);return}
   if(e.target.closest('[data-dup]')){const c={id:uidGen(),name:l.name+' copy',items:l.items.map(i=>({...i,weights:[...i.weights]})),created:Date.now()};L.lists.push(c);touchList(c);return}
-  if(e.target.closest('[data-del]')){const b=e.target.closest('[data-del]');if(b.dataset.armed){L.lists=L.lists.filter(x=>x!==l);if(L.active===l.id)L.active=L.lists[0]?.id||null;saveLocal();drop('lists',l.id);renderLists();markCards();toast('Deleted '+l.name)}else{b.dataset.armed=1;b.textContent='Click again to delete';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Delete'}},3000)}}
+  if(e.target.closest('[data-del]')){const b=e.target.closest('[data-del]');if(b.dataset.armed){L.lists=L.lists.filter(x=>x!==l);if(L.active===l.id)L.active=L.lists[0]?.id||null;saveLocal();drop('lists',l.id);renderLists();markCards();refreshHidden();toast('Deleted '+l.name)}else{b.dataset.armed=1;b.textContent='Click again to delete';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Delete'}},3000)}}
 });
 $('listBox').addEventListener('change',e=>{
   const el=e.target.closest('.lst');if(!el)return;const l=L.lists.find(x=>x.id===el.dataset.id);
   if(e.target.matches('.ln')){l.name=e.target.value.trim()||'Untitled list';touchList(l)}
+  if(e.target.matches('[data-show]')){l.hidden=!e.target.checked;touchList(l)}
   if(e.target.matches('[data-role]')){l.items[+e.target.closest('li').dataset.ix].role=e.target.value;touchList(l)}
 });
 $('newList').onsubmit=e=>{e.preventDefault();const n=$('newName').value.trim();if(!n)return;const l={id:uidGen(),name:n,items:[],created:Date.now()};L.lists.push(l);L.active=l.id;$('newName').value='';touchList(l)};
