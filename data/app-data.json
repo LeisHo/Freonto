@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-20T12:25:54.630Z",
+ "savedAt": "2026-12-20T12:26:14.672Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -329,10 +329,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Darker Grotesque",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797769552507
+   "updated": 1797769573471
   },
   {
    "id": "mxvmsoom34h62",
