@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-20T12:24:49.675Z",
+ "savedAt": "2026-12-20T12:25:32.905Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -302,10 +302,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Assistant",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797769488475
+   "updated": 1797769531703
   },
   {
    "id": "mxvmsoom34h62",
