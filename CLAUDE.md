@@ -36,6 +36,9 @@ None yet.
   ...), stored as `Style/<name>` first in each font's `t` tags. Modern serif uses the curated
   `MODERN_SERIF` name list in `build_extra.py` plus rules; Deco and Moderne uses the `DECO` name
   pattern, Art Deco/Nouveau theme tags, Didone display and `Deco` hints in `github.json`. Clean retro fonts are always core.
+- **Stylized looks** — the `Look/<name>` tag group (31 tags: `Look/Stylized` plus Stencil, Inline,
+  Psychedelic, Western, Brutalist, ...), from the `LOOKS` table in `build_extra.py` (Google theme tags + name
+  patterns) and `Look/` hints in `github.json`. Stylized Latin display fonts are core.
 - **Paper space** — a Layouts tab canvas; each has its own undo history.
 - **Source codes** — `fs` Fontsource, `sh` Fontshare, `fl` Font Library, `gh` GitHub repo; no `h` = Google Fonts.
 - **Hidden saved fonts** — `S.hideSaved` (global) or a list's `l.hidden` (its Show box off);

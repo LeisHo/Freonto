@@ -2,7 +2,7 @@ FREONTO -- PROJECT SUMMARY
 ================================================================================
 
 Status: working single-page font library with lists, tags, export and a
-layout editor, 3,004 font families, git-backed saving on Vercel, as of
+layout editor, 3,080 font families, git-backed saving on Vercel, as of
 2026-12-20. See PROJECT_PROGRESS.md for what's actively being worked on right
 now, and CHANGELOG.txt for the full historical log -- this file stays a
 mid-altitude snapshot, not a duplicate of either.
@@ -39,10 +39,10 @@ changes save to the repo, so it's effectively a one-person tool.
 --------------------------------------------------------------------------------
 CURRENT STATE
 
-- Catalogue: 3,004 families, 1,967 core and 1,037 extras (MEASURED, build
-  script, commit 5d9b9ed). Loaders: Google 1,904, Fontsource 493, Font Library
-  495, Fontshare 64, GitHub 48. 558 serifs (102 tagged Modern serif), 738
-  retro, 103 Deco and Moderne.
+- Catalogue: 3,080 families, 2,307 core and 773 extras (MEASURED, build
+  script, commit 4356b8f). Loaders: Google 1,904, Fontsource 493, Font Library
+  495, Fontshare 64, GitHub 124. 558 serifs, 739 stylized fonts on show
+  (Look/Stylized), 31 Stylized looks tags.
 - Fonts tab and Layouts tab feature-complete for everything in the
   2026-12-18 voice-call list (CONFIRMED built; not every feature has a
   recorded test -- see Known Limitations).
@@ -67,6 +67,9 @@ DECISIONS
   are already in via Fontsource. open-metric-fonts skipped (AI-built clones).
 - Core/extras split -- Leis wanted normal text fonts, few novelty/8-bit, so
   novelty, pixel, handwriting and non-Latin fonts hide behind "Include extras".
+  Since 2026-12-20 Leis wants more style variety ("at least 100 stylized
+  fonts"), so stylized Latin display fonts are core; pixel, barcode and
+  non-Latin ones stay extras.
 - Git is the only store on Vercel -- Leis: "not local not cache". Browser
   storage only when there is no server.
 - DEV_PANEL_SAVE_SECRET ships in the client -- the workspace's shared
@@ -112,7 +115,7 @@ KNOWN LIMITATIONS
 - tools/build_catalogue.py (stage 1) reads hardcoded /tmp/fv/ inputs from
   the session that built it, so it can't be re-run as-is; stage 2 starts from
   the kept tools/sources/google-fonts.json.
-- Style tags are rule-based (Modern serif and Deco partly curated by name), so some
+- Style tags are rule-based (Modern serif, Deco and the Stylized looks partly curated by name), so some
   fonts will be mis-tagged.
 - Font Library fonts under CC-BY, GUST and M+ licenses aren't included yet.
 - Layout mode features have no recorded automated test.

@@ -333,6 +333,53 @@ Verified:
   couldn't fetch the font file (expected, its network is blocked).
 - Known oddity: "Stint Ultra Condensed/Expanded" match the deco name list.
 
+--------------------------------------------------------------------------------
+2026-12-20 09:20 AM ET (14:20 UTC) -- Stylized fonts and a "Stylized looks" tag group
+Commit: 4356b8f (code); docs in the following commit.
+Request (Leis): "i want at least 100 stylized fonts. so im good on plain looking
+serif and sans serif. I want more style variation." and "give me at least 20
+more tags".
+
+Changed:
+- New tag group "Stylized looks" (Look/...), 31 tags: Stylized (any stylized
+  display font) plus Stencil, Inline, Outline, Shadow and 3D, Psychedelic,
+  Western, Brutalist, Experimental, Sci-fi, Glitch, Horror, Gothic and
+  blackletter, Medieval and fantasy, Comic, Bubbly and blobby, Graffiti and
+  street, Brush, Wood type, Circus and Victorian, Distressed, Stitched and
+  textile, Geometric display, Ornate, Tattoo, Surf and tiki, Neon and 80s, Fat
+  face, Handmade and sketchy, Pixel, Arabesque and Eastern-inspired. Rules in
+  the LOOKS table in build_extra.py; github.json can add Look/ hints.
+- 266 stylized display fonts that were hidden behind "Include extras" are now
+  core. Pixel, barcode/redaction/symbol, math and mainly non-Latin fonts stay
+  extras.
+- 76 new stylized families from type designers' GitHub repos (e.g. Art Disco,
+  Marjorie, Honoria, Baukunst Wien, Klem Country, Outlaw Grizzly Hunter, Lift-Off,
+  York and Steele, Neosfera Glitch/Dither, Zuriel, Nudles, Brutek, Gnomus Clay,
+  Kytoon One, Riottosa, Panamericana, Four by Four).
+- Catalogue 3,080 families (was 3,004), 2,307 core (was 1,967). Stylized fonts
+  on show: 739 (74 new, 266 unhidden, 399 already shown).
+- Header text and meta description name the GitHub source / "over 3,000".
+
+Decisions:
+- Leis's earlier "few novelty" rule is overridden for stylized display fonts by
+  this request; crude names (NOV list) still stay extras. (Inferred from the
+  request.)
+- Licenses read from each repo's license file: all OFL except MeloType and
+  Faucet (CC0). Skipped: Bevan Stencil (MIT on an OFL derivative), Isekai Type
+  (not a Latin alphabet), Punze and Saint Park (AI- or script-generated),
+  Bubbl (only build snapshots), repos without font files (Jolibri, Woodrun,
+  RRR Cybernetic, Noctambula, Vega, Hyperblobject, Deiphobus).
+- Manifont Grotesk Stencil dropped: its file failed to load in the browser.
+
+Verified:
+- Device browser: regular file of 76 of the 77 new GitHub families loaded with
+  FontFace from raw.githubusercontent.com (Manifont failed and was removed).
+  Other weights not individually tested. UNVERIFIED.
+- Headless browser on the local test server: 2,307 fonts on show, "Stylized
+  looks" group present, Stylized chip 739, Western filter returns 22 fonts incl.
+  the new Klem Country and Outlaw Grizzly Hunter, no page errors.
+- Tags are rule-based; expect some odd matches.
+
 ================================================================================
 APPEND-ONLY. Never rewrite, reorder, or delete a prior entry, even to fix
 formatting (CLAUDE.md §4a / Never-Skip rule #3). If an entry needs a

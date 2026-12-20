@@ -23,6 +23,9 @@ standard doc set was created.)
 
 ## Recently completed
 
+- 2026-12-20, commit 4356b8f: "Stylized looks" tag group (31 tags), 76 new
+  stylized GitHub fonts, 266 hidden stylized fonts now shown; 739 stylized fonts
+  on show, 3,080 families (2,307 core).
 - 2026-12-20, commit 5d9b9ed: 48 fonts from foundry GitHub repos (40 serifs,
   incl. 10 ANRT historic romans), `gh` loader with @font-face CSS export,
   "Deco and Moderne" tag (103 fonts), 3,004 families (1,967 core).

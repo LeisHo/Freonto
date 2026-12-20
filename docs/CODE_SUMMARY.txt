@@ -29,6 +29,7 @@ FILE MAP
   reference: reads hardcoded /tmp/fv/ inputs, not runnable as-is; its output
   is kept as tools/sources/google-fonts.json.
 - `tools/build_extra.py` -- stage 2: Fontsource, Fontshare, Font Library, GitHub repos,
+  Look tags (LOOKS table),
   Style tags, core/extras split.
 - `tools/sources/` -- cached source lists the stage 2 build reads.
 
@@ -40,7 +41,7 @@ build_extra.py merges the other sources -> fonts.json -> fonts.js. The app
 never calls the build tools or the source APIs for the catalogue.
 
 Runtime: index.html reads window.FONTS. Each font record has f (family),
-c (category), n (weights), i (italic weights), t (tags as "Group/Value", Style first),
+c (category), n (weights), i (italic weights), t (tags as "Group/Value", Style then Look first),
 l (license), s (subsets), u (updated), x (1 = extras), a (variable axes, when present). Non-Google fonts add
 h:[src,id] (fs Fontsource, sh Fontshare, fl Font Library, gh "owner/repo@sha"), sp (specimen URL),
 lu (license URL), ff (CSS family name) and fm (weight key -> per-style family
