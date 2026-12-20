@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-20T12:23:59.778Z",
+ "savedAt": "2026-12-20T12:24:08.088Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -176,10 +176,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Outfit",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797769438497
+   "updated": 1797769446887
   },
   {
    "id": "mxvmsoom34h62",
