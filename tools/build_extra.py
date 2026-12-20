@@ -87,9 +87,12 @@ for slug, name, cats, lic, tags, wts, _v in json.load(open(S('fontshare.json')))
     if add(rec): added['fontshare'] += 1
 
 # ---------- Font Library ----------
+# Older Font Library uploads of families already in the catalogue under another name.
+FL_DUPES = {'Avería', 'Avería Serif', 'Crimson', 'Old Standard', 'Source Serif Pro', 'Gentium Basic', 'Charis'}
 FL_LIC = {'OFL':'OFL','MIT':'MIT','Apache':'Apache','PD':'PD','CC0':'CC0','Vera':'Vera'}
 FL_CAT = {'sans':'sans-serif','seri':'serif','disp':'display','hand':'handwriting','mono':'monospace'}
-for line in open(S('fontlibrary.txt'), encoding='utf-8'):
+FL_LINES = [l for fn in ('fontlibrary.txt', 'fontlibrary-more.txt') if os.path.exists(S(fn)) for l in open(S(fn), encoding='utf-8')]
+for line in FL_LINES:
     line = line.rstrip('\n')
     if not line: continue
     slug, name, c, lic, dl, enc = line.split('|', 5)
@@ -109,26 +112,40 @@ for line in open(S('fontlibrary.txt'), encoding='utf-8'):
                 k, suf = kv.split('=', 1); fm[k] = prefix + suf
         rec['n'], rec['i'] = split_keys(fm.keys()); rec['fm'] = fm
     if not rec['n'] and not rec['i']: continue
+    if name in FL_DUPES: continue
     if add(rec): added['fontlibrary'] += 1
 
 # ---------- derived Style tags ----------
 def sc(f, tag):
     return score.get(f['f'], {}).get(tag, 50 if tag in f['t'] else 0)
 
+# Contemporary serifs picked by name (checked by eye); the rules above catch the rest.
+MODERN_SERIF = (r'fraunces|newsreader|young ?serif|instrument serif|dm serif|literata|source serif 4|roboto (serif|slab)|\bbitter\b|zilla|\baleo\b|besley|brygada|gloock|petrona|piazzolla|bodoni moda|'
+                r'\byrsa|\brasa\b|spectral|\blora\b|crimson pro|\beczar|faustina|domine|noticia|ibm plex serif|noto serif display|kingsbridge|goodfish|gupter|hedvig letters serif|ysabeau|'
+                r'wittgenstein|gelasio|merriweather|amstelvar|stix two text|libertinus serif|comprehension|tenderness|\bmedio\b|minipax|erode|gambetta|zodiak|sentient|rowan|boska|bespoke serif|'
+                r'gambarino|melodrama|lustria|playfair\b|vollkorn|alegreya\b|\bunna\b|rosario|caladea|kaisei|\bsono\b|tinos|linden hill|halant|cormorant\b|\bprata|ovo\b|cardo|labrada|radley|marcellus')
 def style_tags(f):
     n = f['f'].lower(); t = set(f['t']); c = f['c']; ws = set(f['n'] + f['i']); out = []
-    vintage = sc(f, 'Expressive/Vintage') >= 60 or t & {'Theme/Art Deco','Theme/Woodtype','Theme/Tuscan','Theme/Art Nouveau','Theme/Inline','Theme/Shaded','Slab/Clarendon','Serif/Fat Face','Serif/Scotch'} \
-        or re.search(r'retro|vintage|antique|typewriter|courier|old ?style|soviet|propagand|deco|western|victorian|70s|80s|90s|disco|1920|1930|1940|1950|1960|tt2020|keypunch|teleindicadores', n)
+    vintage = sc(f, 'Expressive/Vintage') >= (40 if c == 'display' else 55) or t & {'Theme/Art Deco','Theme/Woodtype','Theme/Tuscan','Theme/Art Nouveau','Theme/Inline','Theme/Shaded','Slab/Clarendon','Serif/Fat Face','Serif/Scotch'} \
+        or re.search(r'retro|vintage|antique|typewriter|courier|old ?style|soviet|propagand|deco\b|western|victorian|edwardian|nouveau|70s|80s|90s|disco|groovy|funky|saloon|rodeo|cowboy|carnival|circus|diner|motel|jazz|swing|gazette|telegraph|1920|1930|1940|1950|1960|tt2020|keypunch|teleindicadores|'
+                     r'hemingway|boeticher|hilo|ducados|blue highway|canada1500|effloresce|deftone|mourier|chaumont|ranchers|bahiana|grotesque bourgeoisie|broadaxe|tambourine|the alarm|anarchist|echotopia|strike nest|semyon|sputnik|journal 74|mops antiqua|schilder|sturkopf|saarland', n)
     swiss = c == 'sans-serif' and (sc(f, 'Sans/Neo Grotesque') >= 50 or sc(f, 'Sans/Grotesque') >= 60 or re.search(r'grotes|swiss|helvet|din\b|d-din|switzer|neue haas|inter\b|arimo|work sans|public sans|schibsted|hanken|supreme|general sans|archivo|figtree|geist', n))
     bauhaus = (c in ('sans-serif','display') and (sc(f, 'Sans/Geometric') >= 60 or re.search(r'bauhaus|futura|josefin|jost|spartan|kumbh|poppins|outfit|urbanist|questrial|didact|century gothic|avant|renner|satoshi|chillax|panchang|geomini|plus jakarta|lexend|montserrat|raleway|comfortaa|tenor', n))) \
         or (c == 'display' and t & {'Theme/Art Deco'})
     techy = t & {'Sans/Superellipse','Expressive/Futuristic','Expressive/Innovative','Theme/Techno'}
     fresh = (f.get('h') or [''])[0] == 'sh' or (c == 'sans-serif' and max(sc(f, 'Sans/Neo Grotesque'), sc(f, 'Sans/Geometric'), sc(f, 'Sans/Superellipse'), sc(f, 'Sans/Grotesque')) >= 40)
-    modern = not vintage and c in ('sans-serif','display','monospace') and bool(swiss or bauhaus or techy or fresh)
+    curated_ms = c == 'serif' and re.search(MODERN_SERIF, n)
+    modern_serif = c == 'serif' and (curated_ms or not vintage and not t & {'Serif/Old Style Garalde','Serif/Humanist Venetian','Theme/Blackletter','Theme/Medieval'} and bool(
+        (f.get('h') or [''])[0] == 'sh' or 'Slab/Geometric' in t or sc(f, 'Slab/Geometric') >= 50
+        or sc(f, 'Expressive/Innovative') >= 50 or sc(f, 'Expressive/Futuristic') >= 40
+        or (sc(f, 'Purpose/Web and UI') >= 60 and sc(f, 'Expressive/Vintage') < 30)
+        ))
+    modern = (not vintage and c in ('sans-serif','display','monospace') and bool(swiss or bauhaus or techy or fresh)) or modern_serif
     calm = sc(f, 'Expressive/Calm') + sc(f, 'Expressive/Business') + sc(f, 'Expressive/Competent')
     rough = sc(f, 'Expressive/Rugged') >= 75 or t & {'Expressive/Awkward','Expressive/Childlike','Theme/Distressed','Theme/Wacky','Theme/Pixel'}
     clean = c == 'sans-serif' and not vintage and not rough and len(ws) >= 3 and (calm >= 120 or swiss or bauhaus or (not f['t'] or set(f['t']) <= {'Sans/Grotesque','Sans/Rounded','Monospace/Monospace','Purpose/Branding','Purpose/Web and UI','Purpose/Editorial','Purpose/Posters','Purpose/Easy Reading'}) and len(ws) >= 5)
     if modern: out.append('Style/Modern')
+    if modern_serif: out.append('Style/Modern serif')
     if vintage: out.append('Style/Retro')
     if swiss: out.append('Style/Swiss')
     if bauhaus: out.append('Style/Bauhaus')
@@ -159,10 +176,18 @@ for f in F:
     if h[0] == 'sh':
         core = not novelty
     elif h[0] == 'fl':
-        core = latin and not novelty and f['c'] in ('sans-serif','serif','monospace') and len(ws) >= 2
+        core = latin and not novelty and (f['c'] == 'serif' or (f['c'] in ('sans-serif','monospace') and len(ws) >= 2))
     else:
         core = latin and not novelty and (f['c'] in ('sans-serif','serif','monospace') or (f['c'] == 'display' and len(ws) >= 3))
     if not core: f['x'] = 1
+# Leis wants more retro fonts on show: clean retro fonts (not grunge, pixel or blackletter) are core,
+# whichever source or stage put them in extras.
+promoted = 0
+for f in F:
+    if f.get('x') and 'Style/Retro' in f['t'] and 'latin' in f['s'] and f['c'] in ('display','serif','sans-serif') \
+            and not {'Style/Grunge','Theme/Pixel','Theme/Blackletter','Theme/Distressed','Expressive/Awkward','Theme/Wacky'} & set(f['t']) and not NOV.search(f['f']):
+        del f['x']; promoted += 1
+print('retro promoted to core', promoted, file=sys.stderr)
 for f in F: f.pop('dl', None)
 
 F.sort(key=lambda x: x['f'].lower())

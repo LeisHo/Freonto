@@ -1,0 +1,102 @@
+obuu-main|Obuu|disp|OFL|50|1:Obuu:400
+trickster|Trickster|disp|OFL|68|1:TricksterRegular:400
+theano-modernc|Theano ModernC|seri|OFL|65|1:TheanoModernCRegular:400
+amstelvar|Amstelvar|seri|OFL|54|1:AmstelvarAlphaDefault:400
+tenderness|Tenderness|seri|CC0|55|1:TendernessRegular:400
+medio|Medio|seri|CC0|53|1:MedioRoman:400
+ferrum|Ferrum|seri|CC0|50|1:FerrumExtracondensed:400
+comprehension|Comprehension|seri|OFL|55|1:ComprehensionSemiBold:400
+ducados|Ducados|disp|OFL|58|1:DucadosNormal:400
+caslon-os|Caslon OS|seri|OFL|58|1:CaslonOSRegular:400
+ranchers|Ranchers|disp|OFL|135|1:RanchersRegular:400
+hermeneus|Hermeneus|seri|OFL|51|1:HermeneusOneRegular:400
+libre-caslon-display|Libre Caslon Display|disp|OFL|45|1:LibreCaslonDisplayRegular:400
+hemingway|Hemingway|disp|OFL|56|1:HemingwayRegular:400
+boeticher|Boeticher|disp|OFL|54|1:BoeticherRegular:400
+lineal|Lineal|disp|OFL|60|1:LinealMedium:400
+rupture|Rupture|seri|OFL|52|1:RuptureBold:700
+chaumont|Chaumont|disp|OFL|58|1:ChaumontMedium:400
+hangul|Hangul|disp|OFL|58|1:vtfhnglMedium:400
+mourier|Mourier|disp|OFL|60|1:MourierMedium:400
+barrio|Barrio|disp|OFL|41|1:BarrioRegular:400
+bahiana|Bahiana|disp|OFL|44|1:BahianaRegular:400
+amalgame|Amalgame|seri|OFL|59|1:AmalgameRegular:400
+ricasso|Ricasso|disp|OFL|54|1:RicassoRegular:400
+dn-titling|DN Titling|disp|OFL|56|1:DNTitlingRegular:400
+peleja|Peleja|disp|OFL|54|1:Pelejaregular10:400
+unvoll|Unvoll|seri|OFL|58|1:UnvollStencil:400
+yacimiento|Yacimiento|seri|OFL|55|1:YacimientoExtraBold:700
+youngserif|YoungSerif|seri|OFL|35|1:YoungSerifRegular:400 700
+j-m-nexus-grotesque|J.M. Nexus Grotesque|disp|OFL|53|1:JMNexusGrotesqueRegular:400
+stanislav|Stanislav|seri|OFL|54|1:StanislavStanislav:400
+aurea|Aurea|disp|OFL|56|1:AureaHS:400
+modul|Modul|seri|OFL|54|1:ModuloRegular:400
+onilesca|Onilesca|disp|OFL|57|1:OnilescaRegular:400
+hilo-deco|HiLo-Deco|disp|OFL|55|1:HiLoDecoDeco:400
+goodfish|Goodfish|seri|CC0|15|1:Goodfish:400 700 i700 i400
+dream-orphans|Dream Orphans|sans|CC0|17|1:Dream Orphans:400 700 i700 i400
+deftone-stylus|Deftone Stylus|hand|CC0|21|1:Deftone Stylus:400
+znikomit-no25|Znikomit No25|seri|OFL|52|1:ZnikomitNo25Regular:400
+caledo|Caledo|disp|OFL|53|1:CaledoBold:700
+acknowledgement|Acknowledgement|seri|OFL|50|1:AcknowledgementMedium:400
+sevengrid|SevenGrid|disp|OFL|48|1:SevenGrid Boxes:400 700
+sixrow|Sixrow|disp|OFL|109|1:Sixrow:400 700 i400 i700
+effloresce|Effloresce|seri|CC0|13|1:Effloresce:400 700 i400 i700
+blue-highway|Blue Highway|sans|CC0|11|1:Blue Highway:400 700
+canada1500|Canada1500|sans|CC0|9|1:Canada 1500 Rg:400 700 i400 i700
+kingsbridge|Kingsbridge|seri|CC0|20|1:Kingsbridge Rg:400 700 i400 i700
+piazzolla|Piazzolla|seri|OFL|55|m::400=PiazzollaMedium,700=PiazzollaBold,i400=PiazzollaMediumItalic,i700=PiazzollaBoldItalic
+minipax|Minipax|seri|OFL|77|m::400=MinipaxRegular,700=MinipaxBold
+slabo-27px|Slabo 27px|seri|OFL|38|m::400=Slabo13pxRegular
+merriweather|Merriweather|seri|OFL|45|m::400=MerriweatherRegular,700=MerriweatherBold,i400=MerriweatherItalic,i700=MerriweatherBoldItalic
+permian|Permian|seri|MIT|52|m::400=PermianSansTypefaceRegular,700=PermianSansTypefaceBold,i400=PermianSansTypefaceItalic
+kambel-serle|Kambel Serle|seri|OFL|56|m::400=KambelSerleMedium
+chanticleerroman|ChanticleerRoman|seri|MIT|54|m::400=ChanticleerRomanNFRegular,700=ChanticleerRomanNFBold
+sacco|Sacco|disp|OFL|58|m::700=SaccoSemiBoldCondensed,i700=SaccoSemiBoldCondensedOblique
+gelasio|Gelasio|seri|OFL|46|m::400=GelasioRegular,700=GelasioBold,i700=GelasioBoldItalic,i400=GelasioItalic
+s3ij4s|S3IJ4S|disp|OFL|52|m::400=s3ij4slightLight,700=s3ij4sbold
+biorhyme-expanded|BioRhyme Expanded|seri|OFL|45|m::400=BioRhymeExpandedRegular,700=BioRhymeExpandedBold
+biorhyme|BioRhyme|seri|OFL|34|m::400=BioRhymeRegular,700=BioRhymeBold
+aleo|Aleo|seri|OFL|46|m::400=AleoRegular,700=AleoBold,i700=AleoBoldItalic,i400=AleoItalic
+libertinus-serif|Libertinus Serif|seri|OFL|37|m::400=LibertinusSerifRegular,700=LibertinusSerifBold,i700=LibertinusSerifBoldItalic,i400=LibertinusSerifItalic
+gentium-plus|Gentium Plus|seri|OFL|34|m::400=GentiumPlusRegular,i400=GentiumPlusItalic
+charis|Charis|seri|OFL|62|m::400=CharisSILRegular,700=CharisSILBold,i700=CharisSILBoldItalic,i400=CharisSILItalic
+quattrocento|Quattrocento|seri|OFL|70|m::400=QuattrocentoRegular,700=QuattrocentoBold
+libre-caslon-text|Libre Caslon Text|seri|OFL|33|m::400=LibreCaslonTextRegular,700=LibreCaslonTextBold,i400=LibreCaslonTextItalic
+libre-bodoni|Libre Bodoni|seri|OFL|48|m::400=LibreBodoniRegular,700=LibreBodoniBold,i700=LibreBodoniBoldItalic,i400=LibreBodoniItalic
+libre-baskerville|Libre Baskerville|seri|OFL|58|m::400=LibreBaskervilleRegular,700=LibreBaskervilleBold,i400=LibreBaskervilleItalic
+cmu-serif|CMU Serif|seri|OFL|421|m::400=CMUSerifRoman,700=CMUSerifBold,i400=CMUClassicalSerifItalic,i700=CMUSerifBoldItalic
+inknut-antiqua|Inknut Antiqua|seri|OFL|45|m::400=InknutAntiquaMedium,700=InknutAntiquaBold
+playfair-display|Playfair Display|disp|OFL|54|m::400=PlayfairDisplayRegular,700=PlayfairDisplayBold,i400=PlayfairDisplayItalic,i700=PlayfairDisplayBoldItalic
+vollkorn|Vollkorn|seri|OFL|45|m::400=VollkornMedium,700=VollkornBold,i700=VollkornBoldItalic,i400=VollkornMediumItalic
+source-serif-pro|Source Serif Pro|seri|OFL|44|m::400=SourceSerifProRegular,700=SourceSerifProBold
+dejavu-serif|DejaVu Serif|seri|Vera|37|m::400=DejaVuSerifBook,700=DejaVuSerifBold,i700=DejaVuSerifBoldItalic,i400=DejaVuSerifItalic
+unna|Unna|seri|OFL|40|m::400=UnnaRegular,700=UnnaBold,i700=UnnaBoldItalic,i400=UnnaItalic
+sansita|Sansita|disp|OFL|43|m::400=SansitaRegular,700=SansitaBold,i700=SansitaBoldItalic,i400=SansitaItalic
+rosario|Rosario|seri|OFL|43|m::400=RosarioRegular,700=RosarioBold,i700=RosarioBoldItalic,i400=RosarioItalic
+cormorant|Cormorant|disp|OFL|54|m::400=CormorantMedium,700=CormorantBold,i700=CormorantBoldItalic,i400=CormorantMediumItalic
+hi|Hi.|disp|OFL|55|m::400=HiRegular,700=HiBold
+cinzel|Cinzel|seri|OFL|40|m::400=CinzelRegular
+caladea|Caladea|seri|Apache|71|m::400=CaladeaRegular,700=CaladeaBold,i700=CaladeaBoldItalic,i400=CaladeaItalic
+sorts-mill-goudy|Sorts Mill Goudy|seri|MIT|43|m::400=SortsMillGoudyRegular,i400=SortsMillGoudyItalic
+linden-hill|Linden Hill|seri|MIT|35|m::400=LindenHillRegular,i400=LindenHillItalic
+ls|LS|disp|OFL|58|m::400=LSMedium
+vshexagothica|vSHexagothica|seri|OFL|54|m::400=vSHexagothicaMedium
+eb-garamond|EB Garamond|seri|OFL|59|m::400=EBGaramond12Regular,i400=EBGaramond12Italic
+backout|BackOut|disp|OFL|55|m::400=BackOutPrintMedium
+alegreya|Alegreya|seri|OFL|42|m::400=AlegreyaRegular,700=AlegreyaBold,i400=AlegreyaItalic,i700=AlegreyaBoldItalic
+brivido|Brivido|disp|OFL|56|m::400=BrividoNormal
+wirewyrm|WireWyrm|seri|OFL|54|m::400=WireWyrmMedium,i400=WireWyrmItalic
+averia-serif|Avería Serif|seri|OFL|56|m::400=AveriaSerifRegular,700=AveriaSerifBold,i700=AveriaSerifBoldItalic,i400=AveriaSerifItalic
+averia|Avería|seri|OFL|60|m::400=AveriaRegular,700=AveriaBold,i700=AveriaBoldItalic,i400=AveriaItalic
+crimson|Crimson|seri|OFL|53|m::400=CrimsonRoman,700=CrimsonBold,i700=CrimsonBoldItalic,i400=CrimsonItalic
+judson|Judson|seri|OFL|35|m::400=JudsonMedium,700=JudsonBold,i700=JudsonBoldItalic,i400=JudsonItalic
+squareantiqua|Square Antiqua|seri|OFL|53|m::400=SquareAntiquaBook,700=SquareAntiquaBold,i700=SquareAntiquaBoldOblique,i400=SquareAntiquaBookOblique
+dotrice|Dotrice|disp|OFL|57|m::400=DotriceRegular,700=DotriceBold
+modernantiqua|Modern Antiqua|seri|OFL|45|m::400=ModernAntiquaBook,700=ModernAntiquaBold,i700=ModernAntiquaBoldOblique,i400=ModernAntiquaBookOblique
+roundstyle|Round Style|seri|OFL|50|m::400=RoundStyleBook,700=RoundStyleBold,i700=RoundStyleBoldOblique,i400=RoundStyleBookOblique
+nemoy|Nemoy|disp|OFL|53|m::400=NemoyMedium,700=NemoyBold
+libertinage|Libertinage|seri|OFL|55|m::400=LibertinageFull
+old-standard|Old Standard|seri|OFL|57|m::400=OldStandardRegular,700=OldStandardBold,i400=OldStandardItalic
+gentium|Gentium Basic|seri|OFL|50|m::400=GentiumRegular,i400=GentiumItalic
+cmu-concrete|CMU Concrete|seri|OFL|63|m::400=CMUConcreteRoman,700=CMUConcreteBold,i700=CMUConcreteBoldItalic,i400=CMUConcreteItalic
