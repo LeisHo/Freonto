@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-20T12:28:51.077Z",
+ "savedAt": "2026-12-20T12:29:03.909Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -437,10 +437,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Oswald",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797769729831
+   "updated": 1797769742708
   },
   {
    "id": "mxvmsoom34h62",
