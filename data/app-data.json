@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-20T12:26:46.312Z",
+ "savedAt": "2026-12-20T12:26:52.575Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -374,10 +374,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Heebo",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797769604758
+   "updated": 1797769611375
   },
   {
    "id": "mxvmsoom34h62",
