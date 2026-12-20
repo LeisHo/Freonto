@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-20T12:24:18.517Z",
+ "savedAt": "2026-12-20T12:24:21.731Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -212,10 +212,28 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Readex Pro",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
+    },
+    {
+     "family": "Raleway",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797769457316
+   "updated": 1797769460530
   },
   {
    "id": "mxvmsoom34h62",
