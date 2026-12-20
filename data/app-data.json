@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-20T12:27:13.913Z",
+ "savedAt": "2026-12-20T12:27:28.128Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -410,10 +410,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "League Spartan",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797769632712
+   "updated": 1797769646927
   },
   {
    "id": "mxvmsoom34h62",
