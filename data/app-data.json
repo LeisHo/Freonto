@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-20T12:30:34.669Z",
+ "savedAt": "2026-12-20T12:30:38.685Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -500,10 +500,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Vend Sans",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797769833468
+   "updated": 1797769837484
   },
   {
    "id": "mxvmsoom34h62",
