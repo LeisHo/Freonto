@@ -1,7 +1,9 @@
 # FREONTO — Project Conventions
 
 Free font library for picking commercially licensed fonts, tagging them, building font lists
-and laying out type on a paper space. See `README.md` for features, saving and Vercel setup.
+and laying out type on a paper space. See `README.md` for features, saving and Vercel setup;
+long-form docs live in `docs/` (`PROJECT_SUMMARY.txt`, `CODE_SUMMARY.txt`, `PROJECT_PROGRESS.md`,
+`CHANGELOG.txt`, `HANDOFF.md`). Every change updates those docs and appends to `CHANGELOG.txt`.
 
 Built on the workspace dev panel (§12): `devpanel/devpanel.js` and `devpanel/devpanel.css` are
 verbatim copies of `.claude/TEMPLATE_DEV_PANEL.html`'s script and style, with project edits
@@ -12,8 +14,9 @@ No UI Layout Engine (§13): single-page app with its own CSS grid layout.
 ## File map
 
 - `index.html` — the whole app (Fonts tab, Layouts tab, git saving, dev wiring `FREONTO_DEV`).
-- `fonts.js` / `fonts.json` — generated catalogue; rebuild with `tools/build_catalogue.py` (Google) then
-  `tools/build_extra.py` (other sources, Style tags). Font record `h:[src,id]` picks the loader
+- `fonts.js` / `fonts.json` — generated catalogue; rebuild with `tools/build_extra.py` (other sources, Style
+  tags) from the kept `tools/sources/google-fonts.json`; `tools/build_catalogue.py` (stage 1)
+  reads hardcoded `/tmp/fv/` inputs and is reference only. Font record `h:[src,id]` picks the loader
   (`fs` Fontsource via jsDelivr, `sh` Fontshare, `fl` Font Library; none = Google); `fm` maps
   weight keys to per-style family names for Font Library fonts — always go through `fontDecl()`.
 - `api/app-data.js`, `api/images.js`, `api/save-settings.js`, `api/_github.js` — Vercel functions.
@@ -22,6 +25,16 @@ No UI Layout Engine (§13): single-page app with its own CSS grid layout.
 ## Untouchable systems
 
 None yet.
+
+## Vocabulary
+
+- **Core / extras** — every font has `x:1` if it's an extra (novelty, pixel, handwriting,
+  non-Latin); extras hide unless "Include extras" is on.
+- **Style and era** — the derived tag group (Modern, Retro, Swiss, Bauhaus, Clean, ...), stored
+  as `Style/<name>` first in each font's `t` tags.
+- **Paper space** — a Layouts tab canvas; each has its own undo history.
+- **Source codes** — `fs` Fontsource, `sh` Fontshare, `fl` Font Library; no `h` = Google Fonts.
+- **Dev mode** — `?dev=1`, localhost or file://; loads the dev panel.
 
 ## Known gotchas
 
@@ -35,3 +48,7 @@ None yet.
 
 - Single `index.html` for app code on purpose (it started as a Claude page).
 - Browser storage is only a no-server fallback; on Vercel, git is the only store.
+- Folder skeleton (§11): no `src/`, `scripts/active|archive`, `data/raw|processed`. The app is
+  flat at the root (single-file exception above), build scripts live in `tools/` and the live
+  site owns `data/` (Vercel functions write fixed paths there). Moving `tools/` to
+  `scripts/active/` is pending Leis's decision; don't move it without asking.

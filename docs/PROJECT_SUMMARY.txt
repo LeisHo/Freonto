@@ -1,0 +1,114 @@
+FREONTO -- PROJECT SUMMARY
+================================================================================
+
+Status: working single-page font library with lists, tags, export and a
+layout editor, 2,905 font families, git-backed saving on Vercel, as of
+2026-12-20. See PROJECT_PROGRESS.md for what's actively being worked on right
+now, and CHANGELOG.txt for the full historical log -- this file stays a
+mid-altitude snapshot, not a duplicate of either.
+
+--------------------------------------------------------------------------------
+OBJECTIVE
+
+A browser tool for choosing fonts for Leis's other projects. It shows only
+fonts licensed for commercial use, lets you filter, preview, tag and collect
+them into named lists, and exports a list as JSON, CSS or Markdown for use
+elsewhere. A Layouts tab lets you try fonts together on a paper space.
+
+It is NOT a font host or font manager: it never re-hosts font files (they
+load from Google Fonts, jsDelivr, Fontshare and Font Library), installs
+nothing on the computer, and has no accounts or login.
+
+--------------------------------------------------------------------------------
+SCOPE
+
+In scope: the Fonts tab (filters, grid/list views, preview controls, custom
+tags and quick tag/untag mode, font lists and export), the Layouts tab (text
+and image objects, align, grid/snap, groups, lock, opacity, z-order, undo/redo,
+saved layouts in groups), the catalogue build tools, git-backed saving and the
+?dev=1 dev panel.
+
+Out of scope / dormant: fonts that aren't free for commercial use; paid
+foundries; downloading or bundling font files. The Claude artifact "Free font
+library" is an older copy and isn't updated (INFERRED: superseded by the repo).
+
+Audience / how it's used: Leis alone (single user), on the deployed Vercel
+site and locally from J:\CLAUDE\PROJECTS\FREEFONTO. On Vercel every visitor's
+changes save to the repo, so it's effectively a one-person tool.
+
+--------------------------------------------------------------------------------
+CURRENT STATE
+
+- Catalogue: 2,905 families, 1,762 core and 1,143 extras (MEASURED, build
+  script, commit 6e2fe99). Loaders: Google 1,904, Fontsource 493, Font Library
+  444, Fontshare 64.
+- Fonts tab and Layouts tab feature-complete for everything in the
+  2026-12-18 voice-call list (CONFIRMED built; not every feature has a
+  recorded test -- see Known Limitations).
+- Saving: data/app-data.json, data/images/, data/dev-panel-settings.json via
+  Vercel functions. First live save from the site: commit 278568b at 11:56 AM
+  UTC 2026-12-20 (OBSERVED in git).
+- Repo: github.com/LeisHo/Freonto, branch main, 4 code/data commits plus this
+  docs commit.
+
+--------------------------------------------------------------------------------
+DECISIONS
+
+- Single index.html for all app code -- it started as a Claude page; splitting
+  it was never asked for. Recorded as a deliberate exception in CLAUDE.md.
+- Google Fonts as the base catalogue, then Fontsource, Fontshare (ITF) and
+  Font Library as extras -- every font must be commercial-use; Velvetyne and
+  other sources were looked at, Font Library chosen for its size and
+  permissive filter.
+- Core/extras split -- Leis wanted normal text fonts, few novelty/8-bit, so
+  novelty, pixel, handwriting and non-Latin fonts hide behind "Include extras".
+- Git is the only store on Vercel -- Leis: "not local not cache". Browser
+  storage only when there is no server.
+- DEV_PANEL_SAVE_SECRET ships in the client -- the workspace's shared
+  anti-abuse token by design; GITHUB_TOKEN never leaves the server.
+- Fontshare fonts load from Fontshare's CSS, never re-hosted -- the ITF license
+  allows commercial use but not redistribution.
+- Fontsource via jsDelivr GitHub links pinned to one font-files commit, not npm
+  -- 98 of 493 ids aren't on npm.
+- "Style and era" tags derived by rules -- covers all sources consistently
+  without hand-tagging 2,905 fonts (autonomous decision).
+- Build tools live in tools/ rather than scripts/active -- predates adopting
+  the §11 skeleton; kept until Leis decides (see CLAUDE.md exceptions).
+
+--------------------------------------------------------------------------------
+DATA SOURCES
+
+- Google Fonts metadata: npm google-font-metadata plus google/fonts
+  tags/all/families.csv -> tools/sources/google-fonts.json.
+- Fontsource: github.com/fontsource/font-files metadata ->
+  tools/sources/fontsource.json; files from jsDelivr, pinned commit.
+- Fontshare: api.fontshare.com, ITF Free Font License fonts only ->
+  tools/sources/fontshare.json.
+- Font Library: fontlibrary.org (internal catalogue API and /face/ CSS),
+  permissive licenses only -> tools/sources/fontlibrary.txt.
+- The cloud container can't reach jsDelivr, Fontshare or Font Library; those
+  were fetched and tested through the device's browser.
+
+--------------------------------------------------------------------------------
+KNOWN LIMITATIONS
+
+- Dev panel: only Desktop values are applied for visitors; Mobile/Landscape
+  independence isn't wired.
+- Image saves (data/images/) and dev panel Save on Vercel haven't been
+  confirmed live; only an app-data save has been observed.
+- Google font loading wasn't tested from the container (proxy); the other
+  three loaders were tested in the device's browser.
+- tools/build_catalogue.py (stage 1) reads hardcoded /tmp/fv/ inputs from
+  the session that built it, so it can't be re-run as-is; stage 2 starts from
+  the kept tools/sources/google-fonts.json.
+- Style tags are rule-based, so some fonts will be mis-tagged.
+- Layout mode features have no recorded automated test.
+- The local FREEFONTO folder lacks tools/build_catalogue.py and .gitignore
+  (repo has both).
+
+--------------------------------------------------------------------------------
+NEXT ACTION
+
+No feature work is pending. Housekeeping awaiting Leis: decide on the §11
+folder skeleton (keep tools/ or move to scripts/active) and confirm saves on
+the live site. See PROJECT_PROGRESS.md.

@@ -1,18 +1,44 @@
-# Freonto: free font library
+# FREONTO — free font library for picking commercial-use fonts
 
-A browser app for picking fonts for your apps. 2,905 families, all licensed for commercial use:
-1,969 from Google Fonts, 428 more from Fontsource, 64 Fontshare fonts (ITF Free Font License) and
-444 from Font Library (OFL, MIT, Apache, CC0, public domain, Bitstream Vera). 1,762 everyday fonts
-show by default; 1,143 novelty, pixel, handwriting and non-Latin extras sit behind "Include extras".
-A "Style and era" tag group (Modern, Retro, Swiss, Bauhaus, Clean, Classic, Body text, ...) is
-derived from the Google Fonts tags plus name rules, and covers every source.
+A browser app for choosing fonts for your other projects: 2,905 families, all licensed for
+commercial use (1,969 from Google Fonts, 428 more from Fontsource, 64 Fontshare fonts under the
+ITF Free Font License and 444 from Font Library under OFL, MIT, Apache, CC0, public domain or
+Bitstream Vera). Filter, preview, tag, collect fonts into lists, export them, and try them
+together on a paper space. A single-user tool, not a font host.
 
-- **Fonts tab:** filters, grid and list views, preview controls, your own tags (with a quick
-  tag/untag mode), font lists with JSON, CSS and Markdown export.
+See `docs/PROJECT_SUMMARY.txt` for the current state (objective, scope, current state, recent
+decisions, known limitations, next action) and `docs/PROJECT_PROGRESS.md` for what's being worked
+on right now. This README stays a short pointer, not a duplicate of either.
+
+- **Fonts tab:** filters (incl. a "Style and era" group: Modern, Retro, Swiss, Bauhaus, Clean,
+  ...), grid and list views with a card size slider, preview controls, your own tags with a quick
+  tag/untag mode, font lists with JSON, CSS and Markdown export. 1,762 everyday fonts show by
+  default; 1,143 novelty, pixel, handwriting and non-Latin extras sit behind "Include extras".
 - **Layouts tab:** paper space for text objects and pasted images, align, grid/snap, groups,
   lock, opacity, unlimited undo/redo, saved layouts in groups.
 - **Dev mode:** add `?dev=1` to the URL (always on for localhost and file://). Opens the
   workspace dev panel (vendored from `TEMPLATE_DEV_PANEL.html`, see `devpanel/`).
+
+## How to run it
+
+No build step. Either:
+
+- **Locally:** double-click `index.html` (saves go to browser storage), or serve the folder with
+  any static server.
+- **Deployed:** import the repo into Vercel. It serves `index.html` at `/` and `api/*.js` as
+  functions; no `vercel.json` needed. Set the environment variables below. Everything then saves
+  to git.
+
+Font previews need internet access to Google Fonts, cdn.jsdelivr.net, api.fontshare.com and
+fontlibrary.org.
+
+To rebuild the catalogue (Python 3, no extra packages): stage 1, `tools/build_catalogue.py`,
+built the Google Fonts list (output kept as `tools/sources/google-fonts.json`) but reads hardcoded
+`/tmp/fv/...` inputs from the original session, so it isn't runnable as-is; start from the kept
+JSON instead. Then run
+`python3 tools/build_extra.py tools/sources/google-fonts.json families.csv fonts.json`
+(stage 2, other sources, Style tags, core/extras split), then regenerate `fonts.js` from
+`fonts.json`. `families.csv` is google/fonts `tags/all/families.csv`.
 
 ## Saving (git-backed, same as HANDO / HANDY DANDIES)
 
@@ -41,19 +67,28 @@ Browser storage (localStorage / IndexedDB) is only used when there is no server 
 
 No `vercel.json` is needed: Vercel serves `index.html` at `/` and `api/*.js` as functions.
 
-## Files
+## Project structure
 
-- `index.html`: the app.
-- `fonts.js`: the font catalogue (`window.FONTS`), `fonts.json`: same data as JSON.
-- `devpanel/`: dev panel template CSS and JS (vendored, project edits marked `FREONTO`).
-- `api/`: Vercel functions (`_github.js` holds shared helpers and is not a route).
-- `tools/build_catalogue.py`: stage 1, the Google Fonts catalogue from npm `google-font-metadata`
-  plus google/fonts `tags/all/families.csv` (output kept as `tools/sources/google-fonts.json`).
-- `tools/build_extra.py`: stage 2, adds Fontsource (`tools/sources/fontsource.json`, from
-  github.com/fontsource/font-files metadata), Fontshare (`fontshare.json`, from api.fontshare.com,
-  ITF FFL fonts only) and Font Library (`fontlibrary.txt`, from fontlibrary.org, permissive licenses
-  only, deduplicated), the Style tags and the core/extras split:
-  `python3 tools/build_extra.py tools/sources/google-fonts.json families.csv fonts.json`, then
-  regenerate `fonts.js` from `fonts.json`.
-- Previews load from Google Fonts, jsDelivr (Fontsource files, pinned commit), api.fontshare.com
-  and fontlibrary.org/face/ depending on each font's `h` field.
+```
+FREONTO/
+├── index.html               the whole app (see docs/CODE_SUMMARY.txt)
+├── fonts.js / fonts.json    generated font catalogue
+├── devpanel/                vendored dev panel template (edits marked FREONTO)
+├── api/                     Vercel functions for git saving (_github.js = helpers, not a route)
+├── data/                    written by the live site: app-data.json, images/, dev-panel-settings.json
+├── tools/                   catalogue build scripts + sources/ (cached source lists)
+└── docs/                    PROJECT_SUMMARY.txt, CODE_SUMMARY.txt, PROJECT_PROGRESS.md,
+                             CHANGELOG.txt, HANDOFF.md
+```
+
+This doesn't follow the full workspace skeleton (no `src/`, `scripts/`, `data/raw`); see the
+exception in `CLAUDE.md`.
+
+## Known limitations
+
+See `docs/PROJECT_SUMMARY.txt`'s Known Limitations section for the current, maintained list.
+
+## Roadmap
+
+No formal roadmap is tracked separately. See `docs/PROJECT_PROGRESS.md` for what's currently
+being worked on and what's next, and `docs/CHANGELOG.txt` for the full history.

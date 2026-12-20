@@ -1,0 +1,192 @@
+FREONTO -- CHANGELOG
+================================================================================
+
+PROJECT START: 2026-12-18  -  05:17 AM UTC
+
+Times below are UTC. Leis's local time zone is not recorded anywhere in the
+project; the live site's own save commit (278568b) carries a -0500 offset, so
+US Eastern is INFERRED, not confirmed. The first five entries are a CATCH-UP
+reconstructed on 2026-12-20 from the build thread, git history and the files
+themselves. Evidence labels follow CLAUDE.md §0c: CONFIRMED = stated by Leis or
+recorded in git/thread; INFERRED = deduced, not stated; UNVERIFIED = claimed
+but not checked.
+
+--------------------------------------------------------------------------------
+2026-12-18  -  05:17 AM - 05:30 AM UTC  (CATCH-UP)
+
+Project kicked off from a voice call. Leis asked for a browser font viewer and
+selector of fonts that are free for commercial use, with tags, serif/sans,
+weight and italic filters, multi-tag filtering, named font lists that can be
+created and deleted, and export of a list as a file for use in other projects.
+(CONFIRMED, thread.)
+
+Requirements given during the call, in order (CONFIRMED, thread):
+- Commercial-use licenses only, and show each font's license.
+- At least 250 fonts at first; then "250 seems low", so well above that,
+  weighted towards normal-looking text fonts with few novelty / 8-bit fonts.
+  Futuristic sans, book, script, handwritten and cursive styles wanted.
+- Grid and list views with live previews; add fonts to a named list in a side
+  panel; export lists. Lists and custom tags persist.
+- Custom tags, bulk-tag a whole list, click-through tag mode and untag mode.
+- Line and letter spacing, outline mode, text and background colours.
+- Layout mode: paper space with text objects, align, grid/snap toggle,
+  per-object font/size/colour, right-click z-order, Ctrl+G group/ungroup,
+  unlimited Ctrl+Z / Ctrl+Shift+Z per paper space, saved layouts organised
+  into groups, pasted images as backgrounds, move, transparency, lock objects
+  and groups.
+- Don't write to the device for now; build it in the browser. (CONFIRMED,
+  coordinator relay.)
+
+Added:
+- First version of the app as a single page: 1,904 Google Fonts families
+  (1,273 core, 631 extras), Fonts tab and Layouts tab. Reported built at
+  05:25 AM UTC. (CONFIRMED, thread.)
+- Published as the Claude artifact "Free font library" (slug
+  5e4f4668-ac89-4612-8aad-a961e95e4c2d). This artifact now holds an OLDER
+  version than the repo. (CONFIRMED, memory; age INFERRED from dates.)
+- 05:30 AM UTC: Leis named the project folder J:\CLAUDE\PROJECTS\FREEFONTO
+  on the computer "Orfeolo". (CONFIRMED, thread.)
+
+Decisions:
+- Google Fonts as the base catalogue: every family is OFL/Apache/UFL, so all
+  are commercial-use. (Rationale INFERRED from the build; not discussed.)
+- Core/extras split so normal text fonts show by default and novelty fonts
+  sit behind "Include extras" -- from Leis's "focus more on normal looking
+  fonts" ask. (CONFIRMED ask, mechanism chosen autonomously.)
+- Single index.html because it started as a Claude page. (CONFIRMED, CLAUDE.md.)
+
+Verified:
+- Not recorded in detail for this session. UNVERIFIED beyond "reported built".
+
+--------------------------------------------------------------------------------
+2026-12-20  -  09:06 AM - 09:13 AM UTC  (CATCH-UP)
+
+Moved the app into git. Leis connected the device and asked to push to a new
+repo called FREONTO; sessions can't create repos, so Leis created
+github.com/LeisHo/Freonto (private, branch main). (CONFIRMED, thread.)
+
+Added:
+- Commit 2c0058d (09:07:38 AM UTC) "Free font library: font viewer, lists,
+  tags and layout mode": index.html, fonts.js, fonts.json,
+  tools/build_catalogue.py, README.md, .gitignore. (CONFIRMED, git.)
+- Pushed at 09:13 AM UTC; copies written to J:\CLAUDE\PROJECTS\FREEFONTO and
+  the project's shared files. (CONFIRMED, thread.)
+
+--------------------------------------------------------------------------------
+2026-12-20  -  09:15 AM - 09:27 AM UTC  (CATCH-UP)
+
+Dev mode and git-backed saving, modelled on HANDO / HANDY DANDIES. Leis asked
+for ?dev=1 dev mode using the dev panel template and a save button that works
+like those projects (save tokens already in Vercel), then added that non-dev
+use on Vercel must also save to git: "not local not cache". (CONFIRMED,
+thread.)
+
+Added:
+- Commit 7dab2df (09:27:03 AM UTC) "Add ?dev=1 dev panel and git-backed
+  saving". (CONFIRMED, git.)
+- devpanel/devpanel.js and devpanel.css vendored verbatim from
+  .claude/TEMPLATE_DEV_PANEL.html, edits marked FREONTO (Save goes to git,
+  demo gallery removed, D/R keys ignore contenteditable, Ctrl+Z yields to the
+  Layouts tab). Dev mode on for ?dev=1, localhost and file://.
+- api/app-data.js (lists, tags, layouts -> data/app-data.json), api/images.js
+  (pasted images -> data/images/), api/save-settings.js (dev panel Save ->
+  data/dev-panel-settings.json, copied from HANDY DANDIES), api/_github.js.
+
+Decisions:
+- Git is the only store on Vercel; browser storage only when there is no
+  server (file://, plain static). Chosen over localStorage/IndexedDB because
+  of "not local not cache". (CONFIRMED.)
+- DEV_PANEL_SAVE_SECRET ships in the client as the workspace's shared
+  anti-abuse token, same as HANDO/HANDY DANDIES. GITHUB_TOKEN stays server
+  side only. (CONFIRMED, template convention.)
+- A failed first load from git blocks saving, so empty data can never
+  overwrite the repo. (Autonomous safety decision.)
+
+Verified:
+- Not live-tested on Vercel in that session. UNVERIFIED at the time; see the
+  11:56 AM entry.
+
+--------------------------------------------------------------------------------
+2026-12-20  -  11:13 AM - 11:33 AM UTC  (CATCH-UP)
+
+Bigger catalogue and denser grid. Leis asked for Modern and Retro tags plus
+more tags generally, 50% more fonts, clean Bauhaus and Swiss style fonts (Leis
+likes clean Swiss/Bauhaus modern fonts), a slider to scale the grid, and
+tighter font cards. (CONFIRMED, thread.)
+
+Added:
+- Commit 6e2fe99 (11:32:28 AM UTC). 2,905 families total (was 1,904):
+  1,762 core / 1,143 extras. By loader: Google 1,904, Fontsource 493 (65 Google
+  families missing from the base list + 428 others), Font Library 444,
+  Fontshare 64. (CONFIRMED, MEASURED by the build script.)
+- tools/build_extra.py (stage 2) and tools/sources/: merges Fontsource,
+  Fontshare (ITF Free Font License fonts only) and Font Library (OFL, MIT,
+  Apache, CC0, public domain, Bitstream Vera only, deduplicated).
+- "Style and era" tag group (Modern, Retro, Swiss, Bauhaus, Clean, Classic,
+  Elegant, Friendly, Techy, Condensed, Wide, Typewriter, Body text, Headline,
+  Grunge), derived from Google tags plus name rules. Swiss matched 156 fonts.
+- Card size slider (120-600 px) and compact cards (smaller padding, preview
+  clamped to 2 lines, one-line badge row, 30 px add button).
+- Export: CSS export now covers non-Google fonts and adds a license note.
+
+Fixed:
+- Fontsource via npm: 98 of 493 ids weren't published on npm. Switched to
+  jsDelivr GitHub links pinned to a font-files commit.
+- Fontshare single-weight fonts returned no family with "@1"; the app always
+  asks for explicit weights.
+- Badge row overlap on narrow cards (flex:none on badges).
+
+Decisions:
+- Font Library chosen as an extra source after looking at others such as
+  Velvetyne; offensive and blackletter/dingbat/non-Latin entries filtered out.
+- Fontshare's ITF license allows commercial use but not redistributing the
+  files, so fonts load from Fontshare's own CSS, never re-hosted.
+- Style tags are rule-derived, not hand-curated. (Autonomous.)
+
+Verified:
+- Puppeteer run against a local server: 1,762 cards, grid 2 -> 4 -> 5 columns
+  at 170/150 px, Style chips present, search, dialog, CSS and Markdown export
+  correct, no page errors. Font loading for jsDelivr, Fontshare and Font
+  Library checked in the device's browser (8 of 8 samples loaded) because the
+  container can't reach those hosts. Google font loading not checked from the
+  container. (CONFIRMED, MEASURED.)
+
+--------------------------------------------------------------------------------
+2026-12-20  -  11:56 AM UTC  (CATCH-UP)
+
+The live Vercel site committed 278568b "Update app-data.json via Freonto
+save" (88 lines added to data/app-data.json). This is the first save from the
+deployed site, which suggests git saving works end to end. INFERRED: no one
+has confirmed which actions produced it or checked images and dev panel saves.
+
+--------------------------------------------------------------------------------
+2026-12-20  -  12:05 PM UTC
+
+Created the standard documentation set from the workspace templates
+(.claude/TEMPLATE_*), at Leis's request: docs/CHANGELOG.txt (this file),
+docs/PROJECT_SUMMARY.txt, docs/CODE_SUMMARY.txt, docs/PROJECT_PROGRESS.md and
+docs/HANDOFF.md, and reshaped README.md and CLAUDE.md to their templates.
+Earlier entries above are a reconstruction from the thread, git log and files,
+with inferred items marked. From now on every change updates these docs.
+
+Added:
+- docs/ folder with the five documents above.
+- CLAUDE.md: Vocabulary section, explicit §11 folder-skeleton exception,
+  pointers to docs/.
+- README.md: template structure (tagline, how to run, project structure,
+  limitations and roadmap pointers); saving and Vercel details kept.
+
+Verified:
+- Docs only, no code changed. Facts cross-checked against git log, the build
+  thread and the files.
+
+Found while documenting:
+- tools/build_catalogue.py reads hardcoded /tmp/fv/ inputs from the session
+  that built it, so stage 1 can't be re-run as-is. Documented as reference
+  only; not changed (out of scope for a docs task).
+
+================================================================================
+APPEND-ONLY. Never rewrite, reorder, or delete a prior entry, even to fix
+formatting (CLAUDE.md §4a / Never-Skip rule #3). If an entry needs a
+correction, add a new entry noting the correction rather than editing the
+old one in place.

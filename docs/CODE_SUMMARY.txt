@@ -1,0 +1,80 @@
+FREONTO -- CODE SUMMARY
+================================================================================
+
+Status: see ../README.md for the project-structure layout and how to run it;
+this file is a quick orientation pointer into the actual code, not a
+duplicate of the README's tree.
+
+--------------------------------------------------------------------------------
+FILE MAP
+
+- `index.html` -- the whole app (about 125 KB): CSS, markup, Fonts tab,
+  Layouts tab, git save client, license and source maps (LIC, LICNOTE,
+  SRCNAME), font loaders (loadStyles, fontCss, famOf, cssFam, fontDecl),
+  export (googleFontsCss, otherCss, licenseNote), dev wiring (FREONTO_DEV,
+  applyDevValues). The dev panel's template markup is inlined at the end.
+- `fonts.js` -- generated catalogue as `window.FONTS` (loaded by a plain script
+  tag so double-clicking index.html works). Never hand-edit.
+- `fonts.json` -- the same catalogue as JSON, the build tools' output.
+- `devpanel/devpanel.js`, `devpanel/devpanel.css` -- verbatim copies of
+  .claude/TEMPLATE_DEV_PANEL.html's script and style; project edits marked
+  FREONTO. Loaded only in dev mode.
+- `api/_github.js` -- shared GitHub Contents API helpers (not a route).
+- `api/app-data.js` -- GET/PUT data/app-data.json (lists, tags, layouts).
+- `api/images.js` -- PUT/GET data/images/<id>.webp for pasted images.
+- `api/save-settings.js` -- dev panel Save -> data/dev-panel-settings.json
+  (copied from HANDY DANDIES).
+- `data/` -- written by the live site. Expect auto-commits.
+- `tools/build_catalogue.py` -- stage 1: Google Fonts catalogue. Kept for
+  reference: reads hardcoded /tmp/fv/ inputs, not runnable as-is; its output
+  is kept as tools/sources/google-fonts.json.
+- `tools/build_extra.py` -- stage 2: Fontsource, Fontshare, Font Library,
+  Style tags, core/extras split.
+- `tools/sources/` -- cached source lists the stage 2 build reads.
+
+--------------------------------------------------------------------------------
+ARCHITECTURE
+
+Build (offline, run by hand): build_catalogue.py -> google-fonts.json ->
+build_extra.py merges the other sources -> fonts.json -> fonts.js. The app
+never calls the build tools or the source APIs for the catalogue.
+
+Runtime: index.html reads window.FONTS. Each font record has f (family),
+c (category), n (weights), i (italic weights), t (tags as "Group/Value", Style first),
+l (license), s (subsets), u (updated), x (1 = extras), a (variable axes, when present). Non-Google fonts add
+h:[src,id] (fs Fontsource, sh Fontshare, fl Font Library), sp (specimen URL),
+lu (license URL), ff (CSS family name) and fm (weight key -> per-style family
+name, Font Library only). Previews load stylesheets lazily per font through
+fontCss(); every font-family string goes through fontDecl().
+
+Saving: the client loads app data from /api/app-data on start; edits debounce
+about a second and PUT back; the function commits to GitHub. If the first
+load fails, saving is blocked. With no server (file://), the same state goes
+to localStorage/IndexedDB instead. The client never talks to GitHub directly.
+
+Dev mode (?dev=1, localhost, file://) loads devpanel/ and exposes app settings
+as panel controls; Save commits through api/save-settings.js.
+applyDevValues() applies saved Desktop values for every visitor without
+loading the panel.
+
+--------------------------------------------------------------------------------
+UNTOUCHABLE SYSTEMS
+
+None formally designated yet. Treat the save path (api/*, the client's
+first-load guard) with care: a bug there can overwrite data/app-data.json.
+
+--------------------------------------------------------------------------------
+GOTCHAS
+
+- The live site commits data/ often -- fetch/pull before every push or the
+  push is rejected.
+- Font Library fonts register one family name per style -- use fontDecl(),
+  never f directly, or weights render wrong.
+- Fontshare: an odd weight number in the CSS URL means italic; single-weight
+  fonts need an explicit weight, "@1" returns nothing.
+- Fontsource ids aren't all on npm -- keep the jsDelivr gh URL pinned to the
+  font-files commit (FSCDN in index.html).
+- Text element controls in the dev panel initialise from each element's real
+  computed style, so an untouched control saves the current look.
+- The cloud container can't reach jsDelivr, Fontshare or Font Library -- test
+  font loading in a real browser.
