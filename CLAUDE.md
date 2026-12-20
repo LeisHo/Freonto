@@ -1,0 +1,34 @@
+# FREONTO — Project Conventions
+
+Free font library for picking commercially licensed fonts, tagging them, building font lists
+and laying out type on a paper space. See `README.md` for features, saving and Vercel setup.
+
+Built on the workspace dev panel (§12): `devpanel/devpanel.js` and `devpanel/devpanel.css` are
+verbatim copies of `.claude/TEMPLATE_DEV_PANEL.html`'s script and style, with project edits
+marked `FREONTO` (Save goes to git, demo gallery removed, D/R keys ignore contenteditable,
+Ctrl+Z yields to the Layouts tab). The template's markup is inlined at the end of `index.html`.
+No UI Layout Engine (§13): single-page app with its own CSS grid layout.
+
+## File map
+
+- `index.html` — the whole app (Fonts tab, Layouts tab, git saving, dev wiring `FREONTO_DEV`).
+- `fonts.js` / `fonts.json` — generated catalogue; rebuild with `tools/build_catalogue.py`.
+- `api/app-data.js`, `api/images.js`, `api/save-settings.js`, `api/_github.js` — Vercel functions.
+- `data/` — written by the live site (app data, images, dev settings). Expect auto-commits.
+
+## Untouchable systems
+
+None yet.
+
+## Known gotchas
+
+- The live site commits `data/` often: fetch/pull before pushing.
+- Dev panel settings are applied for every visitor by `applyDevValues()` without loading the
+  panel; only Desktop values are applied (Mobile/Landscape independence is not wired yet).
+- Text element controls are initialised from each element's real computed style when the panel
+  builds, so an untouched control saves the current look rather than the template's defaults.
+
+## Deliberate architecture exceptions
+
+- Single `index.html` for app code on purpose (it started as a Claude page).
+- Browser storage is only a no-server fallback; on Vercel, git is the only store.

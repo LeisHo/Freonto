@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free font library</title>
 <meta name="claude:search" content="A browsable library of about 1,900 free fonts that are licensed for commercial use, each shown with its license. Filter by category, tags like futuristic or handwritten, weights, italics and variable axes, preview your own text, and collect favourites into named font lists. Lists export as JSON, CSS or Markdown handoff files for the next app project. A layout mode gives a paper canvas for arranging text objects and pasted images with alignment, grid snap, grouping, locking and undo. Similar to a type foundry catalogue or a Google Fonts browser with collections.">
+<!-- Dev mode (?dev=1, localhost, file://): sets html.dev-mode before first paint, same rule as
+     the dev panel template's own isDevAllowed check (keep both in sync). -->
+<script>(function(){var d=location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'||new URLSearchParams(location.search).get('dev')==='1';if(d)document.documentElement.classList.add('dev-mode')})();</script>
+<link rel="stylesheet" href="devpanel/devpanel.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap">
@@ -52,7 +56,7 @@ input[type=range]{accent-color:var(--sky);width:100%}
 .status{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute);padding:10px 0}
 .status b{color:var(--ink)}
 .linkbtn{background:none;border:0;color:var(--sky);padding:0;font-size:13px;text-decoration:underline}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--cardmin,300px),100%),1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;position:relative}
 .card.inl{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
 .card .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
@@ -102,6 +106,7 @@ dialog::backdrop{background:#000a}
 .kv dd{margin:0}
 pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:12px;max-height:46vh;overflow:auto;white-space:pre}
 textarea{min-height:160px;font-family:ui-monospace,monospace;font-size:13px}
+.save-state{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap;order:5}.save-state:empty{display:none}.save-state.bad{color:#fff;background:var(--pink);border-color:var(--pink);white-space:normal}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
 #toast.on{opacity:1}
 
@@ -201,6 +206,7 @@ select.mini{width:auto;padding:4px 6px;font-size:13px}
 <body>
 <header>
   <h1>Free font library</h1>
+  <span id="saveState" class="save-state" role="status"></span>
   <p id="sub">Loading fonts… Every font here is licensed for commercial use (SIL OFL, Apache 2.0 or Ubuntu Font Licence).</p>
   <nav class="seg" role="group" aria-label="Mode"><button id="tabFonts" aria-pressed="true">Fonts</button><button id="tabLayouts" aria-pressed="false">Layouts</button></nav>
   <button class="btn hbtn f" id="tgF">Filters</button>
@@ -267,7 +273,7 @@ select.mini{width:auto;padding:4px 6px;font-size:13px}
     <form class="row" id="newList" style="margin:8px 0 14px;flex-wrap:nowrap"><input type="text" id="newName" placeholder="New list, e.g. Budget app" aria-label="New list name"><button class="btn pri">Create</button></form>
     <div id="listBox"></div>
     <div class="row" style="margin-top:8px"><button class="btn sm" id="impBtn">Import a list</button></div>
-    <p class="note">Your own tags live on each font: add them from a font's details, tag a whole list at once below, or use Quick tag mode to click through fonts. Lists and tags are saved in this browser automatically.</p>
+    <p class="note">Your own tags live on each font: add them from a font's details, tag a whole list at once below, or use Quick tag mode to click through fonts. Lists and tags save automatically (to git on the live site).</p>
     <p class="note">Click + on any font to add it to the active list (the one with the pink border). Pick the weights you need and a role for each font, then export the list as a file for your next project.</p>
   </section>
 </div>
@@ -277,7 +283,7 @@ select.mini{width:auto;padding:4px 6px;font-size:13px}
     <div class="row" style="justify-content:space-between"><h2 style="margin:4px 0">Layouts</h2><span class="note" id="lStore" style="margin:0"></span></div>
     <div class="row" style="margin:8px 0"><button class="btn pri sm" id="lNew">New layout</button><button class="btn sm" id="lNewFolder">New group</button></div>
     <div id="lLib"></div>
-    <p class="note">Layouts and pasted images are saved in this browser. Group layouts into folders with the group picker on each layout.</p>
+    <p class="note">Layouts and pasted images save automatically (to git on the live site). Group layouts into folders with the group picker on each layout.</p>
   </aside>
   <section class="lmain">
     <div class="ltools" id="lTools">
@@ -323,6 +329,174 @@ select.mini{width:auto;padding:4px 6px;font-size:13px}
   <div class="row" style="margin-top:10px"><button class="btn pri" id="impGo">Import</button><span class="note" id="impMsg" style="margin:0"></span></div>
 </div></dialog>
 <div id="toast" role="status"></div>
+<!-- Dev panel markup, verbatim from TEMPLATE_DEV_PANEL.html; hidden unless html.dev-mode. -->
+
+    <button class="dev-toggle-btn" id="devToggleBtn" onclick="ensureDevPanelBuilt(); toggleDevPanelHiddenAndNotify()">DEV</button>
+    <button class="dev-anno-toggle-btn" id="devAnnoToggleBtn" title="Annotation Mode: mark up the page with boxes/dots/arrows + comments, then Copy Notes to give to Claude">🖊</button>
+
+    <div class="dev-panel" id="devPanel">
+        <div class="dev-panel-scroll-content">
+            <div class="dev-header" id="devPanelHeader">
+                <!-- Layout 2026-09-30: Sync | Copy | Reset | DEV label | Hotkey, Text Edit, Add Group, Delete, Undo, Redo, Collapse All, Collapse, Close (right). -->
+                <button class="dev-header-icon-btn" id="devHeaderSyncBtn" onclick="saveDevPanelSettings()" title="Sync (Save) (S key)" data-hotkey-default="s">💾</button>
+                <button class="dev-header-icon-btn" id="devHeaderCopyBtn" onclick="copyDevPanelSettings()" title="Copy Settings (C key)" data-hotkey-default="c">📋</button>
+                <button class="dev-header-icon-btn" id="devHeaderResetBtn" onclick="resetDevPanelSettings()" title="Reset (R key)" data-hotkey-default="r">↺</button>
+                <span class="dev-panel-title">DEV</span>
+                <div class="dev-header-buttons">
+                    <div class="dev-header-buttons-primary">
+                    </div>
+                    <div class="dev-header-buttons-secondary">
+                        <button class="dev-header-icon-btn" id="devSetHotkeyBtn" title="Assign custom hotkeys to controls (click, then click a control to assign a hotkey)">⌨</button>
+                        <button class="dev-header-icon-btn" id="devTextEditModeBtn" title="Toggle Label Rename Mode">✎</button>
+                        <button class="dev-header-icon-btn" id="devAddGroupBtn" title="Add Group (right-click: select settings/groups to fold in)">+</button>
+                        <button class="dev-header-icon-btn" id="devDeleteGroupBtn" title="Delete Group/Setting (click, then click a group or setting to delete it)">🗑</button>
+                        <button class="dev-header-icon-btn" id="devUndoBtn" title="Undo (Ctrl+Z or U key) - undoes any dev panel change back to the last Sync" data-hotkey-default="u">↶</button>
+                        <button class="dev-header-icon-btn" id="devRedoBtn" title="Redo (Ctrl+Shift+Z / Ctrl+Y or Y key) - redoes the last undone change" data-hotkey-default="y">↷</button>
+                        <button class="dev-header-icon-btn" id="devCollapseAllBtn" title="Collapse All Groups">⊟</button>
+                        <button class="dev-collapse-btn" id="devCollapseBtn" onclick="toggleDevPanelCollapsed()">▁</button>
+                        <button class="dev-hide-btn" onclick="devPanel.classList.add('hidden')">X</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search (2026-09-17) - Ctrl+F-style finder for group/setting
+                 names in the currently active tab, ported from DickoClicko.
+                 See setupDevSearch()'s own comment for the full mechanism. -->
+            <div class="dev-search-row">
+                <input type="text" id="devSearchInput" class="dev-search-input" placeholder="Search..." autocomplete="off">
+                <span class="dev-search-count" id="devSearchCount"></span>
+            </div>
+
+            <!-- Named Setting States (Save/Use/Rename/Delete/Set Default) -
+                 per direct request, modeled on Hando's own preset
+                 picker generalized to the whole panel's state - see
+                 [JS-13b]'s own comment for the full account. Sits right
+                 under Copy/Sync/Reset per that same request, and ABOVE
+                 the Desktop/Mobile/Landscape tabs below so it stays put
+                 regardless of which tab is active (direct request
+                 2026-10-15). Wrapped in a collapsible "Saved Dev Settings"
+                 group (2026-09-14, direct request, also making this whole
+                 feature mandatory standard scaffolding - CLAUDE.md §12d)
+                 - a single, PANEL-LEVEL group (not tripled per tab, unlike
+                 Dev Panel/Debug - a saved state snapshot covers the whole
+                 panel across all 3 tabs at once, so there's only ever one
+                 of these, and the 3 tabs already share this one list by
+                 construction). Deliberately NOT part of the per-tab
+                 reorderable group system (setupDragReorder/section-order
+                 persistence/drag-handle-injection are all scoped to
+                 search inside #desktopTabContent etc. - this sits outside
+                 all 3, same level as Copy/Sync/Reset and Text Edit Mode
+                 below) - just reuses the plain .dev-section/-title/
+                 -content markup for its collapse/expand behavior, since
+                 toggleSection() itself has no dependency on where in the
+                 DOM its target lives.
+                 CORRECTED 2026-10-15: migrated off a bespoke <select> +
+                 5 onclick-wired functions onto the SAME generic
+                 type:'list-picker' control every Saved Poses/Cameras/etc.
+                 already uses (buildSavedDevSettingsListPicker(), [JS-13b]
+                 below) - gets Rename, multi-select Delete, and the new
+                 runtime Default (CLAUDE.md §12r-adjacent) for free,
+                 instead of re-deriving each one a second time for this
+                 one bespoke control. The empty content div below is
+                 populated by that function at init time. -->
+            <div class="dev-section">
+                <div class="dev-section-title" id="devSavedSettingsGroupTitle" onclick="toggleSection(this)">▶ Saved Dev Settings</div>
+                <div class="dev-section-content collapsed" id="devSavedSettingsGroupContent"></div>
+            </div>
+
+            <!-- Text Edit Mode moved to a header icon button
+                 (#devTextEditModeBtn, 2026-09-16) - no longer a standalone
+                 checkbox row here. captureFullDevPanelState()/
+                 applyFullDevPanelState() already track textEditModeEnabled
+                 as its own top-level field regardless of where its control
+                 lives in the DOM, so this move needed no change to
+                 Copy/Sync/Reset. -->
+            <div class="dev-tabs">
+                <button class="dev-tab-btn active" id="devTabDesktopBtn" onclick="switchDevPanelTab('desktop')">DESKTOP</button>
+                <button class="dev-tab-btn" id="devTabMobileBtn" onclick="switchDevPanelTab('mobile')">MOBILE</button>
+                <button class="dev-tab-btn" id="devTabLandscapeBtn" onclick="switchDevPanelTab('landscape')">LANDSCAPE</button>
+            </div>
+
+            <div id="desktopTabContent">
+                <!-- The built-in "Dev Panel" group is always placed FIRST
+                     by default (its own static markup position, first
+                     child of this tab, per CLAUDE.md Section 12i) - a
+                     project's own render*Controls() calls only ever
+                     APPEND new groups after it (see this file's own
+                     top-of-file usage note step 3), so it stays first
+                     unless a user explicitly drags it elsewhere. -->
+                <div class="dev-section">
+                    <div class="dev-section-title" onclick="toggleSection(this)" data-sid="Dev Panel">▶ Dev Panel</div>
+                    <div class="dev-section-content collapsed"></div>
+                </div>
+                <!-- 2nd mandatory built-in group, same standing-scaffolding
+                     status as "Dev Panel" above (CLAUDE.md §12i-1, added
+                     2026-09-14, direct request: "any new project MUST
+                     include the Dev Panel settings group as well as the
+                     Debug Group") - holds the built-in Mouse Log feature
+                     ([JS-13c], desktop-tab-only instance) plus whatever
+                     debug toggles a project adds later. -->
+                <div class="dev-section">
+                    <div class="dev-section-title" onclick="toggleSection(this)" data-sid="Debug">▶ Debug</div>
+                    <div class="dev-section-content collapsed"></div>
+                </div>
+                <!-- 3rd mandatory built-in group, same standing-scaffolding
+                     status as "Dev Panel"/"Debug" above -- direct request
+                     2026-10-25: "Dev Panel Group is fixed as first in the
+                     list, followed by Debug, then a UI group." Holds
+                     project-wide UI/text-element settings -- see the
+                     top-of-file usage note's own "UI > Text" step for the
+                     per-text-element subgroup convention that goes inside
+                     it (buildTextElementControls(), [JS-UI]). -->
+                <div class="dev-section">
+                    <div class="dev-section-title" onclick="toggleSection(this)" data-sid="UI">▶ UI</div>
+                    <div class="dev-section-content collapsed"></div>
+                </div>
+                <!-- PROJECT: your own groups go here, or are appended by your own render*Controls() calls. -->
+            </div>
+
+            <div id="mobileTabContent" class="hidden">
+                <div class="dev-section">
+                    <div class="dev-section-title" onclick="toggleSection(this)" data-sid="Dev Panel">▶ Dev Panel</div>
+                    <div class="dev-section-content collapsed"></div>
+                </div>
+                <div class="dev-section">
+                    <div class="dev-section-title" onclick="toggleSection(this)" data-sid="Debug">▶ Debug</div>
+                    <div class="dev-section-content collapsed"></div>
+                </div>
+                <div class="dev-section">
+                    <div class="dev-section-title" onclick="toggleSection(this)" data-sid="UI">▶ UI</div>
+                    <div class="dev-section-content collapsed"></div>
+                </div>
+            </div>
+
+            <div id="landscapeTabContent" class="hidden">
+                <div class="dev-section">
+                    <div class="dev-section-title" onclick="toggleSection(this)" data-sid="Dev Panel">▶ Dev Panel</div>
+                    <div class="dev-section-content collapsed"></div>
+                </div>
+                <div class="dev-section">
+                    <div class="dev-section-title" onclick="toggleSection(this)" data-sid="Debug">▶ Debug</div>
+                    <div class="dev-section-content collapsed"></div>
+                </div>
+                <div class="dev-section">
+                    <div class="dev-section-title" onclick="toggleSection(this)" data-sid="UI">▶ UI</div>
+                    <div class="dev-section-content collapsed"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dev-panel-resize-edge edge-top" id="devPanelResizeTop"></div>
+        <div class="dev-panel-resize-edge edge-bottom" id="devPanelResizeBottom"></div>
+        <div class="dev-panel-resize-edge edge-left" id="devPanelResizeLeft"></div>
+        <div class="dev-panel-resize-edge edge-right" id="devPanelResizeRight"></div>
+        <div class="dev-panel-resize-corner corner-tl" id="devPanelResizeTL"></div>
+        <div class="dev-panel-resize-corner corner-tr" id="devPanelResizeTR"></div>
+        <div class="dev-panel-resize-corner corner-bl" id="devPanelResizeBL"></div>
+        <div class="dev-panel-resize-corner corner-br" id="devPanelResizeBR"></div>
+    </div>
+
+
 
 <script src="fonts.js"></script>
 <script>
@@ -335,7 +509,7 @@ const WN={100:'Thin',200:'Extra light',300:'Light',400:'Regular',500:'Medium',60
 const ROLES=['','Heading','Body','UI','Display','Accent','Mono / code','Logo'];
 const GROUPS=[['Sans','Sans serif style'],['Serif','Serif style'],['Slab','Slab serif'],['Monospace','Monospace'],['Expressive','Mood'],['Theme','Theme'],['Script','Script and cursive'],['Purpose','Purpose'],['Special use','Special use'],['Seasonal','Seasonal']];
 const SUBS=['latin','latin-ext','cyrillic','greek','vietnamese','arabic','hebrew','devanagari','thai','japanese','korean','chinese-simplified','chinese-traditional','bengali','tamil'];
-const PAGE=60;
+let PAGE=60;
 let F=[],byName=new Map(),shown=0,res=[],rndKey=new Map();
 const DEF={cat:[],ital:false,bold:false,vari:false,onlyList:false,extras:false,minW:1,ws:[],sub:'',lic:[],tags:[],mode:'all',q:'',pt:'',sz:40,pw:400,pItal:false,sort:'az',view:'grid',lh:1.15,ls:0,outline:false,fg:'',bg:''};
 const S=JSON.parse(JSON.stringify(DEF));
@@ -343,13 +517,60 @@ let L={lists:[],active:null};
 let TG=[]; // your tags: [{id,name,fonts:[family],updated}]
 const P={on:false,mode:'tag'};
 
-/* ---------- storage: this browser first, plus your Claude account when available ---------- */
+/* ---------- git-backed saving (Vercel functions, same mechanism as HANDO / HANDY DANDIES) ----------
+   On the deployed site every change (lists, your tags, layouts, layout groups) is committed to
+   data/app-data.json in the repo through api/app-data.js, for every visitor, dev mode or not.
+   Nothing is read from or written to browser storage while the server is reachable.
+   Browser storage is only used when there is no server at all (file:// or a plain static server). */
+const SAVE_SECRET='PkrbMti03M6xm3FEThYXa8gGW_08BOGj'; // workspace-wide shared anti-abuse token, ships in the client by design (see README)
+const DEV_MODE=location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'||new URLSearchParams(location.search).get('dev')==='1';
+const GIT={server:false,on:false,ro:false,data:null,dev:null,err:'',timer:0,first:0,busy:false,dirty:false};
+async function apiGet(url){
+  const r=await fetch(url,{cache:'no-store'});let j=null;try{j=await r.json()}catch(e){}
+  if(j&&typeof j==='object'&&'ok' in j)GIT.server=true; // the function exists, even if it errored
+  if(!r.ok||!j||!j.ok)throw new Error((j&&j.error)||('HTTP '+r.status));
+  return j;
+}
+async function apiPost(url,body){
+  const r=await fetch(url,{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','X-Dev-Panel-Secret':SAVE_SECRET},body:JSON.stringify(body)});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok||!j||!j.ok)throw new Error((j&&j.error)||('HTTP '+r.status));
+  return j;
+}
+async function gitInit(){
+  if(!/^https?:$/.test(location.protocol))return;
+  const[a,d]=await Promise.allSettled([apiGet('api/app-data'),apiGet('api/save-settings')]);
+  if(a.status==='fulfilled'){GIT.on=true;GIT.data=a.value.data}
+  else if(GIT.server){GIT.on=true;GIT.ro=true;GIT.err=a.reason.message} // server is there but the read failed: never save over git with empty data
+  if(d.status==='fulfilled')GIT.dev=d.value.settings||null;
+}
+function setSaveState(t,bad){const e=$('saveState');if(!e)return;e.textContent=t;e.classList.toggle('bad',!!bad)}
+function appDataSnapshot(){return{version:1,savedAt:new Date().toISOString(),lists:L.lists,activeList:L.active,tags:TG,layouts:LY.list,layoutFolders:LY.folders}}
+function gitSave(){
+  if(!GIT.on)return false;
+  if(GIT.ro){setSaveState('Not saved: could not load from git ('+GIT.err+'). Reload to try again.',true);return true}
+  GIT.dirty=true;setSaveState('Saving to git…');
+  clearTimeout(GIT.timer);if(!GIT.first)GIT.first=Date.now();
+  GIT.timer=setTimeout(gitFlush,Date.now()-GIT.first>8000?0:1200);
+  return true;
+}
+async function gitFlush(){
+  if(GIT.busy||!GIT.dirty)return;
+  GIT.busy=true;GIT.dirty=false;GIT.first=0;
+  try{await apiPost('api/app-data',appDataSnapshot());setSaveState(GIT.dirty?'Saving to git…':'Saved to git')}
+  catch(e){GIT.dirty=true;setSaveState('Not saved to git: '+e.message+'. Retrying…',true);setTimeout(gitFlush,6000)}
+  GIT.busy=false;if(GIT.dirty&&!GIT.timer)gitFlush();
+  if(GIT.dirty){clearTimeout(GIT.timer);GIT.timer=setTimeout(gitFlush,1200)}else GIT.timer=0;
+}
+addEventListener('beforeunload',e=>{if(GIT.on&&(GIT.dirty||GIT.busy)){e.preventDefault();e.returnValue=''}});
+
+/* ---------- browser storage: used only when there is no server (file://, static server, Claude page) ---------- */
 const LS='fontlib.lists.v1',LST='fontlib.tags.v1',LSF='fontlib.filters.v1';
 try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v&&Array.isArray(v.lists))L=v}catch(e){}
 try{const v=JSON.parse(localStorage.getItem(LST)||'null');if(Array.isArray(v))TG=v}catch(e){}
 try{Object.assign(S,JSON.parse(localStorage.getItem(LSF)||'{}'))}catch(e){}
 let db=null,uid=null;const ready={lists:false,tags:false};
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(L));localStorage.setItem(LST,JSON.stringify(TG))}catch(e){}}
+function saveLocal(){if(gitSave())return;try{localStorage.setItem(LS,JSON.stringify(L));localStorage.setItem(LST,JSON.stringify(TG))}catch(e){}}
 function saveFilters(){try{localStorage.setItem(LSF,JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)}
 function put(coll,item){if(!ready[coll])return;db.doc('data/users/'+uid+'/'+coll+'/'+item.id).set(JSON.parse(JSON.stringify(item))).catch(()=>setSync('Saved in this browser'))}
 function drop(coll,id){if(ready[coll])db.doc('data/users/'+uid+'/'+coll+'/'+id).delete().catch(()=>{})}
@@ -371,6 +592,7 @@ function sync(coll,get,set){
   },()=>setSync('Saved in this browser'));
 }
 async function connectDb(){
+  if(GIT.server){setSync(GIT.ro?'Could not load from git':'Saved to git');return}
   setSync('Saved in this browser');
   try{
     const c=window.claude;if(!c?.use)return;
@@ -693,8 +915,9 @@ function idbDo(store,fn){return new Promise((r,j)=>{if(!idb){r(null);return}try{
 const idbAll=store=>new Promise(r=>{if(!idb){r([]);return}const out=[];const c=idb.transaction(store).objectStore(store).openCursor();c.onsuccess=()=>{const k=c.result;if(k){out.push(k.value);k.continue()}else r(out)};c.onerror=()=>r(out)});
 const idbGet=(store,key)=>new Promise(r=>{if(!idb){r(null);return}const q=idb.transaction(store).objectStore(store).get(key);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)});
 let saveT=0;
-function saveLayout(){const l=LY.cur;if(!l)return;l.updated=Date.now();clearTimeout(saveT);saveT=setTimeout(()=>{idbDo('layouts',s=>s.put(JSON.parse(JSON.stringify(l)),l.id)).catch(()=>toast('Could not save in this browser'))},300);renderLib()}
-const saveFolders=()=>idbDo('meta',s=>s.put(LY.folders,'folders')).catch(()=>{});
+function persistLayout(l){if(gitSave())return;idbDo('layouts',s=>s.put(JSON.parse(JSON.stringify(l)),l.id)).catch(()=>{})}
+function saveLayout(){const l=LY.cur;if(!l)return;l.updated=Date.now();if(gitSave()){renderLib();return}clearTimeout(saveT);saveT=setTimeout(()=>{idbDo('layouts',s=>s.put(JSON.parse(JSON.stringify(l)),l.id)).catch(()=>toast('Could not save in this browser'))},300);renderLib()}
+const saveFolders=()=>{if(gitSave())return;idbDo('meta',s=>s.put(LY.folders,'folders')).catch(()=>{})};
 
 const objById=id=>LY.cur.objs.find(o=>o.id===id);
 const selObjs=()=>LY.cur?LY.cur.objs.filter(o=>LY.sel.has(o.id)):[];
@@ -738,16 +961,16 @@ $('lLib').addEventListener('click',e=>{
   const it=e.target.closest('.litem');const fo=e.target.closest('.lfold');
   if(e.target.closest('[data-fnew]')){newLayout(fo.dataset.fid);return}
   if(e.target.closest('[data-fdel]')){const b=e.target.closest('[data-fdel]');if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Sure?';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Delete'}},3000);return}
-    const fid=fo.dataset.fid;LY.folders=LY.folders.filter(f=>f.id!==fid);for(const l of LY.list)if(l.folder===fid){l.folder='';idbDo('layouts',s=>s.put(JSON.parse(JSON.stringify(l)),l.id))}saveFolders();renderLib();return}
+    const fid=fo.dataset.fid;LY.folders=LY.folders.filter(f=>f.id!==fid);for(const l of LY.list)if(l.folder===fid){l.folder='';persistLayout(l)}saveFolders();renderLib();return}
   if(!it)return;const l=LY.list.find(x=>x.id===it.dataset.lid);
   if(e.target.closest('select'))return;
   if(e.target.closest('[data-ldup]')){const c=JSON.parse(JSON.stringify(l));c.id=uidGen();c.name=l.name+' copy';c.created=c.updated=Date.now();LY.list.push(c);openLayout(c.id);saveLayout();return}
   if(e.target.closest('[data-ldel]')){const b=e.target.closest('[data-ldel]');if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Sure?';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Delete'}},3000);return}
-    LY.list=LY.list.filter(x=>x!==l);LY.hist.delete(l.id);idbDo('layouts',s=>s.delete(l.id)).catch(()=>{});if(LY.cur===l){LY.cur=null;if(LY.list.length)openLayout(LY.list[0].id);else newLayout()}renderLib();toast('Deleted '+l.name);return}
+    LY.list=LY.list.filter(x=>x!==l);LY.hist.delete(l.id);if(!gitSave())idbDo('layouts',s=>s.delete(l.id)).catch(()=>{});if(LY.cur===l){LY.cur=null;if(LY.list.length)openLayout(LY.list[0].id);else newLayout()}renderLib();toast('Deleted '+l.name);return}
   if(!LY.cur||LY.cur.id!==l.id)openLayout(l.id);
 });
 $('lLib').addEventListener('change',e=>{
-  if(e.target.matches('[data-lmove]')){const l=LY.list.find(x=>x.id===e.target.closest('.litem').dataset.lid);l.folder=e.target.value;if(l===LY.cur)saveLayout();else{idbDo('layouts',s=>s.put(JSON.parse(JSON.stringify(l)),l.id));renderLib()}}
+  if(e.target.matches('[data-lmove]')){const l=LY.list.find(x=>x.id===e.target.closest('.litem').dataset.lid);l.folder=e.target.value;if(l===LY.cur)saveLayout();else{persistLayout(l);renderLib()}}
   if(e.target.matches('[data-fname]')){const f=LY.folders.find(x=>x.id===e.target.closest('.lfold').dataset.fid);f.name=e.target.value.trim()||'Untitled group';saveFolders();renderLib()}
 });
 $('lNew').onclick=()=>newLayout();
@@ -761,7 +984,7 @@ function loadFam(fam){const f=byName.get(fam);if(!f||famLoaded.has(fam))return;f
 /* ---- rendering ---- */
 function zoomVal(){if(LY.zoom!=='fit')return+LY.zoom;const st=$('stage');const z=Math.min((st.clientWidth-60)/LY.cur.w,(st.clientHeight-60)/LY.cur.h);return Math.max(.1,Math.min(2,z))}
 function fitZoom(){if(!LY.cur)return;const z=zoomVal();const p=$('paper');p.style.transform=`scale(${z})`;$('pwrap').style.width=LY.cur.w*z+'px';$('pwrap').style.height=LY.cur.h*z+'px'}
-function imgUrl(o){let u=LY.urls.get(o.src);if(u)return u;idbGet('images',o.src).then(b=>{if(!b)return;LY.urls.set(o.src,URL.createObjectURL(b));const el=$('paper').querySelector(`[data-id="${o.id}"] img`);if(el)el.src=LY.urls.get(o.src)});return''}
+function imgUrl(o){let u=LY.urls.get(o.src);if(u)return u;if(GIT.server)return'api/images?id='+encodeURIComponent(o.src);idbGet('images',o.src).then(b=>{if(!b)return;LY.urls.set(o.src,URL.createObjectURL(b));const el=$('paper').querySelector(`[data-id="${o.id}"] img`);if(el)el.src=LY.urls.get(o.src)});return''}
 function objHTML(o){
   const s=LY.sel.has(o.id);const st=`left:${o.x}px;top:${o.y}px;width:${o.w}px;${o.type==='image'?`height:${o.h}px;`:''}opacity:${o.opacity}`;
   const inner=o.type==='image'?`<img alt="" src="${esc(imgUrl(o))}">`:
@@ -892,11 +1115,30 @@ function addText(x,y,edit,extra){
 $('lAddText').onclick=()=>addText(40+Math.random()*40,40+Math.random()*40,true);
 
 /* ---- images: paste, drop, pick ---- */
+// Vercel caps a request body at about 4.5 MB, so images are re-encoded (WebP, else JPEG)
+// and scaled down until the base64 upload fits.
+async function shrinkImage(blob){
+  const bmp=await createImageBitmap(blob);let max=Math.min(2600,Math.max(bmp.width,bmp.height)),q=.9;
+  for(let i=0;i<8;i++){
+    const k=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    let out=await new Promise(r=>c.toBlob(r,'image/webp',q));if(!out||out.type!=='image/webp')out=await new Promise(r=>c.toBlob(r,'image/jpeg',q));
+    const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(out)});
+    if(b64.length<4.2e6)return{blob:out,b64,ext:out.type==='image/webp'?'webp':'jpg'};
+    max=Math.round(max*.8);q=Math.max(.6,q-.08);
+  }
+  throw new Error('image is too large even after shrinking');
+}
 async function addImage(blob){
   if(!blob||!/^image\//.test(blob.type))return;
   if(blob.size>15e6){toast('That image is over 15 MB, too big to keep');return}
-  const id='img-'+uidGen();
-  try{await idbDo('images',s=>s.put(blob,id))}catch(e){toast('Could not store the image in this browser')}
+  let id='img-'+uidGen().replace(/[^a-z0-9]/g,'');
+  if(GIT.server){
+    if(GIT.ro){toast('Not saved: could not load from git. Reload to try again.');return}
+    toast('Uploading image to git…');
+    try{const sm=await shrinkImage(blob);blob=sm.blob;id+='.'+sm.ext;await apiPost('api/images',{id,data:sm.b64})}
+    catch(e){toast('Image not saved to git: '+e.message);return}
+  }else{try{await idbDo('images',s=>s.put(blob,id))}catch(e){toast('Could not store the image in this browser')}}
   const url=URL.createObjectURL(blob);LY.urls.set(id,url);
   const im=new Image();im.src=url;await im.decode().catch(()=>{});
   const nw=im.naturalWidth||400,nh=im.naturalHeight||300;const k=Math.min(1,(LY.cur.w*.8)/nw,(LY.cur.h*.8)/nh);
@@ -1018,10 +1260,11 @@ async function showMode(m){
 }
 let lInit=null;
 function initLayouts(){return lInit||(lInit=(async()=>{
-  idb=await idbOpen();$('lStore').textContent=idb?'Saved in this browser':'Not saved: storage is blocked here';
+  if(GIT.server){$('lStore').textContent=GIT.ro?'Could not load from git':'Saved to git'}
+  else{idb=await idbOpen();$('lStore').textContent=idb?'Saved in this browser':'Not saved: storage is blocked here'}
   $('lZoom').value='fit';
   const dl=document.createElement('datalist');dl.id='allFonts';dl.innerHTML=F.map(f=>`<option value="${esc(f.f)}">`).join('');document.body.appendChild(dl);
-  LY.list=(await idbAll('layouts')).filter(l=>l&&l.id&&Array.isArray(l.objs));LY.folders=(await idbGet('meta','folders'))||[];
+  if(!GIT.server){LY.list=(await idbAll('layouts')).filter(l=>l&&l.id&&Array.isArray(l.objs));LY.folders=(await idbGet('meta','folders'))||[]}
   let last=null;try{last=localStorage.getItem('fontlib.layout.cur')}catch(e){}
   if(LY.list.length)openLayout(LY.list.find(l=>l.id===last)?.id||LY.list.sort((a,b)=>b.updated-a.updated)[0].id);else newLayout();
 })())}
@@ -1029,15 +1272,103 @@ $('tabFonts').onclick=()=>showMode('fonts');$('tabLayouts').onclick=()=>showMode
 addEventListener('hashchange',()=>showMode(location.hash==='#layouts'?'layouts':'fonts'));
 window.tryInLayout=async fam=>{await showMode('layouts');const p={x:60,y:60+LY.cur.objs.length*12%300};addText(p.x,p.y,false,{text:fam,font:fam,size:48});toast('Added '+fam+' to '+LY.cur.name)};
 
+/* ================= DEV MODE (?dev=1) =================
+   The dev panel is the workspace template (devpanel/devpanel.js, vendored from
+   J:\CLAUDE\PROJECTS\.claude\TEMPLATE_DEV_PANEL.html), loaded only in dev mode
+   (localhost, file:// or ?dev=1). Its 💾 Save commits data/dev-panel-settings.json
+   through api/save-settings.js. Every visitor gets the saved settings applied by
+   applyDevValues() below, without loading the panel itself. */
+const DEVV={}; // control id -> value (desktop values)
+const FX_COLORS=[['colorFxBg','--bg','Background'],['colorFxPanel','--panel','Panels'],['colorFxCard','--card','Cards'],['colorFxLine','--line','Lines'],['colorFxInk','--ink','Text'],['colorFxMute','--mute','Muted text'],['colorFxAccent','--sky','Accent'],['colorFxHighlight','--pink','Highlight']];
+const FX_TEXT=[['Header Title','header h1',300],['Header Subtitle','#sub',400],['Font Card Name','.card .nm',600],['Font Card Details','.card .meta',400],['Section Labels','main h2, aside h2, section h2',600],['Tags','.b',400],['Filter Chips','.chip',400]];
+const txtId=(name,k,kind)=>(kind||'sliderTxt')+name.replace(/[^a-zA-Z0-9]+/g,' ').trim().split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join('')+k;
+function rgbHex(c){const m=String(c).match(/\d+(\.\d+)?/g);if(!m||m.length<3)return'#000000';return'#'+m.slice(0,3).map(x=>(+x|0).toString(16).padStart(2,'0')).join('')}
+function applyDevValues(){
+  const r=document.documentElement.style;
+  for(const[id,v]of FX_COLORS)if(DEVV[id])r.setProperty(v,DEVV[id]);
+  if(DEVV.sliderFxCardMin)r.setProperty('--cardmin',DEVV.sliderFxCardMin+'px');
+  if(DEVV.sliderFxPageSize)PAGE=Math.max(10,+DEVV.sliderFxPageSize|0);
+  const f=DEVV.selectUiTextFontFamily;if(f&&f!=='default')r.setProperty('--ui',`'${String(f).replace(/'/g,'')}',system-ui,sans-serif`);else r.removeProperty('--ui');
+  let css='';
+  for(const[name,sel,baseW]of FX_TEXT){
+    const g=k=>DEVV[txtId(name,k,'sliderTxt')]??DEVV[txtId(name,k,'checkboxTxt')]??DEVV[txtId(name,k,'colorTxt')]??DEVV[txtId(name,k,'selectTxt')];
+    if(g('FontSize')==null)continue;
+    if(g('Enabled')===false){css+=`${sel}{display:none!important}`;continue}
+    const ov=g('Overflow');
+    css+=`${sel}{font-size:${+g('FontSize')}px;color:${g('Color')};font-weight:${g('Bold')?700:baseW};font-style:${g('Italic')?'italic':'normal'};text-decoration:${g('Underline')?'underline':'none'};letter-spacing:${+g('LetterSpacing')}px;line-height:${+g('LineSpacing')};opacity:${+g('Opacity')};white-space:${g('WordWrap')===false||ov==='truncate'?'nowrap':'normal'};max-width:${+g('MaxWidth')>=2000?'none':+g('MaxWidth')+'px'};${ov==='truncate'?'overflow:hidden;text-overflow:ellipsis;':ov==='clip'?'overflow:hidden;':''}${g('OutlineEnabled')?`-webkit-text-stroke:${+g('OutlineThickness')}px ${g('OutlineColor')};`:''}}`;
+  }
+  let st=document.getElementById('fxDevStyle');if(!st){st=document.createElement('style');st.id='fxDevStyle';document.head.appendChild(st)}
+  st.textContent=css;
+}
+window.FREONTO_DEV={
+  saved:null,
+  loadSaved(){return this.saved},
+  async save(payload){
+    if(GIT.server){
+      // GET-merge-POST (template step 6b): never blindly overwrite what another tab saved.
+      const cur=await apiGet('api/save-settings').then(j=>j.settings||{});
+      const merged={...cur,...payload};if(cur.controls&&payload.controls)merged.controls={...cur.controls,...payload.controls};
+      await apiPost('api/save-settings',merged);this.saved=merged;return'git';
+    }
+    try{localStorage.setItem('devPanelSettings',JSON.stringify(payload))}catch(e){}
+    this.saved=payload;return'local';
+  },
+  ownsUndo(e){const a=document.activeElement;return!$('layoutApp').hidden&&!(a&&a.closest&&a.closest('#devPanel'))},
+  build(){
+    const tab=document.getElementById('desktopTabContent');
+    const sec=createDevGroupElement('Freonto','desktop');tab.appendChild(sec);
+    const ctrls=[...FX_COLORS.map(([id,v,label])=>({tab:'desktop',group:'Freonto',id,type:'color',label:label+':',value:rgbHex(probe(v))})),
+      {tab:'desktop',group:'Freonto',id:'sliderFxCardMin',type:'slider',label:'Card Min Width (Px):',min:200,max:600,step:10,value:300},
+      {tab:'desktop',group:'Freonto',id:'sliderFxPageSize',type:'slider',label:'Fonts Per Load:',min:20,max:200,step:10,value:PAGE}];
+    renderControlArray(ctrls,'renderFreontoControls');registerDevControlArray('FREONTO_CONTROLS',ctrls);
+    // UI > Text: one battery per distinct text element (template step 8), initialised
+    // from the element's real current look so an untouched control changes nothing.
+    for(const[name,sel]of FX_TEXT){
+      buildTextElementControls(name);
+      const el=document.querySelector(sel.split(',')[0]);if(!el)continue;const c=getComputedStyle(el);
+      const lh=parseFloat(c.lineHeight),fs=parseFloat(c.fontSize);
+      const set=(k,kind,v)=>{const i=document.getElementById(txtId(name,k,kind));if(!i)return;if(i.type==='checkbox')i.checked=!!v;else i.value=v};
+      set('FontSize','sliderTxt',Math.round(fs));set('Color','colorTxt',rgbHex(c.color));set('Bold','checkboxTxt',+c.fontWeight>=700);set('Italic','checkboxTxt',c.fontStyle==='italic');
+      set('Underline','checkboxTxt',c.textDecorationLine.includes('underline'));set('LetterSpacing','sliderTxt',parseFloat(c.letterSpacing)||0);set('LineSpacing','sliderTxt',isFinite(lh)?+(lh/fs).toFixed(2):1.2);
+      set('Opacity','sliderTxt',+c.opacity);set('WordWrap','checkboxTxt',c.whiteSpace!=='nowrap');set('MaxWidth','sliderTxt',c.maxWidth==='none'?2000:parseFloat(c.maxWidth));
+    }
+    const fsel=document.getElementById('selectUiTextFontFamily');
+    if(fsel&&!fsel.querySelector('option[value="default"]')){const o=document.createElement('option');o.value='default';o.textContent='Hanken Grotesk (default)';fsel.prepend(o);fsel.value='default'}
+    const isMine=id=>id&&(DEVV.hasOwnProperty(id)||/^(colorFx|sliderFx|selectUiTextFontFamily)/.test(id)||FX_TEXT.some(([n])=>id.includes('Txt'+txtId(n,'','').replace(/^sliderTxt/,''))));
+    const onAny=e=>{const t=e.target;if(!t||!t.id||!isMine(t.id))return;DEVV[t.id]=t.type==='checkbox'?t.checked:(t.type==='range'||t.type==='number')?parseFloat(t.value):t.value;applyDevValues();if(t.id==='sliderFxPageSize'&&$('grid'))apply()};
+    document.getElementById('devPanel').addEventListener('input',onAny);document.getElementById('devPanel').addEventListener('change',onAny);
+  },
+};
+function probe(v){const d=document.createElement('div');d.style.color=`var(${v})`;document.body.appendChild(d);const c=getComputedStyle(d).color;d.remove();return c}
+function devInit(){
+  let saved=GIT.dev;
+  if(!GIT.server){try{saved=JSON.parse(localStorage.getItem('devPanelSettings')||'null')}catch(e){}}
+  window.FREONTO_DEV.saved=saved;
+  if(saved&&saved.controls){Object.assign(DEVV,saved.controls);applyDevValues()}
+  if(!DEV_MODE)return;
+  const s=document.createElement('script');s.src='devpanel/devpanel.js';
+  s.onerror=()=>toast('Dev panel failed to load');document.body.appendChild(s);
+}
+
 /* ---------- boot ---------- */
 function start(saved){
   if(saved&&typeof saved==='object'&&saved.sort)Object.assign(S,saved);
   for(const k in DEF)if(Array.isArray(DEF[k])&&!Array.isArray(S[k]))S[k]=[];
-  (window.FONTS?Promise.resolve(window.FONTS):fetch('fonts.json').then(r=>r.json())).then(d=>{
+  Promise.all([window.FONTS?Promise.resolve(window.FONTS):fetch('fonts.json').then(r=>r.json()),gitInit()]).then(async([d])=>{
+    if(GIT.on){
+      const g=GIT.data;
+      if(!g&&!GIT.ro){ // first run on this repo: carry over anything this browser already had, once
+        const idbLay=await idbOpen().then(db=>{idb=db;return idbAll('layouts')}).catch(()=>[]);idb=null;
+        L={lists:L.lists||[],active:L.active||null};LY.list=(idbLay||[]).filter(l=>l&&l.id&&Array.isArray(l.objs)&&!l.objs.some(o=>o.type==='image'));
+        if(L.lists.length||TG.length||LY.list.length)gitSave();
+      }else{L={lists:(g&&g.lists)||[],active:(g&&g.activeList)||null};TG=(g&&g.tags)||[];LY.list=(g&&g.layouts)||[];LY.folders=(g&&g.layoutFolders)||[]}
+      if(!L.lists.find(l=>l.id===L.active))L.active=L.lists[0]?.id||null;
+      setSaveState(GIT.ro?'Could not load from git: '+GIT.err:'Saved to git',GIT.ro);
+    }else setSaveState(location.protocol==='file:'?'Saved in this browser (no server)':'Saved in this browser');
     F=d;F.forEach(f=>{byName.set(f.f,f);rndKey.set(f.f,Math.random())});
     const core=F.filter(f=>!f.x).length;
     $('sub').textContent=`${core.toLocaleString()} hand-picked everyday fonts plus ${(F.length-core).toLocaleString()} extras, every one licensed for commercial use (SIL OFL, Apache 2.0 or Ubuntu Font Licence).`;
-    buildFilters();tagsChanged();renderLists();apply();moreObs.observe($('more'));connectDb();if(location.hash==='#layouts')showMode('layouts');
+    buildFilters();tagsChanged();renderLists();apply();moreObs.observe($('more'));connectDb();devInit();if(location.hash==='#layouts')showMode('layouts');
   }).catch(()=>{$('sub').textContent='Could not load the font catalogue. Reload the page to try again.'});
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
