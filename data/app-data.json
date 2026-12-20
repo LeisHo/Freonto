@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-20T12:24:47.384Z",
+ "savedAt": "2026-12-20T12:24:49.675Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -293,10 +293,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Wix Madefor Text",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797769485466
+   "updated": 1797769488475
   },
   {
    "id": "mxvmsoom34h62",
