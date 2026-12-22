@@ -128,6 +128,23 @@ if os.path.exists(S('github.json')):
         rec['lk'] = [h for h in g['hints'] if h.startswith('Look/')]
         if add(rec): added['github'] += 1
 
+# ---------- tags read from font sites (tools/sources/site-tags.json) ----------
+# Leis (2026-12-22): fill in fonts with few or no tags from what font sites say about them.
+# 'tags': keyword matches in each font's Font Library description or its GitHub README intro.
+# 'parent': the Google font a fork is built from; the fork takes the parent's Google tags and scores.
+if os.path.exists(S('site-tags.json')):
+    ST = json.load(open(S('site-tags.json'), encoding='utf-8'))
+    BYNAME = {f['f']: f for f in F}
+    INHERIT = ('Expressive/', 'Theme/', 'Purpose/', 'Sans/', 'Serif/', 'Slab/', 'Monospace/')
+    for name, par in ST['parent'].items():
+        f, p = BYNAME.get(name), BYNAME.get(par)
+        if not f or not p: continue
+        f['t'] = f['t'] + [x for x in p['t'] if x.startswith(INHERIT) and x not in f['t']]
+        if name not in score and par in score: score[name] = score[par]
+    for name, tags in ST['tags'].items():
+        f = BYNAME.get(name)
+        if f: f['t'] = f['t'] + [x for x in tags if x not in f['t']]
+
 # ---------- derived Style tags ----------
 def sc(f, tag):
     return score.get(f['f'], {}).get(tag, 50 if tag in f['t'] else 0)

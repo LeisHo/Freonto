@@ -1,0 +1,2030 @@
+{
+"_about": "Tags read from font sites: Font Library descriptions (fontlibrary.org/api/catalogue) and the font projects' own README intros on GitHub, matched against keywords; parent = the Google font this one is a fork of (inherits its Google tags). Built 2026-12-22.",
+"tags": {
+"!CRASS ROOTS Alt": [
+"Sans/Rounded"
+],
+"!Crass Roots OFL": [
+"Theme/Stencil"
+],
+"0xProto": [
+"Expressive/Competent",
+"Purpose/Web and UI",
+"Purpose/Easy Reading"
+],
+"18th Century": [
+"Expressive/Vintage"
+],
+"5by7": [
+"Theme/Pixel"
+],
+"ANAKRON": [
+"Theme/Pixel"
+],
+"Aaram": [
+"Expressive/Calm",
+"Sans/Geometric"
+],
+"Acari Sans Neue": [
+"Sans/Grotesque"
+],
+"Acathist": [
+"Expressive/Vintage",
+"Purpose/Editorial",
+"Purpose/Web and UI"
+],
+"Acknowledgement": [
+"Slab/Clarendon"
+],
+"Acro Script": [
+"Purpose/Branding"
+],
+"AddeX": [
+"Expressive/Playful"
+],
+"Afterhours Display": [
+"Theme/Techno",
+"Purpose/Posters",
+"Purpose/Web and UI"
+],
+"Ahmi Pixel": [
+"Theme/Pixel",
+"Theme/Techno"
+],
+"AhmiCode": [
+"Purpose/Web and UI"
+],
+"AhmiPrint": [
+"Purpose/Editorial",
+"Purpose/Web and UI"
+],
+"Alanesiana": [
+"Expressive/Fancy"
+],
+"Alawonn": [
+"Purpose/Posters"
+],
+"Aldone": [
+"Sans/Geometric",
+"Sans/Rounded"
+],
+"Aldot": [
+"Expressive/Sophisticated",
+"Purpose/Posters",
+"Purpose/Editorial",
+"Purpose/Easy Reading",
+"Purpose/Branding"
+],
+"AlexiaFont": [
+"Expressive/Calm"
+],
+"Allo": [
+"Expressive/Happy",
+"Expressive/Cute"
+],
+"Amburegul": [
+"Theme/Brush"
+],
+"Amstelvar": [
+"Expressive/Vintage",
+"Serif/Old Style Garalde"
+],
+"Anarchist Mustache": [
+"Expressive/Vintage",
+"Expressive/Playful"
+],
+"Ancial": [
+"Theme/Medieval",
+"Theme/Techno"
+],
+"Andada": [
+"Purpose/Editorial"
+],
+"Anka/Coder": [
+"Theme/Techno",
+"Purpose/Web and UI",
+"Monospace/Monospace"
+],
+"Anke": [
+"Expressive/Calm",
+"Sans/Geometric"
+],
+"Annotation Mono": [
+"Expressive/Playful",
+"Expressive/Competent",
+"Purpose/Easy Reading",
+"Monospace/Monospace"
+],
+"Anomaly Mono": [
+"Expressive/Competent",
+"Purpose/Web and UI",
+"Purpose/Easy Reading",
+"Monospace/Monospace"
+],
+"Anvers": [
+"Purpose/Easy Reading",
+"Serif/Old Style Garalde"
+],
+"Arboryx": [
+"Expressive/Sophisticated",
+"Purpose/Web and UI"
+],
+"Arboryx Mono": [
+"Expressive/Sophisticated",
+"Purpose/Web and UI"
+],
+"Archicoco": [
+"Theme/Stencil"
+],
+"Arco Perpetuo": [
+"Purpose/Posters",
+"Purpose/Web and UI",
+"Sans/Rounded"
+],
+"Argentum Sans": [
+"Sans/Geometric"
+],
+"Arima Koshi": [
+"Purpose/Posters"
+],
+"Aurethalen": [
+"Expressive/Fancy",
+"Purpose/Posters"
+],
+"Avara": [
+"Serif/Transitional"
+],
+"Avería GWF": [
+"Purpose/Web and UI"
+],
+"Avería Serif GWF": [
+"Purpose/Web and UI"
+],
+"Avrile Sans UI": [
+"Purpose/Web and UI"
+],
+"Avrile Serif": [
+"Expressive/Vintage",
+"Serif/Old Style Garalde"
+],
+"BStyle": [
+"Expressive/Vintage"
+],
+"Bailleul": [
+"Serif/Didone"
+],
+"BaoCanMou HuiTing": [
+"Purpose/Posters"
+],
+"Baralikto": [
+"Purpose/Posters",
+"Sans/Grotesque"
+],
+"Baukunst Wien": [
+"Purpose/Posters"
+],
+"Beam Gothic": [
+"Purpose/Posters"
+],
+"Beams": [
+"Theme/Techno",
+"Expressive/Futuristic",
+"Expressive/Loud",
+"Purpose/Posters"
+],
+"Bedford": [
+"Theme/Inline",
+"Purpose/Posters",
+"Purpose/Web and UI"
+],
+"Bedstead": [
+"Theme/Pixel",
+"Theme/Techno"
+],
+"Beon": [
+"Expressive/Futuristic"
+],
+"Beorc Gothic": [
+"Theme/Medieval"
+],
+"BeowulfOT": [
+"Theme/Medieval"
+],
+"Better EB Garamond": [
+"Serif/Old Style Garalde"
+],
+"Beuron": [
+"Expressive/Vintage",
+"Expressive/Fancy",
+"Purpose/Posters"
+],
+"Bit Bit": [
+"Theme/Pixel",
+"Expressive/Vintage",
+"Purpose/Posters"
+],
+"Blackletter Hand": [
+"Theme/Blackletter"
+],
+"BloklinksAngular": [
+"Theme/Techno",
+"Expressive/Futuristic"
+],
+"Blue Highway": [
+"Expressive/Competent"
+],
+"Boeticher": [
+"Expressive/Fancy",
+"Expressive/Happy"
+],
+"Bolshevik": [
+"Expressive/Vintage",
+"Expressive/Loud",
+"Purpose/Posters"
+],
+"BoonJot": [
+"Expressive/Playful"
+],
+"Brass Mono": [
+"Expressive/Vintage",
+"Monospace/Monospace"
+],
+"Brass Mono Code": [
+"Expressive/Vintage",
+"Monospace/Monospace"
+],
+"Brassia": [
+"Theme/Art Nouveau",
+"Purpose/Posters"
+],
+"Brimmer": [
+"Expressive/Vintage",
+"Purpose/Editorial",
+"Serif/Transitional"
+],
+"Brisa Sans": [
+"Sans/Humanist"
+],
+"Brivido": [
+"Expressive/Fancy",
+"Expressive/Loud",
+"Purpose/Posters",
+"Purpose/Branding"
+],
+"Broadaxe Revolution": [
+"Expressive/Vintage",
+"Expressive/Sophisticated"
+],
+"Brush Lettering One": [
+"Theme/Brush"
+],
+"Bubble Sans": [
+"Expressive/Playful",
+"Expressive/Calm"
+],
+"Bukvotron": [
+"Theme/Techno",
+"Expressive/Futuristic",
+"Purpose/Posters"
+],
+"Bury Caps": [
+"Theme/Medieval",
+"Expressive/Playful",
+"Expressive/Sophisticated",
+"Expressive/Fancy",
+"Purpose/Posters"
+],
+"Cactron": [
+"Expressive/Futuristic"
+],
+"Caledo": [
+"Purpose/Posters"
+],
+"Cali Display": [
+"Expressive/Fancy",
+"Expressive/Loud",
+"Purpose/Posters",
+"Purpose/Branding",
+"Sans/Rounded"
+],
+"California Gothic": [
+"Sans/Grotesque"
+],
+"Canada1500": [
+"Purpose/Branding"
+],
+"Capitalis Minimalis": [
+"Expressive/Calm"
+],
+"Caslon OS": [
+"Serif/Old Style Garalde"
+],
+"Cathisma": [
+"Expressive/Vintage",
+"Expressive/Fancy",
+"Purpose/Editorial",
+"Purpose/Web and UI"
+],
+"Celtica": [
+"Theme/Medieval"
+],
+"Cerne": [
+"Theme/Medieval"
+],
+"Certege italic": [
+"Expressive/Competent"
+],
+"Chaumont": [
+"Expressive/Loud",
+"Purpose/Posters"
+],
+"ChicagoFLF": [
+"Expressive/Calm",
+"Expressive/Business"
+],
+"Classica": [
+"Sans/Grotesque",
+"Sans/Rounded"
+],
+"Clayborn": [
+"Theme/Distressed",
+"Expressive/Loud",
+"Expressive/Rugged",
+"Purpose/Posters"
+],
+"Clear Sans": [
+"Expressive/Sophisticated",
+"Expressive/Competent",
+"Purpose/Easy Reading"
+],
+"Clickuper": [
+"Purpose/Posters"
+],
+"Clip Break Grid": [
+"Purpose/Posters"
+],
+"Coaster Sans": [
+"Purpose/Posters"
+],
+"Coddy Round": [
+"Purpose/Posters",
+"Purpose/Branding",
+"Sans/Rounded"
+],
+"Code New Roman": [
+"Expressive/Competent",
+"Purpose/Web and UI",
+"Monospace/Monospace"
+],
+"Coelacanth": [
+"Expressive/Business",
+"Purpose/Editorial"
+],
+"Coleo Studio MS33558": [
+"Expressive/Competent"
+],
+"Combat": [
+"Expressive/Vintage"
+],
+"Comic Mono": [
+"Expressive/Playful",
+"Monospace/Monospace"
+],
+"Comili": [
+"Expressive/Playful"
+],
+"Commit Mono": [
+"Expressive/Calm",
+"Purpose/Web and UI"
+],
+"CompHand": [
+"Expressive/Playful"
+],
+"Comprehension": [
+"Purpose/Posters",
+"Purpose/Editorial"
+],
+"Concrete": [
+"Theme/Techno",
+"Expressive/Futuristic"
+],
+"CondenBitmap": [
+"Theme/Pixel"
+],
+"Condescend": [
+"Expressive/Calm",
+"Serif/Old Style Garalde"
+],
+"Connection": [
+"Theme/Pixel"
+],
+"ConsolaMono": [
+"Monospace/Monospace"
+],
+"Constructium": [
+"Purpose/Web and UI"
+],
+"Cooper*": [
+"Theme/Art Nouveau",
+"Expressive/Vintage"
+],
+"CostaRica": [
+"Expressive/Loud"
+],
+"Cotham": [
+"Sans/Grotesque"
+],
+"Courier Code": [
+"Expressive/Vintage",
+"Expressive/Competent",
+"Purpose/Web and UI"
+],
+"Courier Prime Code": [
+"Expressive/Competent",
+"Purpose/Web and UI"
+],
+"Courneuf": [
+"Theme/Pixel"
+],
+"Courrrrier": [
+"Expressive/Artistic",
+"Monospace/Monospace"
+],
+"Crosterian": [
+"Theme/Tuscan",
+"Slab/Geometric"
+],
+"Crusoe Text": [
+"Expressive/Happy",
+"Sans/Humanist"
+],
+"Crusted Cheese": [
+"Purpose/Posters"
+],
+"Cubellan": [
+"Theme/Techno",
+"Expressive/Futuristic",
+"Sans/Rounded"
+],
+"Cyanotype": [
+"Expressive/Vintage",
+"Expressive/Competent"
+],
+"D-DIN": [
+"Expressive/Competent",
+"Expressive/Business"
+],
+"D2Coding": [
+"Expressive/Competent",
+"Purpose/Web and UI",
+"Purpose/Easy Reading"
+],
+"D2Coding ligature": [
+"Expressive/Competent",
+"Purpose/Web and UI",
+"Purpose/Easy Reading"
+],
+"DECOVAR": [
+"Expressive/Fancy"
+],
+"DINDOT": [
+"Expressive/Competent",
+"Sans/Rounded"
+],
+"DINish": [
+"Expressive/Competent",
+"Purpose/Editorial"
+],
+"DINish Condensed": [
+"Expressive/Competent",
+"Purpose/Editorial"
+],
+"DINish Expanded": [
+"Expressive/Competent",
+"Purpose/Editorial"
+],
+"DN Titling": [
+"Expressive/Vintage",
+"Expressive/Fancy",
+"Expressive/Loud",
+"Purpose/Posters"
+],
+"Darn Display": [
+"Purpose/Posters"
+],
+"Darn Text": [
+"Purpose/Posters"
+],
+"Dashley": [
+"Expressive/Sophisticated"
+],
+"Dataface": [
+"Theme/Distressed"
+],
+"Daubenton": [
+"Expressive/Vintage"
+],
+"Dauphine": [
+"Expressive/Vintage"
+],
+"DeGerm LoCase": [
+"Expressive/Vintage"
+],
+"Decalotype": [
+"Expressive/Rugged"
+],
+"Deftone Stylus": [
+"Expressive/Vintage"
+],
+"Dehuti": [
+"Expressive/Vintage",
+"Expressive/Calm",
+"Serif/Old Style Garalde"
+],
+"Departure Mono": [
+"Theme/Pixel",
+"Theme/Techno",
+"Expressive/Futuristic",
+"Purpose/Web and UI",
+"Monospace/Monospace"
+],
+"Destroya": [
+"Theme/Distressed",
+"Purpose/Posters"
+],
+"Devadot": [
+"Theme/Pixel",
+"Theme/Techno",
+"Expressive/Playful"
+],
+"Devanagari Pixel": [
+"Theme/Pixel"
+],
+"Diggity": [
+"Expressive/Playful"
+],
+"Dodgy Ultra": [
+"Expressive/Loud"
+],
+"Dogica": [
+"Theme/Pixel",
+"Monospace/Monospace"
+],
+"DotMatrix Sans": [
+"Theme/Pixel",
+"Purpose/Web and UI"
+],
+"Draughtsman A": [
+"Theme/Techno",
+"Expressive/Competent"
+],
+"Dream Orphans": [
+"Sans/Humanist"
+],
+"DrukaatieBurti": [
+"Expressive/Competent"
+],
+"ET Book": [
+"Purpose/Editorial"
+],
+"Eadui": [
+"Theme/Medieval"
+],
+"EasyType Focus": [
+"Expressive/Calm",
+"Purpose/Easy Reading"
+],
+"EasyType Sans": [
+"Expressive/Calm",
+"Purpose/Easy Reading"
+],
+"EasyType Steady": [
+"Expressive/Calm",
+"Purpose/Easy Reading"
+],
+"Echotopia": [
+"Expressive/Vintage"
+],
+"Effects Eighty": [
+"Theme/Pixel",
+"Expressive/Vintage"
+],
+"Effloresce": [
+"Theme/Distressed",
+"Expressive/Vintage"
+],
+"Elaine Sans": [
+"Sans/Grotesque"
+],
+"Eleko": [
+"Theme/Brush",
+"Purpose/Posters"
+],
+"Elemenz Initials": [
+"Expressive/Competent"
+],
+"Engineer Hand": [
+"Expressive/Vintage",
+"Expressive/Competent"
+],
+"EptKazoo": [
+"Expressive/Playful"
+],
+"Eudoxus Sans": [
+"Sans/Geometric"
+],
+"Eunomia": [
+"Purpose/Posters"
+],
+"FProject": [
+"Sans/Geometric"
+],
+"Fabrik": [
+"Expressive/Vintage",
+"Expressive/Competent",
+"Sans/Grotesque"
+],
+"Fairfax HD": [
+"Theme/Techno",
+"Purpose/Web and UI",
+"Monospace/Monospace"
+],
+"Fantasque Sans Mono": [
+"Expressive/Playful",
+"Purpose/Web and UI"
+],
+"Fanwood": [
+"Purpose/Easy Reading"
+],
+"Fengardo Neue": [
+"Expressive/Competent"
+],
+"Ferrum": [
+"Purpose/Branding"
+],
+"FifteenTwenty": [
+"Monospace/Monospace"
+],
+"Fis": [
+"Purpose/Web and UI"
+],
+"Fjellrune": [
+"Purpose/Posters",
+"Purpose/Web and UI"
+],
+"Flamingo": [
+"Theme/Pixel"
+],
+"Fluma": [
+"Expressive/Happy",
+"Purpose/Posters",
+"Sans/Rounded"
+],
+"For Drawing Titles": [
+"Purpose/Posters"
+],
+"Four by Four": [
+"Purpose/Posters",
+"Sans/Geometric"
+],
+"Four by Four Roughsawn": [
+"Purpose/Posters",
+"Sans/Geometric"
+],
+"Franko and Franco": [
+"Expressive/Calm"
+],
+"Frigg Café": [
+"Purpose/Posters"
+],
+"Funtype": [
+"Expressive/Playful"
+],
+"Fusion Pixel 10px Monospaced JP": [
+"Monospace/Monospace"
+],
+"Fusion Pixel 10px Monospaced KR": [
+"Monospace/Monospace"
+],
+"Fusion Pixel 10px Monospaced SC": [
+"Monospace/Monospace"
+],
+"Fusion Pixel 10px Monospaced TC": [
+"Monospace/Monospace"
+],
+"Fusion Pixel 12px Monospaced JP": [
+"Monospace/Monospace"
+],
+"Fusion Pixel 12px Monospaced KR": [
+"Monospace/Monospace"
+],
+"Fusion Pixel 12px Monospaced SC": [
+"Monospace/Monospace"
+],
+"Fusion Pixel 12px Monospaced TC": [
+"Monospace/Monospace"
+],
+"Fusion Pixel 8px Monospaced JP": [
+"Monospace/Monospace"
+],
+"Fusion Pixel 8px Monospaced KR": [
+"Monospace/Monospace"
+],
+"Fusion Pixel 8px Monospaced SC": [
+"Monospace/Monospace"
+],
+"Fusion Pixel 8px Monospaced TC": [
+"Monospace/Monospace"
+],
+"Futura Renner": [
+"Expressive/Competent",
+"Sans/Geometric"
+],
+"Fyodor": [
+"Expressive/Vintage",
+"Purpose/Posters",
+"Sans/Geometric"
+],
+"GOSTRUS": [
+"Expressive/Competent",
+"Sans/Geometric"
+],
+"Galmuri11": [
+"Theme/Pixel"
+],
+"Galmuri14": [
+"Theme/Pixel"
+],
+"Galmuri7": [
+"Theme/Pixel"
+],
+"Galmuri9": [
+"Theme/Pixel"
+],
+"GalmuriMono11": [
+"Theme/Pixel"
+],
+"GalmuriMono7": [
+"Theme/Pixel"
+],
+"GalmuriMono9": [
+"Theme/Pixel"
+],
+"Gatura": [
+"Purpose/Posters",
+"Sans/Geometric",
+"Serif/Old Style Garalde"
+],
+"Gauge": [
+"Sans/Geometric"
+],
+"Geist Serif": [
+"Expressive/Competent",
+"Purpose/Posters",
+"Purpose/Easy Reading",
+"Purpose/Branding"
+],
+"Genaminto": [
+"Theme/Techno",
+"Expressive/Futuristic",
+"Expressive/Sophisticated",
+"Purpose/Posters",
+"Purpose/Branding"
+],
+"Genome": [
+"Expressive/Calm",
+"Purpose/Web and UI",
+"Purpose/Easy Reading"
+],
+"Glacial Indifference": [
+"Expressive/Loud",
+"Purpose/Posters",
+"Sans/Geometric"
+],
+"Gnomus Clay": [
+"Purpose/Posters",
+"Purpose/Branding",
+"Sans/Rounded"
+],
+"Gnomus Clay Relief": [
+"Purpose/Posters",
+"Purpose/Branding",
+"Sans/Rounded"
+],
+"Goeist": [
+"Expressive/Happy",
+"Purpose/Web and UI",
+"Sans/Rounded"
+],
+"Goeist Mono": [
+"Expressive/Happy",
+"Purpose/Web and UI",
+"Sans/Rounded",
+"Monospace/Monospace"
+],
+"Goodfish": [
+"Slab/Geometric"
+],
+"Gowa": [
+"Theme/Techno",
+"Expressive/Futuristic"
+],
+"Grabstein Grotesk": [
+"Expressive/Vintage",
+"Sans/Grotesque"
+],
+"Grammatika": [
+"Expressive/Rugged"
+],
+"Grana Padano": [
+"Expressive/Rugged"
+],
+"Grotesque Bourgeoisie": [
+"Expressive/Vintage",
+"Expressive/Business"
+],
+"Grupo3": [
+"Expressive/Business"
+],
+"Gudariak": [
+"Expressive/Vintage",
+"Expressive/Loud",
+"Purpose/Posters"
+],
+"Générale Mono": [
+"Expressive/Artistic",
+"Monospace/Monospace"
+],
+"Générale Station": [
+"Purpose/Branding"
+],
+"HK Grotesk": [
+"Expressive/Happy",
+"Sans/Grotesque"
+],
+"HK Venetian": [
+"Expressive/Vintage",
+"Serif/Old Style Garalde"
+],
+"Hack": [
+"Purpose/Web and UI"
+],
+"Hanken": [
+"Sans/Geometric",
+"Sans/Rounded"
+],
+"Happy Times": [
+"Expressive/Happy",
+"Expressive/Calm"
+],
+"Hasklig": [
+"Purpose/Web and UI",
+"Purpose/Easy Reading"
+],
+"Hebdomadal": [
+"Purpose/Posters"
+],
+"Heblock": [
+"Expressive/Calm",
+"Purpose/Posters",
+"Purpose/Editorial",
+"Sans/Geometric"
+],
+"Heldenlied Minuskel": [
+"Theme/Medieval",
+"Purpose/Posters",
+"Purpose/Editorial",
+"Purpose/Branding"
+],
+"Hemingway": [
+"Expressive/Fancy",
+"Sans/Geometric"
+],
+"Hermeneus": [
+"Purpose/Posters"
+],
+"Hhenum": [
+"Expressive/Competent"
+],
+"Hi.": [
+"Expressive/Futuristic",
+"Purpose/Branding"
+],
+"HiLo-Deco": [
+"Theme/Art Deco",
+"Expressive/Calm"
+],
+"Hjet": [
+"Expressive/Competent",
+"Purpose/Posters"
+],
+"Honoria": [
+"Theme/Art Deco",
+"Expressive/Vintage",
+"Expressive/Fancy",
+"Serif/Old Style Garalde"
+],
+"IBM Plex Math": [
+"Expressive/Business"
+],
+"IBM Plex Sans SC": [
+"Expressive/Business"
+],
+"IBM Plex Sans TC": [
+"Expressive/Business"
+],
+"Igne": [
+"Theme/Pixel",
+"Expressive/Vintage"
+],
+"Indiction": [
+"Expressive/Vintage",
+"Expressive/Fancy",
+"Purpose/Editorial",
+"Purpose/Web and UI"
+],
+"Interval": [
+"Monospace/Monospace"
+],
+"Iosevka": [
+"Monospace/Monospace"
+],
+"Iosevka Aile": [
+"Monospace/Monospace"
+],
+"Iosevka Curly": [
+"Monospace/Monospace"
+],
+"Iosevka Curly Slab": [
+"Monospace/Monospace"
+],
+"Iosevka Etoile": [
+"Monospace/Monospace"
+],
+"Ioskeley Mono": [
+"Purpose/Web and UI",
+"Sans/Geometric"
+],
+"Irradiant": [
+"Purpose/Editorial"
+],
+"Isserley": [
+"Serif/Didone"
+],
+"J.M. Nexus Grotesque": [
+"Expressive/Loud",
+"Purpose/Posters",
+"Purpose/Branding",
+"Sans/Grotesque"
+],
+"Jellee Typeface": [
+"Expressive/Happy",
+"Expressive/Loud",
+"Purpose/Posters",
+"Sans/Rounded"
+],
+"Joscelyn": [
+"Theme/Medieval",
+"Expressive/Sophisticated"
+],
+"Journal 74": [
+"Purpose/Posters"
+],
+"JuliaMono": [
+"Purpose/Web and UI",
+"Monospace/Monospace"
+],
+"Justus": [
+"Serif/Didone"
+],
+"KJV1611": [
+"Expressive/Vintage"
+],
+"KM Standard TT": [
+"Theme/Stencil",
+"Expressive/Competent"
+],
+"Kabartma": [
+"Sans/Rounded"
+],
+"Kabartma Serit": [
+"Sans/Rounded"
+],
+"Kakao Big Sans": [
+"Purpose/Editorial",
+"Purpose/Easy Reading"
+],
+"Kakao Small Sans": [
+"Purpose/Editorial",
+"Purpose/Easy Reading"
+],
+"Kalem Kesik": [
+"Purpose/Posters"
+],
+"Kalem Kontrast": [
+"Purpose/Posters"
+],
+"Kalem Lokum": [
+"Purpose/Posters"
+],
+"Kalem Serit": [
+"Purpose/Posters"
+],
+"Kalmunt": [
+"Purpose/Posters"
+],
+"Kame Poster": [
+"Purpose/Posters",
+"Purpose/Easy Reading"
+],
+"Kamillo Grotesk": [
+"Sans/Grotesque"
+],
+"Kamphaeng": [
+"Theme/Stencil",
+"Expressive/Loud",
+"Purpose/Posters"
+],
+"Kariye": [
+"Theme/Pixel"
+],
+"Karla Bold Stencil": [
+"Theme/Stencil"
+],
+"Karmilla": [
+"Sans/Grotesque"
+],
+"Karumbi": [
+"Purpose/Web and UI"
+],
+"Kecal": [
+"Expressive/Happy",
+"Purpose/Posters",
+"Purpose/Editorial"
+],
+"Keypunch029": [
+"Theme/Pixel",
+"Expressive/Vintage"
+],
+"Kibernetyk Mono": [
+"Theme/Techno",
+"Purpose/Web and UI",
+"Sans/Geometric",
+"Monospace/Monospace"
+],
+"Kinto Sans": [
+"Purpose/Web and UI"
+],
+"Klem Country": [
+"Purpose/Posters"
+],
+"Klem Country Rough": [
+"Purpose/Posters"
+],
+"Kolar": [
+"Expressive/Vintage",
+"Purpose/Editorial"
+],
+"Krama Brahmi": [
+"Sans/Geometric"
+],
+"Kuhmard": [
+"Purpose/Posters",
+"Purpose/Branding"
+],
+"Kytoon One": [
+"Purpose/Posters",
+"Sans/Rounded"
+],
+"L'Internationale": [
+"Expressive/Vintage",
+"Expressive/Fancy"
+],
+"LCD": [
+"Theme/Pixel"
+],
+"LCT Mogi": [
+"Purpose/Posters",
+"Purpose/Branding"
+],
+"LCT-Ciburial": [
+"Expressive/Competent"
+],
+"La Calle": [
+"Expressive/Artistic",
+"Purpose/Posters",
+"Purpose/Web and UI"
+],
+"LandUI Pro": [
+"Purpose/Web and UI"
+],
+"Lavasciuga": [
+"Expressive/Vintage",
+"Expressive/Competent",
+"Expressive/Calm",
+"Sans/Rounded"
+],
+"Laverick": [
+"Slab/Geometric"
+],
+"Lavoir": [
+"Expressive/Vintage",
+"Serif/Old Style Garalde"
+],
+"Lextrall": [
+"Expressive/Vintage",
+"Serif/Old Style Garalde"
+],
+"Libron": [
+"Expressive/Calm"
+],
+"Lightshadow": [
+"Theme/Shaded",
+"Expressive/Calm"
+],
+"Lingua Franca": [
+"Purpose/Web and UI"
+],
+"Lment": [
+"Theme/Inline",
+"Expressive/Artistic"
+],
+"Loci": [
+"Purpose/Posters"
+],
+"Logisoso": [
+"Purpose/Branding",
+"Sans/Rounded"
+],
+"LongZhuTi": [
+"Purpose/Branding"
+],
+"Love Me Chain Mono": [
+"Monospace/Monospace"
+],
+"LoveMatrix": [
+"Theme/Pixel"
+],
+"Luculent": [
+"Expressive/Competent",
+"Purpose/Web and UI",
+"Sans/Geometric",
+"Monospace/Monospace"
+],
+"Lunar Blob": [
+"Expressive/Playful",
+"Purpose/Posters",
+"Purpose/Web and UI",
+"Sans/Grotesque",
+"Sans/Rounded"
+],
+"Maple Mono": [
+"Purpose/Web and UI",
+"Monospace/Monospace"
+],
+"Marapfhont": [
+"Expressive/Vintage",
+"Purpose/Branding"
+],
+"Marjorie": [
+"Purpose/Posters",
+"Sans/Geometric"
+],
+"Matrix Sans": [
+"Theme/Pixel",
+"Expressive/Vintage"
+],
+"Mattern": [
+"Expressive/Sophisticated",
+"Purpose/Posters"
+],
+"Mckitrick": [
+"Purpose/Posters"
+],
+"Medeo Serif": [
+"Theme/Medieval",
+"Purpose/Editorial"
+],
+"Medio": [
+"Serif/Didone"
+],
+"Melissa": [
+"Expressive/Calm"
+],
+"MeloType": [
+"Purpose/Posters",
+"Sans/Geometric"
+],
+"Metropolis": [
+"Expressive/Calm",
+"Purpose/Easy Reading",
+"Sans/Geometric"
+],
+"MiTica": [
+"Purpose/Posters"
+],
+"Miracode": [
+"Purpose/Web and UI"
+],
+"Mixo": [
+"Expressive/Vintage"
+],
+"Miyuscules": [
+"Expressive/Artistic"
+],
+"Modulo": [
+"Sans/Geometric"
+],
+"Monaspace Argon": [
+"Monospace/Monospace"
+],
+"Monaspace Krypton": [
+"Monospace/Monospace"
+],
+"Monaspace Neon": [
+"Monospace/Monospace"
+],
+"Monocraft": [
+"Monospace/Monospace"
+],
+"Monoid": [
+"Purpose/Web and UI",
+"Monospace/Monospace"
+],
+"Monostain": [
+"Monospace/Monospace"
+],
+"Montchauve": [
+"Purpose/Posters"
+],
+"Mops Antiqua": [
+"Expressive/Vintage"
+],
+"Morata": [
+"Purpose/Posters"
+],
+"Moryarti Sans": [
+"Purpose/Posters",
+"Purpose/Branding",
+"Sans/Geometric"
+],
+"Mr Pixel": [
+"Theme/Pixel"
+],
+"Mrs Beasley": [
+"Expressive/Happy",
+"Purpose/Posters",
+"Sans/Rounded"
+],
+"NCR Skade": [
+"Purpose/Posters"
+],
+"Nafile": [
+"Purpose/Posters"
+],
+"Neocyr": [
+"Expressive/Fancy"
+],
+"Neomatrix Code": [
+"Purpose/Web and UI",
+"Monospace/Monospace"
+],
+"Neosfera Glitch": [
+"Theme/Distressed"
+],
+"Nerathis": [
+"Purpose/Posters"
+],
+"New Venus": [
+"Expressive/Sophisticated"
+],
+"Newell": [
+"Purpose/Web and UI"
+],
+"Neythal": [
+"Expressive/Playful",
+"Expressive/Happy"
+],
+"Nick's Font": [
+"Expressive/Vintage",
+"Slab/Clarendon"
+],
+"Nini Mono": [
+"Purpose/Web and UI",
+"Monospace/Monospace"
+],
+"Nini Sans": [
+"Purpose/Web and UI",
+"Sans/Grotesque",
+"Sans/Neo Grotesque"
+],
+"Nord-Sud": [
+"Expressive/Artistic",
+"Purpose/Posters"
+],
+"Nordica Advanced": [
+"Sans/Geometric"
+],
+"Nose Transport": [
+"Theme/Pixel"
+],
+"Now": [
+"Sans/Geometric"
+],
+"Nudles": [
+"Purpose/Posters"
+],
+"Nyanpose": [
+"Expressive/Cute",
+"Expressive/Loud",
+"Purpose/Posters"
+],
+"OSP-DIN": [
+"Expressive/Vintage",
+"Expressive/Competent"
+],
+"Oare Sans": [
+"Purpose/Branding"
+],
+"Obliquay": [
+"Expressive/Happy",
+"Purpose/Posters"
+],
+"Obuu": [
+"Purpose/Posters"
+],
+"Obvia Pixel Circle": [
+"Purpose/Posters",
+"Purpose/Editorial",
+"Purpose/Web and UI",
+"Purpose/Branding"
+],
+"Obvia Pixel Grid": [
+"Purpose/Posters",
+"Purpose/Editorial",
+"Purpose/Web and UI",
+"Purpose/Branding"
+],
+"Obvia Pixel Line": [
+"Purpose/Posters",
+"Purpose/Editorial",
+"Purpose/Web and UI",
+"Purpose/Branding"
+],
+"Obvia Pixel Square": [
+"Purpose/Posters",
+"Purpose/Editorial",
+"Purpose/Web and UI",
+"Purpose/Branding"
+],
+"Obvia Pixel Triangle": [
+"Purpose/Posters",
+"Purpose/Editorial",
+"Purpose/Web and UI",
+"Purpose/Branding"
+],
+"Odra Sans": [
+"Expressive/Happy",
+"Purpose/Web and UI",
+"Sans/Geometric"
+],
+"Office Code Pro": [
+"Purpose/Web and UI",
+"Monospace/Monospace"
+],
+"Oglavie": [
+"Expressive/Vintage",
+"Expressive/Fancy",
+"Purpose/Editorial",
+"Purpose/Web and UI"
+],
+"Old Timey Code": [
+"Purpose/Easy Reading",
+"Monospace/Monospace"
+],
+"Omnibus Sans Serif": [
+"Expressive/Calm",
+"Sans/Rounded"
+],
+"On Top": [
+"Expressive/Loud",
+"Purpose/Posters",
+"Purpose/Branding"
+],
+"Onilesca": [
+"Purpose/Posters"
+],
+"Open Baskerville": [
+"Expressive/Vintage",
+"Serif/Transitional"
+],
+"Open Runde": [
+"Sans/Rounded"
+],
+"Open Sauce One": [
+"Purpose/Editorial",
+"Purpose/Branding",
+"Sans/Grotesque"
+],
+"Open Sauce Sans": [
+"Purpose/Editorial",
+"Purpose/Branding",
+"Sans/Grotesque"
+],
+"Open Sauce Two": [
+"Purpose/Editorial",
+"Purpose/Branding",
+"Sans/Grotesque"
+],
+"OpenDyslexic": [
+"Purpose/Easy Reading"
+],
+"OpenMono": [
+"Purpose/Web and UI"
+],
+"OpenMono Kinky": [
+"Purpose/Web and UI"
+],
+"Opus One": [
+"Purpose/Posters",
+"Monospace/Monospace"
+],
+"Orkney": [
+"Expressive/Competent",
+"Purpose/Web and UI",
+"Purpose/Easy Reading",
+"Sans/Geometric"
+],
+"Oswald Stenbab": [
+"Theme/Stencil"
+],
+"Ouroboros": [
+"Theme/Art Nouveau",
+"Expressive/Fancy",
+"Purpose/Posters"
+],
+"Outlaw Grizzly Hunter": [
+"Expressive/Vintage",
+"Expressive/Rugged",
+"Purpose/Posters",
+"Purpose/Branding"
+],
+"Overused Grotesk": [
+"Sans/Grotesque"
+],
+"PUTINTIN": [
+"Expressive/Vintage"
+],
+"Panamericana": [
+"Purpose/Posters"
+],
+"Pelicula": [
+"Purpose/Posters"
+],
+"Pennstander": [
+"Theme/Blackletter"
+],
+"Pfennig": [
+"Expressive/Competent",
+"Sans/Humanist"
+],
+"Pixel Operator": [
+"Theme/Pixel"
+],
+"Planetaire Mono Text": [
+"Expressive/Artistic",
+"Purpose/Web and UI",
+"Monospace/Monospace"
+],
+"PocketGull": [
+"Expressive/Happy",
+"Sans/Rounded"
+],
+"PocketGull Inline": [
+"Theme/Inline",
+"Expressive/Happy",
+"Sans/Rounded"
+],
+"PocketGull Mono": [
+"Expressive/Happy",
+"Sans/Rounded"
+],
+"PocketGull Slab": [
+"Expressive/Happy"
+],
+"Pomorsky": [
+"Expressive/Fancy",
+"Purpose/Posters"
+],
+"Pragmasevka": [
+"Purpose/Easy Reading"
+],
+"Process": [
+"Expressive/Artistic"
+],
+"Promptus": [
+"Expressive/Vintage",
+"Purpose/Web and UI"
+],
+"Puk": [
+"Expressive/Artistic"
+],
+"Quinze": [
+"Theme/Pixel",
+"Monospace/Monospace"
+],
+"Radis Sans": [
+"Expressive/Competent"
+],
+"Railway Sans": [
+"Expressive/Vintage",
+"Sans/Humanist"
+],
+"Rally Display": [
+"Expressive/Playful"
+],
+"Rase": [
+"Expressive/Calm"
+],
+"Raveo": [
+"Expressive/Happy",
+"Purpose/Posters",
+"Sans/Grotesque",
+"Sans/Rounded"
+],
+"Rawline": [
+"Expressive/Vintage"
+],
+"Readiness": [
+"Sans/Geometric"
+],
+"Redkost Comic": [
+"Expressive/Playful"
+],
+"Reglo": [
+"Sans/Geometric"
+],
+"Remedy Sans": [
+"Purpose/Web and UI",
+"Sans/Geometric"
+],
+"Remedy Sans UI": [
+"Purpose/Web and UI",
+"Sans/Humanist"
+],
+"Retni Sans": [
+"Purpose/Web and UI"
+],
+"Retro-Edge": [
+"Expressive/Vintage"
+],
+"Ricasso": [
+"Theme/Techno",
+"Expressive/Futuristic",
+"Purpose/Posters"
+],
+"Riottosa": [
+"Expressive/Happy",
+"Expressive/Competent",
+"Expressive/Rugged",
+"Purpose/Posters"
+],
+"RocketFuel": [
+"Expressive/Vintage"
+],
+"Rondel": [
+"Purpose/Posters"
+],
+"Rondel Coin": [
+"Purpose/Posters"
+],
+"Rondel Ring": [
+"Purpose/Posters"
+],
+"Rondure": [
+"Sans/Rounded"
+],
+"Rosa Sans": [
+"Sans/Geometric"
+],
+"Ruji's Handwriting Font": [
+"Expressive/Playful"
+],
+"Ruji's Handwriting Font v.2.0": [
+"Expressive/Playful"
+],
+"RunaHollow": [
+"Theme/Medieval"
+],
+"RunaSerif": [
+"Theme/Medieval"
+],
+"Runtti": [
+"Purpose/Posters"
+],
+"Rupture": [
+"Theme/Stencil"
+],
+"Résistance": [
+"Sans/Geometric"
+],
+"SAMAANO": [
+"Monospace/Monospace"
+],
+"Saarland": [
+"Expressive/Vintage",
+"Expressive/Loud",
+"Purpose/Posters"
+],
+"Sacco": [
+"Purpose/Posters"
+],
+"Saguna Mono": [
+"Expressive/Happy",
+"Expressive/Calm",
+"Purpose/Web and UI"
+],
+"Sajon Trashy": [
+"Theme/Distressed"
+],
+"Sani Trixie Sans": [
+"Sans/Neo Grotesque"
+],
+"Sanity": [
+"Sans/Geometric"
+],
+"Saucy Jack": [
+"Expressive/Vintage"
+],
+"Schilder Grotesk": [
+"Theme/Shaded",
+"Sans/Grotesque"
+],
+"Secuela": [
+"Sans/Geometric"
+],
+"Segment14": [
+"Theme/Pixel",
+"Expressive/Competent"
+],
+"Segment7": [
+"Theme/Pixel",
+"Theme/Techno",
+"Monospace/Monospace"
+],
+"Selawik": [
+"Purpose/Web and UI"
+],
+"Semyon Soviet": [
+"Expressive/Vintage",
+"Expressive/Loud",
+"Purpose/Posters"
+],
+"Sergamon": [
+"Purpose/Web and UI"
+],
+"Server Mono": [
+"Purpose/Web and UI",
+"Purpose/Easy Reading",
+"Monospace/Monospace"
+],
+"Shalymenov Block": [
+"Purpose/Posters",
+"Purpose/Web and UI",
+"Sans/Geometric"
+],
+"Silverblade": [
+"Purpose/Posters"
+],
+"Simple Print": [
+"Expressive/Calm"
+],
+"Simply Sans": [
+"Purpose/Web and UI",
+"Sans/Rounded"
+],
+"Snark": [
+"Purpose/Posters",
+"Purpose/Editorial"
+],
+"Solvik": [
+"Purpose/Posters",
+"Purpose/Web and UI",
+"Sans/Geometric",
+"Sans/Grotesque"
+],
+"Sotoportego": [
+"Expressive/Competent",
+"Purpose/Posters",
+"Serif/Old Style Garalde"
+],
+"Space Meatball": [
+"Purpose/Posters",
+"Purpose/Branding"
+],
+"Space Text": [
+"Monospace/Monospace"
+],
+"Spicy Sauce": [
+"Expressive/Playful",
+"Purpose/Posters",
+"Purpose/Branding"
+],
+"Sputnik": [
+"Purpose/Posters"
+],
+"St. Martin": [
+"Theme/Stencil",
+"Expressive/Vintage"
+],
+"Standard": [
+"Expressive/Competent",
+"Expressive/Calm"
+],
+"Stenodisplay Classic": [
+"Theme/Inline"
+],
+"Stormning": [
+"Theme/Medieval"
+],
+"Strato": [
+"Purpose/Branding"
+],
+"Sturkopf Grotesk": [
+"Sans/Grotesque"
+],
+"Sutra Mono": [
+"Purpose/Web and UI"
+],
+"Tambourine": [
+"Expressive/Loud",
+"Purpose/Posters"
+],
+"Tangent": [
+"Purpose/Posters",
+"Sans/Geometric"
+],
+"Tattoo U": [
+"Expressive/Fancy"
+],
+"Teleindicadores 1": [
+"Theme/Pixel"
+],
+"Teleportation One": [
+"Expressive/Competent",
+"Purpose/Posters",
+"Purpose/Easy Reading"
+],
+"Tenderness": [
+"Expressive/Vintage",
+"Serif/Old Style Garalde"
+],
+"Terminal Grotesque": [
+"Theme/Pixel",
+"Theme/Techno",
+"Sans/Grotesque"
+],
+"Thabit": [
+"Monospace/Monospace"
+],
+"That Nogo Font Casual": [
+"Theme/Distressed",
+"Expressive/Playful",
+"Expressive/Rugged"
+],
+"The Alarm": [
+"Expressive/Vintage"
+],
+"The Strike Nest": [
+"Theme/Distressed",
+"Expressive/Vintage"
+],
+"Thoorigai": [
+"Theme/Brush",
+"Purpose/Posters",
+"Purpose/Branding"
+],
+"ThreeFourTwoTwo": [
+"Theme/Pixel"
+],
+"Times Nu Roman": [
+"Purpose/Posters"
+],
+"Tipotype": [
+"Expressive/Vintage"
+],
+"Trueno": [
+"Expressive/Calm"
+],
+"Tucan": [
+"Theme/Pixel"
+],
+"Turtle Smooth": [
+"Theme/Techno",
+"Purpose/Posters"
+],
+"UNIQUE": [
+"Expressive/Vintage",
+"Purpose/Posters",
+"Purpose/Branding"
+],
+"Uacari Legacy": [
+"Sans/Grotesque"
+],
+"Uncut Plan8": [
+"Theme/Medieval"
+],
+"Uncut Sans": [
+"Theme/Medieval",
+"Expressive/Playful"
+],
+"Undefined Medium": [
+"Purpose/Web and UI",
+"Monospace/Monospace"
+],
+"UniWide": [
+"Expressive/Calm"
+],
+"Unvoll": [
+"Theme/Stencil"
+],
+"Ushuaia": [
+"Purpose/Web and UI"
+],
+"VT666": [
+"Purpose/Posters"
+],
+"VTF Gulax": [
+"Expressive/Artistic"
+],
+"VTF Victorianna": [
+"Expressive/Vintage",
+"Purpose/Posters"
+],
+"Vektra": [
+"Theme/Techno",
+"Expressive/Futuristic",
+"Expressive/Calm",
+"Purpose/Posters",
+"Purpose/Web and UI",
+"Sans/Geometric"
+],
+"Veleka": [
+"Expressive/Vintage",
+"Expressive/Fancy",
+"Purpose/Posters"
+],
+"Vertograd": [
+"Expressive/Vintage",
+"Expressive/Fancy",
+"Purpose/Editorial",
+"Purpose/Web and UI"
+],
+"Victorianna": [
+"Expressive/Vintage",
+"Purpose/Posters"
+],
+"Vilnius": [
+"Expressive/Vintage"
+],
+"Vintage Propagandist": [
+"Theme/Distressed",
+"Expressive/Vintage",
+"Expressive/Rugged"
+],
+"Voskresensky": [
+"Expressive/Fancy"
+],
+"Walleye": [
+"Expressive/Vintage",
+"Serif/Old Style Garalde"
+],
+"WireWyrm": [
+"Theme/Brush"
+],
+"XP Paatch": [
+"Theme/Techno"
+],
+"Xolonium": [
+"Theme/Techno",
+"Expressive/Futuristic",
+"Expressive/Competent"
+],
+"Yacimiento": [
+"Expressive/Loud",
+"Expressive/Competent",
+"Purpose/Posters"
+],
+"Yantar": [
+"Theme/Pixel",
+"Purpose/Posters",
+"Sans/Rounded"
+],
+"York and Steele": [
+"Theme/Stencil",
+"Purpose/Posters"
+],
+"Zelles Serif": [
+"Expressive/Happy"
+],
+"Zuriel": [
+"Expressive/Artistic",
+"Purpose/Posters"
+],
+"Zuriel Thorns": [
+"Expressive/Artistic",
+"Purpose/Posters"
+],
+"invoku": [
+"Purpose/Web and UI"
+],
+"mnicmp": [
+"Theme/Pixel",
+"Theme/Techno",
+"Expressive/Vintage"
+],
+"polyont": [
+"Monospace/Monospace"
+],
+"u_DIN 1451 Mittelschrift": [
+"Expressive/Competent"
+],
+"vSHandprinted": [
+"Expressive/Competent"
+],
+"vSHexagothica": [
+"Theme/Shaded"
+],
+"x10y12pxDenkiChipHangul": [
+"Theme/Pixel",
+"Purpose/Web and UI"
+],
+"x12y12pxMaruMinya": [
+"Theme/Pixel",
+"Expressive/Cute",
+"Sans/Rounded"
+]
+},
+"parent": {
+"ARC Old Standart": "Old Standard TT",
+"Acari Sans Neue": "Hanken Grotesk",
+"Ajar Sans": "Open Sans",
+"Aneliza": "IBM Plex Sans",
+"Archicoco": "Archivo Black",
+"Argentum Novus": "Montserrat",
+"Argentum Sans": "Montserrat",
+"Asimov": "Roboto",
+"Atlantico": "Pacifico",
+"Avrile Sans Condensed": "Noto Sans Display",
+"Betina Sans": "Karla",
+"Better EB Garamond": "EB Garamond",
+"Brush Lettering One": "Merriweather",
+"Bukvotron": "Audiowide",
+"Calcutta": "Hind",
+"Cheyenne Sans Novus": "Public Sans",
+"Common Serif": "Libertinus Serif",
+"Constructium": "Gentium Plus",
+"Courier Prime Code": "Courier Prime",
+"Courier Prime Sans": "Courier Prime",
+"Criativa Sans": "Open Sauce Sans",
+"Datalegreya": "Alegreya Sans",
+"Dizhitl": "Kanit",
+"Earthbound": "Ubuntu",
+"Elaine Sans": "Work Sans",
+"Ezarion": "Exo 2",
+"Hauora Sans": "Manrope",
+"Heblock": "DM Sans",
+"Heraclito": "Commissioner",
+"Isabella Sans": "Ysabeau",
+"Kamillo Grotesk": "Pathway Extreme",
+"Karla Bold Stencil": "Karla",
+"Kytoon One": "Nunito",
+"LandUI Pro": "Inter",
+"Liera Sans": "Merriweather Sans",
+"Linik Sans": "Inter",
+"LongZhuTi": "RocknRoll One",
+"Luna Sans": "Alegreya Sans",
+"Merom Sans": "Science Gothic",
+"Office Code Pro": "Source Code Pro",
+"Oswald Stenbab": "Oswald",
+"Pennstander": "Grandstander",
+"Petra Sans": "Cantarell",
+"Plata Sans": "Encode Sans",
+"Prodigy Sans": "Work Sans",
+"Prologue": "Epilogue",
+"Québec": "Andika",
+"Raveo": "Inter",
+"Russisch Sans": "Manrope",
+"Solvik": "Inter",
+"Space Text": "Space Mono",
+"Squarion": "Exo",
+"Storia Sans": "Titillium Web",
+"Taylor Sans": "Exo 2",
+"Transpass": "Overpass",
+"Trueno": "Montserrat",
+"Trujillo": "Fira Sans",
+"Ulagadi Sans": "Poppins",
+"Venryn Sans": "Jost",
+"Winston": "Mulish"
+}
+}
