@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-22T02:38:59.191Z",
+ "savedAt": "2026-12-22T02:39:01.737Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -1263,10 +1263,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Kalnia",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797906951951,
-   "updated": 1797907137991
+   "updated": 1797907139782
   }
  ],
  "activeList": "mxy3dmofsasll",
