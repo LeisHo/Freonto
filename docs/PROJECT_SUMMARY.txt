@@ -43,6 +43,9 @@ CURRENT STATE
   script, commit 4356b8f). Loaders: Google 1,904, Fontsource 493, Font Library
   495, Fontshare 64, GitHub 124. 558 serifs, 739 stylized fonts on show
   (Look/Stylized), 31 Stylized looks tags.
+- Serif or sans tags (commit d7e49ae): 1,790 Sans serif, 759 Serif; only
+  handwriting/script fonts and 14 display/monospace fonts that couldn't be
+  measured (mostly non-Latin or failed to load) have neither.
 - Fonts tab and Layouts tab feature-complete for everything in the
   2026-12-18 voice-call list (CONFIRMED built; not every feature has a
   recorded test -- see Known Limitations).
@@ -117,6 +120,9 @@ KNOWN LIMITATIONS
   the kept tools/sources/google-fonts.json.
 - Style tags are rule-based (Modern serif, Deco and the Stylized looks partly curated by name), so some
   fonts will be mis-tagged.
+- Serif or sans for display/monospace fonts without Google sub-tags is
+  measured automatically (96% agreement with Google's own sub-tags in a
+  check on 212 fonts), so a few odd display fonts will be on the wrong side.
 - Font Library fonts under CC-BY, GUST and M+ licenses aren't included yet.
 - Layout mode features have no recorded automated test.
 

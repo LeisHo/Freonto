@@ -39,6 +39,9 @@ None yet.
 - **Stylized looks** — the `Look/<name>` tag group (31 tags: `Look/Stylized` plus Stencil, Inline,
   Psychedelic, Western, Brutalist, ...), from the `LOOKS` table in `build_extra.py` (Google theme tags + name
   patterns) and `Look/` hints in `github.json`. Stylized Latin display fonts are core.
+- **Serif or sans** — the `Form/Serif` / `Form/Sans serif` tag group on every font except handwriting
+  and script ones: Google's Sans/Serif/Slab sub-tags, then the category, then
+  `tools/sources/serif-sans.json` (display/monospace fonts measured from the H glyph).
 - **Paper space** — a Layouts tab canvas; each has its own undo history.
 - **Source codes** — `fs` Fontsource, `sh` Fontshare, `fl` Font Library, `gh` GitHub repo; no `h` = Google Fonts.
 - **Hidden saved fonts** — `S.hideSaved` (global) or a list's `l.hidden` (its Show box off);

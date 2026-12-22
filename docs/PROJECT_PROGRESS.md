@@ -23,6 +23,9 @@ standard doc set was created.)
 
 ## Recently completed
 
+- 2026-12-21, commit d7e49ae: "Serif or sans" tag group: every font except
+  handwriting and script is tagged Serif (759) or Sans serif (1,790).
+
 - 2026-12-21: "Show lists only" checkbox under Hide saved fonts (mutually
   exclusive with it): grid shows only fonts in lists with Show ticked, filters
   still apply.

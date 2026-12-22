@@ -13,7 +13,7 @@ on right now. This README stays a short pointer, not a duplicate of either.
 
 - **Fonts tab:** filters (incl. a "Style and era" group: Modern, Modern serif, Deco and Moderne, Retro, Swiss, Bauhaus,
   Clean, ...; and a "Stylized looks" group: Stencil, Inline, Psychedelic, Western, Brutalist, Horror, Neon and 80s and
-  more), grid and list views with a card size slider, preview controls (untick Preview text's "On" for short
+  more; and a "Serif or sans" group that tags every font except handwriting and script as Serif or Sans serif), grid and list views with a card size slider, preview controls (untick Preview text's "On" for short
   names-only cards: each font's name set in that font), your own tags with a quick
   tag/untag mode, collapsible font lists with JSON, CSS and Markdown export. "Hide saved fonts"
   hides everything already in a list; each list's Show box hides just that list's fonts. "Show lists only" (can't be on with
