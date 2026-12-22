@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-22T02:44:55.583Z",
+ "savedAt": "2026-12-22T02:45:04.052Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -895,10 +895,18 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Joan",
+     "weights": [
+      400
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758168566,
-   "updated": 1797907494381,
+   "updated": 1797907502852,
    "collapsed": false
   },
   {
