@@ -42,6 +42,9 @@ None yet.
 - **Serif or sans** — the `Form/Serif` / `Form/Sans serif` tag group on every font except handwriting
   and script ones: Google's Sans/Serif/Slab sub-tags, then the category, then
   `tools/sources/serif-sans.json` (display/monospace fonts measured from the H glyph).
+- **Site tags** — `tools/sources/site-tags.json`: tags matched from Font Library descriptions and
+  GitHub README intros (`tags`), and Google parents of forks whose Google tags are inherited (`parent`).
+  Added in `build_extra.py` before Style tags are derived.
 - **Paper space** — a Layouts tab canvas; each has its own undo history.
 - **Source codes** — `fs` Fontsource, `sh` Fontshare, `fl` Font Library, `gh` GitHub repo; no `h` = Google Fonts.
 - **Hidden saved fonts** — `S.hideSaved` (global) or a list's `l.hidden` (its Show box off);

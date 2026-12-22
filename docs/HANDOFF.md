@@ -10,7 +10,7 @@ convention as `PROJECT_PROGRESS.md` (CLAUDE.md §4c).
 ## Current State
 
 Freonto is a single-page font library (`index.html` + generated `fonts.js`)
-with 3,080 commercial-use font families (2,307 core, 773 extras), a Fonts
+with 3,080 commercial-use font families (2,295 core, 785 extras), a Fonts
 tab (filters incl. Style, Stylized looks and Serif or sans tag groups, grid/list, names-only cards, tags, collapsible lists with hide/show, JSON/CSS/Markdown export) and a Layouts
 tab (paper-space editor). It's deployed on Vercel from
 github.com/LeisHo/Freonto (`main`) and saves everything to the repo through

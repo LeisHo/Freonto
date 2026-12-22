@@ -23,6 +23,9 @@ standard doc set was created.)
 
 ## Recently completed
 
+- 2026-12-21, commit 91a9fa4: tags from font sites for thinly tagged fonts;
+  untagged fonts 785 -> 396.
+
 - 2026-12-21, commit d7e49ae: "Serif or sans" tag group: every font except
   handwriting and script is tagged Serif (759) or Sans serif (1,790).
 

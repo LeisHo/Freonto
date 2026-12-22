@@ -51,6 +51,14 @@ variable), GitHub only. GitHub fonts have no stylesheet: ghFaces() writes
 (as a data: CSS URL) and as fontFaceCss in CSS exports. Previews load stylesheets lazily per font through
 fontCss(); every font-family string goes through fontDecl().
 
+Site tags: build_extra.py reads tools/sources/site-tags.json just before the
+Style tags: 'parent' {font: Google font} copies the parent's Expressive/Theme/
+Purpose/Sans/Serif/Slab/Monospace tags and its Google scores (so derived Style
+tags work); 'tags' {font: [tags]} adds keyword matches from Font Library
+descriptions (fontlibrary.org/api/catalogue) and README intros fetched from
+raw.githubusercontent.com. The file is the kept source; the scraping scripts
+were scratch.
+
 Serif or sans: build_extra.py adds Form/Serif or Form/Sans serif after the
 Style and Look tags (skips handwriting and Script/ fonts): Google Sans/Serif/Slab
 sub-tags, then f.c, then tools/sources/serif-sans.json. That file was made by
