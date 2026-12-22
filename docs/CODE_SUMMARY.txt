@@ -51,6 +51,10 @@ variable), GitHub only. GitHub fonts have no stylesheet: ghFaces() writes
 (as a data: CSS URL) and as fontFaceCss in CSS exports. Previews load stylesheets lazily per font through
 fontCss(); every font-family string goes through fontDecl().
 
+Names-only cards: S.ptOn (Preview text "On", default true). When false, more()
+renders a shorter card (the .pv holds f.f in the font, inside .top; meta moves into
+the badges row) and the grid gets class nmode; #pt is disabled.
+
 Hiding saved fonts: apply() first builds HID (calcHid) from S.hideSaved and
 each list's l.hidden; matches() drops HID fonts unless "Only fonts in the
 active list" is on. touchList() calls refreshHidden(), which prunes newly

@@ -380,6 +380,32 @@ Verified:
   the new Klem Country and Outlaw Grizzly Hunter, no page errors.
 - Tags are rule-based; expect some odd matches.
 
+--------------------------------------------------------------------------------
+2026-12-21 09:34 PM ET (2026-12-22 02:34 UTC) -- Names-only cards (Preview text On box)
+Commit: c8b6af8 (code); docs in the following commit.
+Request (Leis): a checkbox next to the Preview text label; on = as now, off =
+each font shows its own name in the font, at the selected size, replacing the
+name text, so cards are shorter and more fit on screen.
+
+Changed:
+- "On" checkbox beside the Preview text label (S.ptOn, saved with the other
+  filter settings, default on). Off disables the text box and re-renders the
+  grid: each card is the font's name in that font at the Size slider's size,
+  the + button, and one line with category/weights, license and tags.
+- Works in grid and list view. Card height in grid view at 40px: about 87px
+  instead of 176px.
+
+Decisions:
+- The meta line (category, weights) was kept but moved into the badges row
+  rather than dropped, so nothing is lost; long names cut off with an ellipsis
+  and show in full on hover. (Autonomous.)
+
+Verified:
+- Headless browser (local test server, dark theme): toggling off halves the
+  card height, removes the name buttons, disables the text box; setting
+  survives a reload; toggling back on restores the old cards; list view
+  checked by screenshot; no page errors.
+
 ================================================================================
 APPEND-ONLY. Never rewrite, reorder, or delete a prior entry, even to fix
 formatting (CLAUDE.md §4a / Never-Skip rule #3). If an entry needs a

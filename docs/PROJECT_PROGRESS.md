@@ -23,6 +23,8 @@ standard doc set was created.)
 
 ## Recently completed
 
+- 2026-12-21, commit c8b6af8: Preview text "On" checkbox; off gives
+  names-only cards (name in the font at the chosen size), about half as tall.
 - 2026-12-20, commit 4356b8f: "Stylized looks" tag group (31 tags), 76 new
   stylized GitHub fonts, 266 hidden stylized fonts now shown; 739 stylized fonts
   on show, 3,080 families (2,307 core).
