@@ -52,7 +52,13 @@ label.ck input{width:18px;height:18px;accent-color:var(--sky)}
 input[type=search],input[type=text],select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px;width:100%}
 input[type=range]{accent-color:var(--sky);width:100%}
 .tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) 150px 150px;gap:10px;align-items:end;border-bottom:1px solid var(--line)}
-.tools label{font-size:12px;color:var(--mute);display:grid;gap:4px}
+.tools label,.tools .lbl{font-size:12px;color:var(--mute);display:grid;gap:4px}
+.tools .ptl{display:flex;gap:10px;align-items:center}.tools label.ptck{display:inline-flex;gap:4px;align-items:center;cursor:pointer}.tools .ptck input{margin:0}
+#pt:disabled{opacity:.45}
+/* Names-only mode (Preview text off): the font's own name, in the font, replaces the name line and sample. */
+.nmode .card .top{align-items:center}.nmode .card .top .pv{flex:1;min-width:0;display:block;white-space:nowrap;text-overflow:ellipsis;-webkit-line-clamp:unset;min-height:0}
+.nmode .card .badges .meta{flex:none;margin-right:4px;align-self:center}
+.grid.list.nmode .card .top .pv{grid-column:1/3;grid-row:1}.grid.list.nmode .badges{grid-column:1/3;grid-row:2}
 .status{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute);padding:10px 0}
 .status b{color:var(--ink)}
 .linkbtn{background:none;border:0;color:var(--sky);padding:0;font-size:13px;text-decoration:underline}
@@ -247,7 +253,7 @@ select.mini{width:auto;padding:4px 6px;font-size:13px}
   <main>
     <div class="tools">
       <label>Search names and tags<input type="search" id="q" placeholder="Try “futuristic”, “Inter”, “cursive”"></label>
-      <label class="wide">Preview text<input type="text" id="pt" placeholder="Type your own sample text"></label>
+      <div class="wide lbl"><span class="ptl">Preview text <label class="ptck" title="Off: each card just shows the font's own name, set in that font at the size you picked"><input type="checkbox" id="ptOn" checked> On</label></span><input type="text" id="pt" placeholder="Type your own sample text" aria-label="Preview text"></div>
       <label>Size <span id="szv">40px</span><input type="range" id="sz" min="14" max="96" value="40"></label>
       <label>Preview weight<select id="pw"><option value="400">Regular 400</option><option value="100">Thin 100</option><option value="300">Light 300</option><option value="500">Medium 500</option><option value="700">Bold 700</option><option value="900">Black 900</option></select></label>
     <div class="ctl wide" style="grid-column:1/-1">
@@ -523,7 +529,7 @@ const GROUPS=[['Style','Style and era'],['Look','Stylized looks'],['Sans','Sans 
 const SUBS=['latin','latin-ext','cyrillic','greek','vietnamese','arabic','hebrew','devanagari','thai','japanese','korean','chinese-simplified','chinese-traditional','bengali','tamil'];
 let PAGE=60;
 let F=[],byName=new Map(),shown=0,res=[],rndKey=new Map();
-const DEF={cat:[],ital:false,bold:false,vari:false,onlyList:false,extras:false,minW:1,ws:[],sub:'',lic:[],tags:[],mode:'all',q:'',pt:'',sz:40,pw:400,pItal:false,sort:'az',view:'grid',cs:0,hideSaved:false,lh:1.15,ls:0,outline:false,fg:'',bg:''};
+const DEF={cat:[],ital:false,bold:false,vari:false,onlyList:false,extras:false,minW:1,ws:[],sub:'',lic:[],tags:[],mode:'all',q:'',pt:'',ptOn:true,sz:40,pw:400,pItal:false,sort:'az',view:'grid',cs:0,hideSaved:false,lh:1.15,ls:0,outline:false,fg:'',bg:''};
 const S=JSON.parse(JSON.stringify(DEF));
 let L={lists:[],active:null};
 let TG=[]; // your tags: [{id,name,fonts:[family],updated}]
@@ -727,11 +733,18 @@ function more(){
   const al=active();
   const html=next.map(f=>{
     const ws=[...new Set([...f.n,...f.i])];const inl=al&&al.items.some(i=>i.family===f.f);
+    const meta=`${CAT[f.c]} · ${ws.length} weight${ws.length>1?'s':''}${f.i.length?' · italics':''}${f.a?' · variable':''}`;
+    const add=`<button class="add" data-add aria-label="Add ${esc(f.f)} to list" title="Add to active list">${inl?'✓':'+'}</button>`;
+    const pv=t=>`<div class="pv" data-open style="font-family:${esc(cssFam(f))},var(--ui)"${S.ptOn?'':` title="${esc(f.f)}"`}>${esc(t)}</div>`;
+    const badges=`<span class="b lic" title="${esc(LIC[f.l][0])}">${f.l}</span><span class="tg2">${cardTags(f)}</span>`;
+    if(!S.ptOn)return `<article class="card${inl?' inl':''}" data-f="${esc(f.f)}">
+      <div class="top">${pv(f.f)}${add}</div>
+      <div class="badges"><span class="meta">${meta}</span>${badges}</div></article>`;
     return `<article class="card${inl?' inl':''}" data-f="${esc(f.f)}">
-      <div class="top"><div><button class="nm" data-open>${esc(f.f)}</button><div class="meta">${CAT[f.c]} · ${ws.length} weight${ws.length>1?'s':''}${f.i.length?' · italics':''}${f.a?' · variable':''}</div></div>
-      <button class="add" data-add aria-label="Add ${esc(f.f)} to list" title="Add to active list">${inl?'✓':'+'}</button></div>
-      <div class="pv" data-open style="font-family:${esc(cssFam(f))},var(--ui)">${esc(S.pt||sample(f))}</div>
-      <div class="badges"><span class="b lic" title="${esc(LIC[f.l][0])}">${f.l}</span><span class="tg2">${cardTags(f)}</span></div></article>`}).join('');
+      <div class="top"><div><button class="nm" data-open>${esc(f.f)}</button><div class="meta">${meta}</div></div>
+      ${add}</div>
+      ${pv(S.pt||sample(f))}
+      <div class="badges">${badges}</div></article>`}).join('');
   $('grid').insertAdjacentHTML('beforeend',html);
   [...$('grid').children].slice(shown-next.length).forEach(c=>io.observe(c));
   $('more').hidden=shown>=res.length;markPaint();
@@ -773,13 +786,13 @@ function applyLook(){
   r.setProperty('--sz',S.sz+'px');r.setProperty('--lh',S.lh);r.setProperty('--ls',S.ls+'em');
   if(S.fg)r.setProperty('--pfg',S.fg);else r.removeProperty('--pfg');
   if(S.bg)r.setProperty('--pbg',S.bg);else r.removeProperty('--pbg');
-  const g=$('grid');g.classList.toggle('list',S.view==='list');g.classList.toggle('outline',S.outline);g.classList.toggle('hasbg',!!S.bg);
+  const g=$('grid');g.classList.toggle('list',S.view==='list');g.classList.toggle('outline',S.outline);g.classList.toggle('nmode',!S.ptOn);g.classList.toggle('hasbg',!!S.bg);
   $('vGrid').setAttribute('aria-pressed',S.view==='grid');$('vList').setAttribute('aria-pressed',S.view==='list');
   $('lhv').textContent=(+S.lh).toFixed(2);$('lsv').textContent=(+S.ls).toFixed(2)+'em';
 }
 function syncInputs(){
   $('fItal').checked=S.ital;$('fBold').checked=S.bold;$('fVar').checked=S.vari;$('fList').checked=S.onlyList;$('fX').checked=S.extras;$('hideSaved').checked=S.hideSaved;$('fMinW').value=S.minW;$('mwv').textContent=S.minW;
-  $('fSub').value=S.sub;$('q').value=S.q;$('pt').value=S.pt;$('sz').value=S.sz;$('szv').textContent=S.sz+'px';$('pw').value=S.pw;$('pItal').checked=S.pItal;$('sort').value=S.sort;
+  $('fSub').value=S.sub;$('q').value=S.q;$('pt').value=S.pt;$('ptOn').checked=S.ptOn!==false;$('pt').disabled=S.ptOn===false;$('sz').value=S.sz;$('szv').textContent=S.sz+'px';$('pw').value=S.pw;$('pItal').checked=S.pItal;$('sort').value=S.sort;
   $('lh').value=S.lh;$('ls').value=S.ls;$('ol').checked=S.outline;if(S.fg)$('fg').value=S.fg;if(S.bg)$('bg').value=S.bg;
   $('mAll').setAttribute('aria-pressed',S.mode==='all');$('mAny').setAttribute('aria-pressed',S.mode==='any');
   applyLook();
@@ -794,7 +807,8 @@ for(const[id,k]of[['fItal','ital'],['fBold','bold'],['fVar','vari'],['fList','on
 $('fMinW').oninput=e=>{S.minW=+e.target.value;$('mwv').textContent=S.minW;apply()};
 $('fSub').onchange=e=>{S.sub=e.target.value;apply()};
 let qT;$('q').oninput=e=>{S.q=e.target.value;clearTimeout(qT);qT=setTimeout(apply,150)};
-$('pt').oninput=e=>{S.pt=e.target.value;for(const c of $('grid').children){const f=byName.get(c.dataset.f);c.querySelector('.pv').textContent=S.pt||sample(f)}saveFilters()};
+$('ptOn').onchange=e=>{S.ptOn=e.target.checked;$('pt').disabled=!S.ptOn;applyLook();apply();saveFilters()};
+$('pt').oninput=e=>{S.pt=e.target.value;if(!S.ptOn){saveFilters();return}for(const c of $('grid').children){const f=byName.get(c.dataset.f);c.querySelector('.pv').textContent=S.pt||sample(f)}saveFilters()};
 $('sz').oninput=e=>{S.sz=+e.target.value;$('szv').textContent=S.sz+'px';applyLook();saveFilters()};
 $('lh').oninput=e=>{S.lh=+e.target.value;applyLook();saveFilters()};
 $('ls').oninput=e=>{S.ls=+e.target.value;applyLook();saveFilters()};
