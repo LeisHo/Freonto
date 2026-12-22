@@ -245,6 +245,25 @@ for f in F:
     i = sum(1 for x in f['t'] if x.startswith('Style/'))
     f['t'] = f['t'][:i] + lt + f['t'][i:]
 
+# ---------- Serif or sans (Form/) ----------
+# Leis (2026-12-22): tag every font as serif or sans serif, leaving handwriting and script alone.
+# Order: Google's own Sans/Serif/Slab sub-tags, then the font's category, then serif-sans.json
+# (display/monospace fonts measured from the H glyph: serif if the widest foot or top is >= 1.3x the
+# stem and both are >= 0.75x; 96% agreement with Google's sub-tags), so the result is reproducible.
+FORM = json.load(open(S('serif-sans.json'), encoding='utf-8')) if os.path.exists(S('serif-sans.json')) else {}
+for f in F:
+    f['t'] = [x for x in f['t'] if not x.startswith('Form/')]
+    t = f['t']
+    if f['c'] == 'handwriting' or any(x.startswith('Script/') for x in t): continue
+    if any(x.startswith(('Serif/', 'Slab/')) for x in t): form = 'Serif'
+    elif any(x.startswith('Sans/') for x in t): form = 'Sans serif'
+    elif f['c'] == 'serif': form = 'Serif'
+    elif f['c'] == 'sans-serif': form = 'Sans serif'
+    else: form = FORM.get(f['f'])
+    if not form: continue
+    i = sum(1 for x in t if x.startswith(('Style/', 'Look/')))
+    f['t'] = t[:i] + ['Form/' + form] + t[i:]
+
 # ---------- core vs extras for new fonts ----------
 NOV = re.compile(r'pixel|bitmap|8.?bit|dseg|lcd|segment|matrix|minecraft|crass|mustache|butts|dodgy|trashy|sloppy|ugly|scramble', re.I)
 for f in F:
