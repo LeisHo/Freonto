@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-22T02:34:59.781Z",
+ "savedAt": "2026-12-22T02:35:04.713Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -792,10 +792,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Sulphur Point",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797906898144,
+   "updated": 1797906903370,
    "collapsed": true
   },
   {
