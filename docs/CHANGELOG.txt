@@ -406,6 +406,29 @@ Verified:
   survives a reload; toggling back on restores the old cards; list view
   checked by screenshot; no page errors.
 
+--------------------------------------------------------------------------------
+2026-12-21 09:47 PM ET (2026-12-22 02:47 UTC) -- "Show lists only" checkbox
+Commit: see git log ("Show lists only: grid shows just fonts in lists...");
+docs in the following commit.
+Request (Leis): a "Show Lists Only" checkbox under Hide Saved Fonts, mutually
+exclusive with it; when on, only lists with their Show box on are shown; the
+left-hand filters still apply to what's shown.
+
+Changed:
+- New checkbox under "Hide saved fonts" (S.listsOnly, saved with the filter
+  settings). On: the grid shows only fonts in lists whose Show box is ticked,
+  run through every left-hand filter; extras count too. Count line says
+  "showing lists only". Ticking either checkbox unticks the other.
+- Ticking/unticking a list's Show box or adding/removing fonts updates the grid
+  straight away in this mode.
+- "Only fonts in the active list" still wins if both are on.
+
+Verified:
+- Headless browser: two lists (5 fonts) -> Show lists only gives exactly those
+  5; unticking one list's Show leaves the other's 2; a Serif category filter
+  then narrows it (0, as that list has no serif); the two checkboxes untick
+  each other; no page errors.
+
 ================================================================================
 APPEND-ONLY. Never rewrite, reorder, or delete a prior entry, even to fix
 formatting (CLAUDE.md §4a / Never-Skip rule #3). If an entry needs a

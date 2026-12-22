@@ -43,6 +43,8 @@ None yet.
 - **Source codes** — `fs` Fontsource, `sh` Fontshare, `fl` Font Library, `gh` GitHub repo; no `h` = Google Fonts.
 - **Hidden saved fonts** — `S.hideSaved` (global) or a list's `l.hidden` (its Show box off);
   computed into `HID` by `calcHid()`. The global switch never changes the per-list flags.
+- **Show lists only** — `S.listsOnly`: grid shows only fonts in lists with Show ticked (`SHOWN`,
+  `calcShown()`), filters still apply; mutually exclusive with `S.hideSaved`.
 - **Names-only cards** — `S.ptOn` false (Preview text's On box unticked): each card shows only
   the font's name in that font; grid class `nmode`.
 - **Dev mode** — `?dev=1`, localhost or file://; loads the dev panel.

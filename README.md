@@ -16,7 +16,8 @@ on right now. This README stays a short pointer, not a duplicate of either.
   more), grid and list views with a card size slider, preview controls (untick Preview text's "On" for short
   names-only cards: each font's name set in that font), your own tags with a quick
   tag/untag mode, collapsible font lists with JSON, CSS and Markdown export. "Hide saved fonts"
-  hides everything already in a list; each list's Show box hides just that list's fonts. 2,307 fonts (739 of them stylized display fonts) show by
+  hides everything already in a list; each list's Show box hides just that list's fonts. "Show lists only" (can't be on with
+  Hide saved fonts) shows only fonts in lists whose Show box is ticked, still filtered by the left panel. 2,307 fonts (739 of them stylized display fonts) show by
   default; 773 pixel, novelty, handwriting and non-Latin extras sit behind "Include extras".
 - **Layouts tab:** paper space for text objects and pasted images, align, grid/snap, groups,
   lock, opacity, unlimited undo/redo, saved layouts in groups.

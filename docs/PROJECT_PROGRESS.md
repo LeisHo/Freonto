@@ -23,6 +23,9 @@ standard doc set was created.)
 
 ## Recently completed
 
+- 2026-12-21: "Show lists only" checkbox under Hide saved fonts (mutually
+  exclusive with it): grid shows only fonts in lists with Show ticked, filters
+  still apply.
 - 2026-12-21, commit c8b6af8: Preview text "On" checkbox; off gives
   names-only cards (name in the font at the chosen size), about half as tall.
 - 2026-12-20, commit 4356b8f: "Stylized looks" tag group (31 tags), 76 new
