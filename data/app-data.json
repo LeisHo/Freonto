@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-22T02:30:56.259Z",
+ "savedAt": "2026-12-22T02:31:02.195Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -688,10 +688,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Manjari",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797906655057,
+   "updated": 1797906660993,
    "collapsed": true
   },
   {
