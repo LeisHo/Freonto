@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-22T02:43:18.197Z",
+ "savedAt": "2026-12-22T02:43:20.712Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -1361,10 +1361,18 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Vidaloka",
+     "weights": [
+      400
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797906951951,
-   "updated": 1797907395523,
+   "updated": 1797907399188,
    "collapsed": true
   }
  ],
