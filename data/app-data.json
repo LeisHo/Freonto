@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-22T02:24:07.085Z",
+ "savedAt": "2026-12-22T02:30:22.553Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -636,10 +636,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Gayathri",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797906245880,
+   "updated": 1797906621345,
    "collapsed": true
   },
   {
