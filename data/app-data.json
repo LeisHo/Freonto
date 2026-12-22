@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-22T02:37:27.684Z",
+ "savedAt": "2026-12-22T02:37:29.983Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -947,10 +947,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Baskervville",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797906951951,
-   "updated": 1797907046483
+   "updated": 1797907048613
   }
  ],
  "activeList": "mxy3dmofsasll",
