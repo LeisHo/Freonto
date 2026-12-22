@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-22T02:38:11.052Z",
+ "savedAt": "2026-12-22T02:38:13.446Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -1077,10 +1077,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Cormorant Upright",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797906951951,
-   "updated": 1797907089850
+   "updated": 1797907091950
   }
  ],
  "activeList": "mxy3dmofsasll",
