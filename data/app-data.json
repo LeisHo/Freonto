@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-22T02:38:40.660Z",
+ "savedAt": "2026-12-22T02:38:43.999Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -1212,10 +1212,27 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Ibarra Real Nova",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
+    },
+    {
+     "family": "IM Fell Double Pica",
+     "weights": [
+      400
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797906951951,
-   "updated": 1797907119453
+   "updated": 1797907122789
   }
  ],
  "activeList": "mxy3dmofsasll",
