@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-22T02:37:52.158Z",
+ "savedAt": "2026-12-22T02:37:56.356Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -1024,10 +1024,28 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Brygada 1918",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
+    },
+    {
+     "family": "Buenard",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797906951951,
-   "updated": 1797907070950
+   "updated": 1797907075130
   }
  ],
  "activeList": "mxy3dmofsasll",
