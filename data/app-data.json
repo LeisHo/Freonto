@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-22T02:44:15.430Z",
+ "savedAt": "2026-12-22T02:44:18.297Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -854,10 +854,26 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Marcellus",
+     "weights": [
+      400
+     ],
+     "italic": false,
+     "role": ""
+    },
+    {
+     "family": "Marcellus SC",
+     "weights": [
+      400
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758168566,
-   "updated": 1797907454230,
+   "updated": 1797907457096,
    "collapsed": false
   },
   {
