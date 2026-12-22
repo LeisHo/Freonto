@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-22T02:31:10.521Z",
+ "savedAt": "2026-12-22T02:31:38.535Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -709,8 +709,8 @@
     }
    ],
    "created": 1797758162894,
-   "updated": 1797906669186,
-   "collapsed": false
+   "updated": 1797906697331,
+   "collapsed": true
   },
   {
    "id": "mxvmsoom34h62",
