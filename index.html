@@ -285,7 +285,8 @@ select.mini{width:auto;padding:4px 6px;font-size:13px}
   <section id="lists" aria-label="My font lists">
     <div class="row" style="justify-content:space-between"><h2 style="margin:4px 0">My font lists</h2><span class="note" id="sync" style="margin:0"></span></div>
     <form class="row" id="newList" style="margin:8px 0 14px;flex-wrap:nowrap"><input type="text" id="newName" placeholder="New list, e.g. Budget app" aria-label="New list name"><button class="btn pri">Create</button></form>
-    <label class="ck" style="margin:-4px 0 8px"><input type="checkbox" id="hideSaved"> Hide saved fonts (every font already in a list)</label>
+    <label class="ck" style="margin:-4px 0 4px"><input type="checkbox" id="hideSaved"> Hide saved fonts (every font already in a list)</label>
+    <label class="ck" style="margin:0 0 8px"><input type="checkbox" id="listsOnly"> Show lists only (fonts in lists with Show ticked; filters still apply)</label>
     <div id="listBox"></div>
     <div class="row" style="margin-top:8px"><button class="btn sm" id="impBtn">Import a list</button></div>
     <p class="note">Your own tags live on each font: add them from a font's details, tag a whole list at once below, or use Quick tag mode to click through fonts. Lists and tags save automatically (to git on the live site).</p>
@@ -529,7 +530,7 @@ const GROUPS=[['Style','Style and era'],['Look','Stylized looks'],['Sans','Sans 
 const SUBS=['latin','latin-ext','cyrillic','greek','vietnamese','arabic','hebrew','devanagari','thai','japanese','korean','chinese-simplified','chinese-traditional','bengali','tamil'];
 let PAGE=60;
 let F=[],byName=new Map(),shown=0,res=[],rndKey=new Map();
-const DEF={cat:[],ital:false,bold:false,vari:false,onlyList:false,extras:false,minW:1,ws:[],sub:'',lic:[],tags:[],mode:'all',q:'',pt:'',ptOn:true,sz:40,pw:400,pItal:false,sort:'az',view:'grid',cs:0,hideSaved:false,lh:1.15,ls:0,outline:false,fg:'',bg:''};
+const DEF={cat:[],ital:false,bold:false,vari:false,onlyList:false,extras:false,minW:1,ws:[],sub:'',lic:[],tags:[],mode:'all',q:'',pt:'',ptOn:true,sz:40,pw:400,pItal:false,sort:'az',view:'grid',cs:0,hideSaved:false,listsOnly:false,lh:1.15,ls:0,outline:false,fg:'',bg:''};
 const S=JSON.parse(JSON.stringify(DEF));
 let L={lists:[],active:null};
 let TG=[]; // your tags: [{id,name,fonts:[family],updated}]
@@ -685,7 +686,7 @@ function loadCard(card){
 /* ---------- filtering ---------- */
 const tagLabel=t=>t.split('/').pop();
 function matches(f){
-  if(!S.extras&&f.x&&!(S.onlyList))return false;
+  if(!S.extras&&f.x&&!(S.onlyList||S.listsOnly))return false;
   if(S.cat.length&&!S.cat.includes(f.c))return false;
   if(S.ital&&!f.i.length)return false;
   const ws=new Set([...f.n,...f.i]);
@@ -697,6 +698,7 @@ function matches(f){
   if(S.lic.length&&!S.lic.includes(f.l))return false;
   if(S.tags.length){const has=S.tags.map(t=>t.startsWith('u:')?!!tagByName(t.slice(2))?.fonts.includes(f.f):f.t.includes(t));if(S.mode==='all'?!has.every(Boolean):!has.some(Boolean))return false}
   if(S.onlyList){const a=active();if(!a||!a.items.some(i=>i.family===f.f))return false}
+  else if(S.listsOnly){if(!SHOWN.has(f.f))return false}
   else if(HID.has(f.f))return false;
   if(S.q){const q=S.q.toLowerCase().trim();const hay=(f.f+' '+CAT[f.c]+' '+f.t.join(' ')+' '+myTags(f.f).join(' ')+(f.a?' variable':'')+(f.t.some(t=>t.startsWith('Script'))?' cursive':'')).toLowerCase();if(!q.split(/\s+/).every(w=>hay.includes(w)))return false}
   return true;
@@ -704,20 +706,23 @@ function matches(f){
 /* Hidden saved fonts: "Hide saved fonts" (S.hideSaved) hides every font in any list; otherwise
    only fonts in lists whose Show box is off (l.hidden). Turning the global switch off never
    changes the per-list boxes. "Only fonts in the active list" ignores both. */
-let HID=new Set();
+let HID=new Set(),SHOWN=new Set();
+/* "Show lists only" (S.listsOnly, never on together with hideSaved): only fonts in lists whose Show
+   box is ticked, still run through every filter (extras included). */
+function calcShown(){const s=new Set();for(const l of L.lists)if(!l.hidden)for(const i of l.items)s.add(i.family);return s}
 function calcHid(){const s=new Set();for(const l of L.lists)if(S.hideSaved||l.hidden)for(const i of l.items)s.add(i.family);return s}
 function setCount(){const total=S.extras?F.length:F.filter(f=>!f.x).length;
-  const h=S.onlyList?0:F.filter(f=>HID.has(f.f)&&(S.extras||!f.x)).length;
-  $('count').innerHTML=`<span><b>${res.length.toLocaleString()}</b> of ${total.toLocaleString()} fonts${h?` · ${h.toLocaleString()} saved font${h===1?'':'s'} hidden`:''}</span>`}
+  const h=S.onlyList||S.listsOnly?0:F.filter(f=>HID.has(f.f)&&(S.extras||!f.x)).length;
+  $('count').innerHTML=`<span><b>${res.length.toLocaleString()}</b> of ${total.toLocaleString()} fonts${h?` · ${h.toLocaleString()} saved font${h===1?'':'s'} hidden`:''}${S.listsOnly&&!S.onlyList?' · showing lists only':''}</span>`}
 /* After a list change: re-filter if a font came back, otherwise just drop newly hidden cards so
    the grid keeps its scroll position. */
-function refreshHidden(){const old=HID,now=calcHid();
+function refreshHidden(){if(S.listsOnly&&!S.onlyList){apply();return}const old=HID,now=calcHid();
   if([...old].some(f=>!now.has(f))){apply();return}
   HID=now;if(S.onlyList||![...now].some(f=>!old.has(f)))return setCount();
   res=res.filter(f=>!HID.has(f.f));for(const c of [...$('grid').children])if(HID.has(c.dataset.f)){io.unobserve(c);c.remove();shown--}
   setCount();$('more').hidden=shown>=res.length}
 function apply(){
-  HID=calcHid();
+  HID=calcHid();SHOWN=calcShown();
   res=F.filter(matches);
   const s=S.sort;
   if(s==='za')res.reverse();
@@ -791,7 +796,7 @@ function applyLook(){
   $('lhv').textContent=(+S.lh).toFixed(2);$('lsv').textContent=(+S.ls).toFixed(2)+'em';
 }
 function syncInputs(){
-  $('fItal').checked=S.ital;$('fBold').checked=S.bold;$('fVar').checked=S.vari;$('fList').checked=S.onlyList;$('fX').checked=S.extras;$('hideSaved').checked=S.hideSaved;$('fMinW').value=S.minW;$('mwv').textContent=S.minW;
+  $('fItal').checked=S.ital;$('fBold').checked=S.bold;$('fVar').checked=S.vari;$('fList').checked=S.onlyList;$('fX').checked=S.extras;$('hideSaved').checked=S.hideSaved;$('listsOnly').checked=S.listsOnly;$('fMinW').value=S.minW;$('mwv').textContent=S.minW;
   $('fSub').value=S.sub;$('q').value=S.q;$('pt').value=S.pt;$('ptOn').checked=S.ptOn!==false;$('pt').disabled=S.ptOn===false;$('sz').value=S.sz;$('szv').textContent=S.sz+'px';$('pw').value=S.pw;$('pItal').checked=S.pItal;$('sort').value=S.sort;
   $('lh').value=S.lh;$('ls').value=S.ls;$('ol').checked=S.outline;if(S.fg)$('fg').value=S.fg;if(S.bg)$('bg').value=S.bg;
   $('mAll').setAttribute('aria-pressed',S.mode==='all');$('mAny').setAttribute('aria-pressed',S.mode==='any');
@@ -824,7 +829,8 @@ function rerender(){saveFilters();for(const c of $('grid').children){io.unobserv
 $('reset').onclick=()=>{Object.assign(S,{cat:[],ital:false,bold:false,vari:false,onlyList:false,extras:false,minW:1,ws:[],sub:'',lic:[],tags:[],mode:'all',q:''});buildFilters();apply()};
 $('more').onclick=more;
 $('tgF').onclick=()=>{$('filters').classList.toggle('open');$('lists').classList.remove('open')};
-$('hideSaved').onchange=e=>{S.hideSaved=e.target.checked;renderLists();apply()};
+$('hideSaved').onchange=e=>{S.hideSaved=e.target.checked;if(S.hideSaved){S.listsOnly=false;$('listsOnly').checked=false}renderLists();apply();saveFilters()};
+$('listsOnly').onchange=e=>{S.listsOnly=e.target.checked;if(S.listsOnly){S.hideSaved=false;$('hideSaved').checked=false}renderLists();apply();saveFilters()};
 $('tgL').onclick=()=>{$('lists').classList.toggle('open');$('filters').classList.remove('open')};
 
 /* ---------- quick tag mode ---------- */
