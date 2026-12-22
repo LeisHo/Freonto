@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-22T02:37:48.726Z",
+ "savedAt": "2026-12-22T02:37:52.158Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -1015,10 +1015,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Bona Nova",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797906951951,
-   "updated": 1797907067522
+   "updated": 1797907070950
   }
  ],
  "activeList": "mxy3dmofsasll",
