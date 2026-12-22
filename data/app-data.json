@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-22T02:33:51.092Z",
+ "savedAt": "2026-12-22T02:33:58.597Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -733,10 +733,18 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Krona One",
+     "weights": [
+      400
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797906829882,
+   "updated": 1797906837392,
    "collapsed": true
   },
   {
