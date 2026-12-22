@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-22T02:37:44.785Z",
+ "savedAt": "2026-12-22T02:37:48.726Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -1006,10 +1006,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "BIZ UDPMincho",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797906951951,
-   "updated": 1797907062603
+   "updated": 1797907067522
   }
  ],
  "activeList": "mxy3dmofsasll",
