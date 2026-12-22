@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-22T02:44:08.903Z",
+ "savedAt": "2026-12-22T02:44:15.430Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -845,10 +845,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Halant",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758168566,
-   "updated": 1797907447702,
+   "updated": 1797907454230,
    "collapsed": false
   },
   {
