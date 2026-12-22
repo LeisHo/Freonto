@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-22T02:24:04.051Z",
+ "savedAt": "2026-12-22T02:24:07.085Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -627,10 +627,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Chillax",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797758162894,
-   "updated": 1797906242835,
+   "updated": 1797906245880,
    "collapsed": true
   },
   {
