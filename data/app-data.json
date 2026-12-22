@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-22T02:37:59.380Z",
+ "savedAt": "2026-12-22T02:38:02.033Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -1051,10 +1051,19 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "Cardo",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797906951951,
-   "updated": 1797907078173
+   "updated": 1797907080620
   }
  ],
  "activeList": "mxy3dmofsasll",
