@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": "2026-12-22T02:38:22.633Z",
+ "savedAt": "2026-12-22T02:38:28.100Z",
  "lists": [
   {
    "id": "mxvmskb2vfg3c",
@@ -1136,10 +1136,53 @@
      ],
      "italic": false,
      "role": ""
+    },
+    {
+     "family": "EB Garamond",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
+    },
+    {
+     "family": "Esteban",
+     "weights": [
+      400
+     ],
+     "italic": false,
+     "role": ""
+    },
+    {
+     "family": "Fanwood Text",
+     "weights": [
+      400
+     ],
+     "italic": false,
+     "role": ""
+    },
+    {
+     "family": "Frank Ruhl Libre",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
+    },
+    {
+     "family": "Gelasio",
+     "weights": [
+      400,
+      700
+     ],
+     "italic": false,
+     "role": ""
     }
    ],
    "created": 1797906951951,
-   "updated": 1797907101419
+   "updated": 1797907106893
   }
  ],
  "activeList": "mxy3dmofsasll",
